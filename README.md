@@ -1,5 +1,8 @@
 # wrapper-check
 
+[![CI](https://github.com/wagmiiii/wrapper-check/actions/workflows/ci.yml/badge.svg)](https://github.com/wagmiiii/wrapper-check/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/wagmiiii/wrapper-check/badge)](https://scorecard.dev/viewer/?uri=github.com/wagmiiii/wrapper-check)
+
 Wrapper Check compares the tokenized **wrappers** of the same real-world asset — NVDAX vs
 NVDAon, PAXG vs XAUt — using CoinMarketCap Pro API data. It reports **dispersion between
 wrappers**, not arbitrage and not a premium to the underlying asset.
