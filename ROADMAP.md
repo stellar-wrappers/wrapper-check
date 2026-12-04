@@ -1,0 +1,271 @@
+# ROADMAP: Wrapper Check
+
+> ## This file MUST be updated on every contribution
+> Any change to code, config, dependencies, tests, or docs must, in the same change: (1) tick or untick the affected task IDs, (2) add newly discovered work as new tasks, (3) record decisions, blockers, and verified or broken assumptions, (4) add a line to the Changelog, (5) bump "Last updated" and the progress table. A change that does not touch this file is incomplete. This rule is repeated in `AGENTS.md`, `CLAUDE.md`, `PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE_ESSENTIALS.md`, and `project_structure.md`.
+
+Last updated: 2026-12-04 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
+
+Legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked, `[-]` cut. Priority: **P0** must ship, **P1** should ship, **P2** cut first. Every task has an ID (`R-phase.n`) used in commit messages.
+
+---
+
+## 1. Definition of "100% ready"
+
+The repo is 100% ready when ALL of these are true:
+
+1. All P0 tasks are `[x]`; all P1 tasks are `[x]` or explicitly `[-]` with a reason in the Changelog.
+2. Deployed URL works with CMC reachable, with CMC forced down (snapshot), and on Basic-tier limits.
+3. `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass in CI on the default branch.
+4. Hackathon checklist (Phase 10) is fully ticked, including X post and DoraHacks form.
+5. No secrets in repo or git history (secret scan clean).
+6. All assumptions in `ARCHITECTURE.md` section 11 are marked confirmed or broken (none left as "Guessing" for things the build depends on).
+7. This file reflects reality.
+
+## 2. Progress
+
+| Phase | Name | Done / total (all priorities) | Status |
+|---|---|---|---|
+| 0 | Planning docs and bootstrap | 10 / 13 | In progress |
+| 1 | Verification and kill test | 0 / 8 | Not started |
+| 2 | CMC client and schemas | 0 / 8 | Not started |
+| 3 | Domain logic | 0 / 9 | Not started |
+| 4 | Services, cache, fallback | 0 / 8 | Not started |
+| 5 | UI | 0 / 11 | Not started |
+| 6 | Own JSON API (P1) | 0 / 1 | Not started |
+| 7 | Testing and CI | 0 / 7 | Not started |
+| 8 | Deployment and resilience | 0 / 6 | Not started |
+| 9 | Alerts (P2) | 0 / 3 | Not started |
+| 10 | Docs and hackathon submission | 0 / 9 | Not started |
+| 11 | Post-submission | 0 / 4 | Not started |
+
+Update this table whenever task statuses change.
+
+---
+
+## Phase 0: Planning docs and bootstrap
+
+- [x] **R-0.1 (P0)** `docs/PRD.md` written
+- [x] **R-0.2 (P0)** `docs/ARCHITECTURE.md` written
+- [x] **R-0.3 (P0)** `docs/ARCHITECTURE_ESSENTIALS.md` written
+- [x] **R-0.4 (P0)** `docs/project_structure.md` written
+- [x] **R-0.5 (P0)** `AGENTS.md` and `CLAUDE.md` written
+- [x] **R-0.6 (P0)** `ROADMAP.md` written (this file)
+- [x] **R-0.7 (P0)** Hard questions added to PRD, ARCHITECTURE, ESSENTIALS, AGENTS
+- [~] **R-0.8 (P0)** Create GitHub repo (public), add MIT license, `.gitignore` (includes `.env*` except `.env.example`)
+  - Local repo, MIT license and `.gitignore` exist; public visibility and the first push are unverified from this host
+  - Accept: repo public; first commit contains docs only
+- [ ] **R-0.9 (P0)** Register on DoraHacks with the email on the CMC API account; confirm Startup tier is active
+  - Accept: API key shows upgraded plan (check via key info utility, see R-1.2)
+- [x] **R-0.10 (P0)** Bootstrap Next.js (App Router, TS strict), Tailwind, ESLint, Vitest, pnpm; pin versions
+  - Next 16.5.0, React 19.3.1, TS 5.9.3, Tailwind 4.3.5, Zod 4.6.7, Vitest 5.1.2, Playwright 1.65.2; exact versions in `package.json`, `pnpm-lock.yaml` committed
+  - Accept: `pnpm dev`, `pnpm build`, `pnpm test` run on an empty app (lint, typecheck, test, build all green on 2026-12-04)
+- [x] **R-0.11 (P0)** `.env.example`, `src/lib/env.ts` (Zod, `server-only`), `src/lib/config.ts` with all thresholds from ARCHITECTURE.md section 6
+  - Env is validated lazily so `next build` passes without a key; build with `CMC_API_KEY=` succeeded
+  - Accept: app fails fast with a clear message when `CMC_API_KEY` is missing; key never reaches client bundle (check build output)
+- [~] **R-0.12 (P0)** Add secret scan (gitleaks or equivalent) as a pre-commit hook and CI step
+  - CI step added in `.github/workflows/ci.yml`; pre-commit hook not installed yet
+  - Accept: a planted fake key is caught locally
+- [x] **R-0.13 (P0)** Capture the hackathon brief in `docs/HACKATHON.md` (tracks, rubric, timeline, rules, required submissions, prize/shipping rules)
+  - Fetched from DoraHacks on 2026-12-04; Tracks and Q&A tabs return HTTP 405 to automated fetches (Q8)
+  - Accept: every submission requirement and date is quotable from the repo
+
+## Phase 1: Verification and kill test (do this before building features)
+
+Goal: turn "Guessing" assumptions into facts, and decide whether the idea survives.
+
+- [~] **R-1.1 (P0)** Write `scripts/capture-fixtures.ts` (stub created 2026-12-04): fetch real responses (map, info for top assets, quotes/latest, issuers list and one issuer, RWA historical for one asset), strip headers and key-like strings, save to `fixtures/cmc`
+  - Accept: fixtures committed; grep for key finds nothing
+- [ ] **R-1.2 (P0)** Call the key info utility; record Startup and Basic credit and rate limits (Q2, A7)
+  - Accept: ARCHITECTURE.md section 8 budget table filled in with real numbers
+- [ ] **R-1.3 (P0)** `scripts/kill-test.ts`: count assets with 2+ tokens and 2+ liquid tokens at several `MIN_VOLUME_USD` values (A8)
+  - Accept: result recorded in Changelog. **Decision gate:** fewer than ~15 qualifying assets means stop and revisit the idea with the user (options: lower liquidity floor, add issuer-only view, change idea)
+- [ ] **R-1.4 (P0)** Inspect fixtures to answer Q1 (per-chain duplicates), Q3 (per-token timestamps), Q4 (`primary_exchange` values), Q5 (delisted tokens); update PRD open questions and ARCHITECTURE section 11 (A4, A6)
+- [ ] **R-1.5 (P0)** Read `/v3/cryptocurrency/quotes/historical` reference; test with one token `crypto_id`; confirm grid, params, credit cost, and Basic lookback limits (A5)
+  - Accept: cost and lookback recorded; decision D5 confirmed or revised
+- [ ] **R-1.6 (P1)** Time-box (30 min) the CMC JS/TS SDK (A10); decide SDK vs plain `fetch`
+  - Accept: decision recorded in ARCHITECTURE.md decision log
+- [ ] **R-1.7 (P0)** Probe `market-pairs/list` once with the hackathon key (A13, Q6). The Tracks tab recommends it but the docs gate it to Growth+
+  - Accept: HTTP status, error code, and credit cost recorded; if refused, add to `docs/API_FEEDBACK.md`
+- [ ] **R-1.8 (P1)** Only if R-1.7 succeeds: add a "where each wrapper trades" panel for top assets, served from the snapshot after 9 Dec. If R-1.7 fails, mark `[-]`
+
+## Phase 2: CMC client and schemas
+
+- [ ] **R-2.1 (P0)** Zod wire schemas for each endpoint in `src/lib/cmc/schemas.ts`, built from real fixtures (not docs examples)
+  - Accept: every fixture parses; per-token `safeParse` with quarantine of bad tokens (logged count)
+- [ ] **R-2.2 (P0)** `client.ts`: base request, auth header, timeout, redaction of key in errors and logs
+  - Accept: unit test proves the key never appears in thrown errors or logs
+- [ ] **R-2.3 (P0)** Retry policy: max 2, exponential backoff with jitter, only 429 and 5xx
+  - Accept: tests for 429, 500, 400 (no retry), timeout
+- [ ] **R-2.4 (P0)** Error normalisation: plan-limit 403 (code 1014 range), rate limit, invalid key, network
+  - Accept: typed errors; services can distinguish "degrade" from "fatal"
+- [ ] **R-2.5 (P0)** `endpoints.ts`: typed wrappers for map, info, assets/list, quotes/latest (batching 250 ids), historical, issuers list/detail, crypto historical, key info
+  - Accept: batching tested; pagination (`has_more`) handled
+- [ ] **R-2.6 (P0)** `mappers.ts`: wire to domain types; `issuer_id` kept as string; nulls preserved
+- [ ] **R-2.7 (P0)** `credits.ts`: accumulate `credit_count` from responses; expose per-process totals; log per request type
+  - Accept: credits visible in dev logs and on `/evidence`
+- [ ] **R-2.8 (P1)** `scripts/contract-check.ts`: diff live response shapes against schemas (manual; costs credits). Closes A11
+
+## Phase 3: Domain logic (pure, test-first)
+
+- [ ] **R-3.1 (P0)** `domain/types.ts` from ARCHITECTURE.md section 5
+- [ ] **R-3.2 (P0)** Eligibility, liquidity, and suspect-price classification (section 6 rules 1 and 2)
+  - Accept: tests for null price, zero price, null volume, outlier, all-suspect
+- [ ] **R-3.3 (P0)** Reference price (volume-weighted) with fewer-than-2 handling. Also implement a median variant and compare on real fixtures (hard question: is weighting needed?)
+  - Accept: decision recorded; if median is adequate, delete the weighted path
+- [ ] **R-3.4 (P0)** Deviation, spread, turnover
+  - Accept: table-driven tests including two-token assets and null market cap
+- [ ] **R-3.5 (P0)** `flags.ts`: `LOW_LIQUIDITY`, `SUSPECT_PRICE`, `STRUCTURAL`, `SINGLE_WRAPPER`, `STALE`
+- [ ] **R-3.6 (P0)** `sessions.ts`: `OUTSIDE_SESSION` and `UNKNOWN_SESSION` using IANA timezone, bundled NYSE holidays covering the demo window; injected clock
+  - Accept: tests around DST boundaries, weekends, a holiday, 09:30 and 16:00 edges
+- [ ] **R-3.7 (P1)** `issuers.ts`: token count, share of total market cap, assets covered
+- [ ] **R-3.8 (P1)** `history.ts`: divergence series on a common UTC grid from per-token histories; handle gaps without silent interpolation
+- [ ] **R-3.9 (P0)** Decide cross-chain duplicates policy from Q1 and implement grouping or labelling
+  - Accept: documented in ARCHITECTURE.md section 6 and METHODOLOGY.md
+
+## Phase 4: Services, cache, fallback
+
+- [ ] **R-4.1 (P0)** `cache/singleflight.ts` and Next fetch-cache TTLs per ARCHITECTURE.md section 7
+  - Accept: load test shows one upstream call per key per TTL under concurrent requests (A12)
+- [ ] **R-4.2 (P0)** `cache/snapshot.ts` and `scripts/build-snapshot.ts`; committed `fixtures/snapshot`
+  - Accept: app renders fully with CMC unreachable
+- [ ] **R-4.3 (P0)** `services/freshness.ts`: `{ data, freshness }` wrapper with `live | cache | snapshot`
+- [ ] **R-4.4 (P0)** `services/board.ts`: universe, quotes in batches, dispersion per asset, exclude single-wrapper assets
+- [ ] **R-4.5 (P0)** `services/asset.ts`: per-asset detail; lazy per-token history on demand only
+- [ ] **R-4.6 (P1)** `services/issuers.ts`
+- [ ] **R-4.7 (P0)** `lastgood.ts` in-memory fallback. **Measure whether it helps (A12); delete if it does not**
+- [ ] **R-4.8 (P0)** Upstream-failure matrix test: 429, 500, 403 plan limit, timeout, malformed payload each yields degraded data, never an exception to the UI
+
+## Phase 5: UI
+
+- [ ] **R-5.1 (P0)** Layout, navigation, disclaimer banner, freshness badge
+- [ ] **R-5.2 (P0)** Board page (FR-1): sortable, filter by asset type, default sort by tokenized market cap, toggle for spread
+- [ ] **R-5.3 (P0)** Asset detail (FR-2): wrapper table with flags; two-wrapper assets show spread only
+- [ ] **R-5.4 (P1)** Divergence chart (Recharts) with gaps shown honestly and a caveat note for splits or multiplier tokens
+- [ ] **R-5.5 (P1)** Aggregate price and market cap chart from RWA historical (FR-7); respects Basic lookback limits
+- [ ] **R-5.6 (P0)** `/methodology` page mirroring `docs/METHODOLOGY.md`
+- [ ] **R-5.7 (P0)** `/evidence` page: endpoints used, redacted real request/response, last live-call time, credits used (needed for judge persona P4)
+- [ ] **R-5.8 (P1)** Issuer list and detail pages (FR-6)
+- [ ] **R-5.9 (P0)** Empty, loading, error, and degraded states for every page; mobile layout; keyboard-navigable tables; contrast check
+- [ ] **R-5.10 (P1)** Shareable asset deep links with page titles and Open Graph tags (FR-9)
+- [ ] **R-5.11 (P1)** `UnderlyingVenues` panel from `tradfi_markets` (FR-11): handles zero, one, or many venues; labelled as context, not a price comparison
+
+## Phase 6: Own JSON API (P1)
+
+- [ ] **R-6.1 (P1)** `/api/v1/board` and `/api/v1/assets/[slug]`: thin handlers over services, schema documented in README
+  - Cut if it needs logic beyond validate, call service, serialise
+
+## Phase 7: Testing and CI
+
+- [ ] **R-7.1 (P0)** Domain unit tests; 90%+ line coverage on `src/lib/domain`
+- [ ] **R-7.2 (P0)** CMC client integration tests with mocked fetch
+- [ ] **R-7.3 (P0)** Service fallback-order tests
+- [ ] **R-7.4 (P0)** One Playwright smoke test: board renders from snapshot with CMC mocked down
+- [ ] **R-7.5 (P0)** GitHub Actions `ci.yml`: install, lint, typecheck, test, build, secret scan
+- [ ] **R-7.6 (P0)** Enforce import direction (ESLint boundaries or equivalent); domain may not import `fetch`, env, or other layers
+- [ ] **R-7.7 (P1)** CI badge in README
+
+## Phase 8: Deployment and resilience
+
+- [ ] **R-8.1 (P0)** Deploy to Vercel; set `CMC_API_KEY` in project env; confirm key absent from client bundle and build logs
+- [ ] **R-8.2 (P0)** Verify deployed app with CMC key removed (forced snapshot) and with a deliberately bad key
+- [ ] **R-8.3 (P0)** **Basic-tier rehearsal:** emulate Basic limits (low TTL budget, short history lookback) and confirm no blank pages. Required because event access ends 9 Dec 23:59 UTC and judging runs after
+- [ ] **R-8.4 (P0)** `CACHE_TTL_MULTIPLIER` env; document the post-9-Dec settings in README
+- [ ] **R-8.5 (P0)** Refresh committed snapshot immediately before submission; record date in Changelog
+- [ ] **R-8.6 (P1)** Load test with a burst of judge-like traffic; record upstream call count and credits (A12)
+
+## Phase 9: Alerts (P2, cut first)
+
+- [ ] **R-9.1 (P2)** `scripts/alert-check.ts`: persistence rule (N consecutive polls), cooldown, excludes `STRUCTURAL` and `OUTSIDE_SESSION`
+- [ ] **R-9.2 (P2)** Telegram delivery; Upstash Redis REST for dedupe state
+- [ ] **R-9.3 (P2)** `.github/workflows/alerts.yml` cron; confirm credit cost fits remaining budget (A9)
+- Gate: skip this phase entirely if Phases 1 to 8 are not done
+
+## Phase 10: Docs and hackathon submission
+
+- [ ] **R-10.1 (P0)** `README.md`: what it is, live link, run locally, env vars, endpoints used, evidence, architecture summary, disclaimer
+- [ ] **R-10.2 (P0)** `docs/METHODOLOGY.md` (formulas, thresholds, flags, limitations)
+- [ ] **R-10.3 (P0)** `docs/API_FEEDBACK.md`: concrete notes (candidate items already known: no underlying-asset price although the RWA track names comparison against the underlying; per-token history needs a second endpoint family; docs example timestamps inconsistent; the Tracks tab recommends `market-pairs` while the docs gate it to Growth+; confirm each against reality before publishing)
+- [ ] **R-10.4 (P0)** `docs/evidence/`: timestamped redacted request/response for each endpoint used
+- [ ] **R-10.5 (P0)** Screen recording (about 90 seconds): board, asset detail, evidence page, degraded mode
+- [ ] **R-10.6 (P0)** X post: DoraHacks link, demo video, `#BuildwithCMC`, positive about CMC API; save post URL
+- [ ] **R-10.7 (P0)** DoraHacks BUIDL submission: repo URL, demo URL, video, endpoints list, API note, track = Real World Assets, X post URL
+- [ ] **R-10.8 (P0)** Final secret scan of full git history; confirm repo is public
+- [ ] **R-10.9 (P0)** Final pass on this ROADMAP and ARCHITECTURE.md section 11: every assumption confirmed or broken
+
+## Phase 11: Post-submission
+
+- [ ] **R-11.1** Keep deployed app healthy on Basic tier through judging (10 to 25 Dec); monitor for blank pages
+- [ ] **R-11.2** If a top-3 winner: plan use of the 12-month grant (starts the day the hackathon closes)
+- [ ] **R-11.3** Revisit cut items (alerts, own API, issuer pages) and the "Will not do" list
+- [ ] **R-11.4** Publish lessons learned and API feedback follow-ups
+
+---
+
+## 3. Cut order (if behind)
+
+1. Phase 9 alerts 2. Phase 6 JSON API 3. R-5.5 aggregate chart 4. R-5.8 issuer pages 5. R-5.4 and R-3.8 divergence history.
+**Never cut:** degraded mode (R-4.2, R-4.3, R-4.8), `/methodology`, `/evidence`, domain tests, secret hygiene, Basic-tier rehearsal (R-8.3), the submission checklist.
+
+## 4. Hard questions and the work they created
+
+### What would break?
+| Risk | Task(s) |
+|---|---|
+| Basic-tier reversion on 9 Dec during judging | R-8.3, R-8.4, R-8.5, R-11.1 |
+| Strict schemas reject irregular token data | R-2.1, R-4.8 |
+| Docs examples differ from production | R-1.1, R-2.8 |
+| Serverless fan-out and timeouts | R-2.5 (batching), R-4.5 (lazy history) |
+| Per-instance cache misses burn credits | R-4.1, R-4.7, R-8.6 |
+| Track recommends market-pairs; may be refused on hackathon key or after 9 Dec | R-1.7, R-1.8 |
+| Track names underlying comparison; we cannot do it, and may score lower on "interesting use" | R-5.11, R-10.3, D10 |
+| Timezone, DST, holiday errors | R-3.6 |
+
+### Edge cases (missing until handled)
+| Edge case | Task |
+|---|---|
+| Per-chain duplicate wrappers | R-1.4, R-3.9 |
+| Null volume or market cap; all tokens suspect | R-3.2, R-3.4 |
+| Two-token assets (deviation mirrors spread) | R-3.4, R-5.3 |
+| Structural asset types (treasuries, real estate) | R-3.5 |
+| History gaps; split or multiplier discontinuities | R-3.8, R-5.4 |
+| 403 beyond plan lookback | R-2.4, R-5.5 |
+| Delisted tokens or inactive issuers | R-1.4 |
+
+### Overengineered (to verify or delete)
+| Suspect | Task |
+|---|---|
+| Volume-weighted reference vs plain median | R-3.3 |
+| In-memory last-good cache | R-4.7 |
+| Alert pipeline | Phase 9 (P2) |
+| Contract-check script | R-2.8 (P1) |
+| Holiday library vs static list | R-3.6 (static list) |
+| Own JSON API | R-6.1 (P1) |
+| External underlying-price source (rejected) | D10 |
+
+## 5. Blockers and decisions log
+
+| Date | Item | Status | Notes |
+|---|---|---|---|
+| 2026-12-03 | Kill test (R-1.3) not yet run | Open | Decision gate for the whole idea |
+| 2026-12-03 | Real credit limits unknown (Q2) | Open | R-1.2 |
+| 2026-12-03 | DoraHacks page could not be fetched during research | Partly closed | Tracks tab text supplied by the user and checked: RWA weights match the global rubric (PRD section 8 updated). Q&A tab still unread (Q7) |
+| 2026-12-03 | RWA track names underlying comparison and market pairs; plan cannot do the first and may not reach the second | Open | R-1.7, R-5.11, D10 |
+| 2026-12-04 | Tracks and Q&A tabs return HTTP 405 to automated fetches, so per-track weights and Q&A answers are unread | Open | Q7, Q8 |
+| 2026-12-04 | `pnpm` on this Linux host fails via the corepack shim (`ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING`); works as `npx pnpm@9.15.0` | Workaround only | Environment issue, not a repo change; CI uses `pnpm/action-setup` |
+
+## 6. Changelog (newest first)
+
+| Date | Change | Tasks | Credits used |
+|---|---|---|---|
+| 2026-12-04 | Scaffolded the repo to match `project_structure.md`: moved PRD, ARCHITECTURE, ARCHITECTURE_ESSENTIALS and project_structure into `docs/` (all existing links already assumed `docs/`), added CLAUDE.md, Next 16 + Tailwind 4 + Vitest bootstrap, domain data models, CMC wire schemas (draft), config/env, layered stubs, component and page placeholders, 6 script stubs, CI workflows, tests/unit smoke test, docs/HACKATHON.md, METHODOLOGY.md and API_FEEDBACK.md drafts. Added R-0.13. | R-0.8, R-0.10 to R-0.13 | 0 |
+| 2026-12-03 | Checked plan against Tracks tab: updated PRD (rubric wording, FR-11, scope, hard questions, Q6 and Q7), ARCHITECTURE (market-pairs row, A13, A14, D10, hard questions), ESSENTIALS, AGENTS rule 8, project_structure; added R-1.7, R-1.8, R-5.11 | R-1.7, R-1.8, R-5.11, R-10.3 | 0 |
+| 2026-12-03 | Created PRD, ARCHITECTURE, ARCHITECTURE_ESSENTIALS, project_structure, AGENTS, CLAUDE, ROADMAP with hard-questions sections | R-0.1 to R-0.7 | 0 |
+
+## 7. How to update this file (checklist for every contribution)
+
+- [ ] Ticked or unticked the task IDs your change affects
+- [ ] Added new tasks for anything discovered, including unresolved hard-question findings
+- [ ] Updated the progress table counts
+- [ ] Logged decisions, blockers, and assumption changes
+- [ ] Added a Changelog row (date, summary, task IDs, credits spent)
+- [ ] Bumped "Last updated"

@@ -1,0 +1,43 @@
+# Methodology
+
+Draft. Mirrors the `/methodology` page (FR-3, R-5.6). Fill in as the domain functions land.
+
+## What we compare
+
+Tokenized wrappers of one real-world asset: several tokens, often from different issuers,
+that each claim exposure to the same underlying. We compare **wrappers against each other**.
+We do not compare a wrapper against the underlying asset, and we do not show the underlying's
+price: CMC's RWA responses give venues where the underlying trades, not a price quote we can
+use for comparison (decision D10).
+
+## Terms
+
+| Term | Definition | Task |
+|---|---|---|
+| Usable token | `price > 0` | R-3.2 |
+| Liquid token | usable and 24h volume at or above `MIN_VOLUME_USD` (default 10,000) | R-3.2 |
+| Suspect price | further than `SUSPECT_THRESHOLD` (default 10%) from the median price | R-3.2 |
+| Reference price | volume-weighted mean over liquid, non-suspect wrappers; needs 2 or more | R-3.3 |
+| Deviation | `(price / reference - 1) * 10,000` bps | R-3.4 |
+| Spread | `(max - min) / min * 10,000` bps over included wrappers | R-3.4 |
+| Turnover | 24h volume / market cap; null when market cap is missing or not positive | R-3.4 |
+
+## Flags
+
+Filled in by R-3.5 and R-3.6. `STRUCTURAL` marks asset types where cross-wrapper gaps are
+expected by design (government securities, real estate). `OUTSIDE_SESSION` and
+`UNKNOWN_SESSION` apply to stocks and ETFs only.
+
+## Limitations
+
+- USD only; no conversion.
+- Session logic uses US market hours and a bundled NYSE holiday list, not every venue.
+- History comes from per-token crypto history on one UTC daily grid; gaps are shown, not filled.
+- Prices are CMC aggregates, not executable quotes.
+- Dispersion between wrappers is not an opportunity. Fees, spreads, redemption terms and
+  settlement differ by issuer.
+
+## Disclaimer
+
+Wrapper Check is an informational tool built on CoinMarketCap API data. It does not provide
+financial advice and does not show the price of the underlying asset.

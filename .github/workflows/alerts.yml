@@ -1,0 +1,24 @@
+name: Alerts (P2)
+
+# Phase 9 only. Do not enable while P0 work is open: it spends credits.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "*/30 * * * *"
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm alert-check
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}

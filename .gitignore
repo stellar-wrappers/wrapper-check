@@ -1,0 +1,19 @@
+# env: keep every variant out except the placeholder file
+.env
+.env.*
+!.env.example
+
+# dependencies and build output
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# tests and tooling
+coverage/
+playwright-report/
+test-results/
+.vercel/
+.DS_Store
