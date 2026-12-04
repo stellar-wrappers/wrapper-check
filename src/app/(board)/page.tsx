@@ -106,6 +106,7 @@ export default async function BoardPage({
           value={formatBps(widestSpread)}
           tone="bg-white"
           note="highest max-min gap in view"
+          className="col-span-2 sm:col-span-1"
         />
       </div>
 
@@ -128,7 +129,7 @@ export default async function BoardPage({
         <button type="submit" className="nb-btn">
           Apply filter
         </button>
-        <p className="nb-kicker ml-auto text-neutral-600">
+        <p className="nb-kicker ml-auto hidden text-neutral-600 lg:block">
           sort: click a column header
         </p>
       </form>

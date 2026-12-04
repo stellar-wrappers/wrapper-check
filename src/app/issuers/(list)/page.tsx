@@ -39,7 +39,11 @@ export default async function IssuersPage() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatCard label="Issuers" value={String(data.length)} tone="bg-acid" />
         <StatCard label="Wrappers" value={String(totalTokens)} />
-        <StatCard label="Tokenized market cap" value={formatUsdCompact(totalMarketCap)} />
+        <StatCard
+          label="Tokenized market cap"
+          value={formatUsdCompact(totalMarketCap)}
+          className="col-span-2 sm:col-span-1"
+        />
       </div>
 
       {data.length === 0 ? (
@@ -48,8 +52,50 @@ export default async function IssuersPage() {
           <p className="mt-2 text-sm">The current dataset has no wrappers with issuer ids.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto border-[3px] border-ink bg-white shadow-[8px_8px_0_#111]">
-          <table className="nb-table min-w-[36rem]">
+        <>
+          <ul className="space-y-3 lg:hidden">
+            {data.map((issuer) => (
+              <li
+                key={issuer.issuerId}
+                className="border-[3px] border-ink bg-white p-3 shadow-[6px_6px_0_#111]"
+              >
+                <Link
+                  href={`/issuers/${issuer.issuerId}`}
+                  className="font-display text-lg uppercase leading-tight underline decoration-[2px] underline-offset-2 hover:bg-acid"
+                >
+                  {issuer.name}
+                </Link>
+                <p className="mt-0.5 break-all font-mono text-[10px] text-neutral-600">
+                  {issuer.issuerId}
+                </p>
+                <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 border-t-2 border-ink pt-2">
+                  <div>
+                    <dt className="nb-label text-[9px]">wrappers</dt>
+                    <dd className="font-mono text-sm font-bold">{issuer.tokenCount}</dd>
+                  </div>
+                  <div>
+                    <dt className="nb-label text-[9px]">assets</dt>
+                    <dd className="font-mono text-sm">{issuer.assetsCovered}</dd>
+                  </div>
+                  <div>
+                    <dt className="nb-label text-[9px]">tokenized mcap</dt>
+                    <dd className="font-mono text-sm">
+                      {formatUsdCompact(issuer.totalTokenizedMarketCapUsd)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="nb-label text-[9px]">share</dt>
+                    <dd className="font-mono text-sm font-bold">
+                      {formatRatio(issuer.shareOfTotalMarketCap)}
+                    </dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+
+          <div className="hidden overflow-x-auto border-[3px] border-ink bg-white shadow-[8px_8px_0_#111] lg:block">
+            <table className="nb-table min-w-[36rem]">
             <caption className="sr-only">Issuers ranked by tokenized market cap.</caption>
             <thead>
               <tr>
@@ -78,9 +124,10 @@ export default async function IssuersPage() {
                   <td className="num font-bold">{formatRatio(issuer.shareOfTotalMarketCap)}</td>
                 </tr>
               ))}
-            </tbody>
-          </table>
-        </div>
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );

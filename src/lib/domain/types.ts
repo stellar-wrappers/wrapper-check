@@ -126,6 +126,19 @@ export interface BoardRow {
   wrapperCount: number;
   /** Sum of `marketCapUsd` over wrappers that report one. */
   totalTokenizedMarketCapUsd: number;
+  /** Venues CMC lists for the underlying. Context only, never a price comparison. */
+  venues?: UnderlyingVenue[];
+}
+
+/**
+ * A venue where the underlying is listed, as CMC reports it in
+ * `tradfi_markets`. Links only: Wrapper Check never compares a token against an
+ * underlying price (D10), because the API does not supply one.
+ */
+export interface UnderlyingVenue {
+  name: string | null;
+  ticker: string | null;
+  url: string | null;
 }
 
 /** Thresholds and toggles the pure domain functions take as an argument. */

@@ -7,6 +7,7 @@ import { DivergenceChart } from "@/components/DivergenceChart";
 import { FlagBadge } from "@/components/FlagBadge";
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
 import { StatCard } from "@/components/StatCard";
+import { UnderlyingVenues } from "@/components/UnderlyingVenues";
 import { WrapperTable } from "@/components/WrapperTable";
 import { formatBps, formatUsdCompact, formatUsdPrice } from "@/lib/format";
 import { getAssetBySlug, getAssetDivergence } from "@/lib/services/asset";
@@ -18,10 +19,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const result = await getAssetBySlug(slug);
-  if (!result) return { title: "Asset not found · Wrapper Check" };
+  if (!result) notFound();
+  const title = `${result.data.asset.symbol} wrappers · Wrapper Check`;
+  const description = `Compare ${result.data.wrapperCount} tokenized wrappers of ${result.data.asset.name}.`;
   return {
-    title: `${result.data.asset.symbol} wrappers · Wrapper Check`,
-    description: `Compare ${result.data.wrapperCount} tokenized wrappers of ${result.data.asset.name}.`,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      siteName: "Wrapper Check",
+    },
+    twitter: { card: "summary", title, description },
   };
 }
 
@@ -30,7 +40,7 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
   const [result, divergence] = await Promise.all([getAssetBySlug(slug), getAssetDivergence(slug)]);
   if (!result) notFound();
 
-  const { asset, snapshot, wrapperCount, totalTokenizedMarketCapUsd } = result.data;
+  const { asset, snapshot, wrapperCount, totalTokenizedMarketCapUsd, venues } = result.data;
   const included = snapshot.wrappers.filter((wrapper) => wrapper.included);
 
   return (
@@ -92,6 +102,17 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
           No spread is shown: fewer than two wrappers are liquid and not suspect. Check the flags
           on each wrapper.
         </p>
+      ) : null}
+
+      {venues.length > 0 ? (
+        <div className="space-y-3">
+          <h2 className="text-2xl">Where the underlying trades</h2>
+          <p className="max-w-2xl text-xs text-neutral-700">
+            Venues CMC lists for {asset.name} itself. Context only: this is not a price comparison,
+            because the API does not supply an underlying price.
+          </p>
+          <UnderlyingVenues venues={venues} />
+        </div>
       ) : null}
 
       <div className="border-[3px] border-ink bg-white p-4 shadow-[8px_8px_0_#111] sm:p-5">

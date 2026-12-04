@@ -16,6 +16,7 @@ import type {
   DivergencePoint,
   RwaAsset,
   ServiceResult,
+  UnderlyingVenue,
 } from "@/lib/domain/types";
 import { getBoard } from "@/lib/services/board";
 
@@ -24,6 +25,7 @@ export interface AssetView {
   snapshot: DispersionSnapshot;
   wrapperCount: number;
   totalTokenizedMarketCapUsd: number;
+  venues: UnderlyingVenue[];
 }
 
 export interface DivergenceView {
@@ -49,6 +51,7 @@ export async function getAssetBySlug(slug: string): Promise<ServiceResult<AssetV
       snapshot: row.snapshot,
       wrapperCount: row.wrapperCount,
       totalTokenizedMarketCapUsd: row.totalTokenizedMarketCapUsd,
+      venues: row.venues ?? [],
     },
     freshness: board.freshness,
   };

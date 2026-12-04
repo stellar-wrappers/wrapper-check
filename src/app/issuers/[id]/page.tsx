@@ -14,7 +14,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const result = await getIssuer(id);
-  return { title: result ? `${result.data.score.name} · Wrapper Check` : "Issuer · Wrapper Check" };
+  // Metadata resolves before the streamed shell, so a 404 here keeps the right
+  // status even though this segment has a loading skeleton.
+  if (!result) notFound();
+  return { title: `${result.data.score.name} · Wrapper Check` };
 }
 
 export default async function IssuerPage({ params }: { params: Promise<{ id: string }> }) {

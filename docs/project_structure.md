@@ -48,12 +48,16 @@ wrapper-check/
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx
-│   │   ├── page.tsx               # Board (FR-1)
-│   │   ├── assets/[slug]/page.tsx # Asset detail (FR-2)
-│   │   ├── issuers/page.tsx       # Issuer list (FR-6)
+│   │   ├── error.tsx              # Route error boundary (R-5.9)
+│   │   ├── not-found.tsx          # 404 page (R-5.9)
+│   │   ├── (board)/page.tsx       # Board (FR-1); grouped so its loading skeleton
+│   │   │                          # never applies to routes that can 404
+│   │   ├── (board)/loading.tsx
+│   │   ├── assets/[slug]/page.tsx # Asset detail (FR-2); no skeleton, keeps 404 status
+│   │   ├── issuers/(list)/page.tsx  # Issuer list (FR-6) + loading.tsx
 │   │   ├── issuers/[id]/page.tsx  # Issuer detail (FR-6)
-│   │   ├── methodology/page.tsx   # FR-3
-│   │   ├── evidence/page.tsx      # FR-5
+│   │   ├── methodology/page.tsx   # FR-3 + loading.tsx
+│   │   ├── evidence/page.tsx      # FR-5 + loading.tsx
 │   │   └── api/v1/
 │   │       ├── board/route.ts     # FR-8 (thin; calls services)
 │   │       └── assets/[slug]/route.ts
@@ -66,6 +70,7 @@ wrapper-check/
 │   │   ├── UnderlyingVenues.tsx   # FR-11: links to where the underlying trades (from tradfi_markets)
 │   │   ├── FreshnessBadge.tsx
 │   │   ├── StatCard.tsx
+│   │   ├── PageSkeleton.tsx      # Shared loading skeleton (R-5.9)
 │   │   └── DisclaimerBanner.tsx
 │   │
 │   └── lib/
@@ -102,7 +107,7 @@ wrapper-check/
 │   ├── stubs/server-only.ts       # Test alias for the bundler-only guard
 │   ├── unit/                      # domain/*, format/*; scaffold.test.ts is temporary
 │   ├── integration/               # cmc client with mocked fetch; services fallback order
-│   └── e2e/                       # one Playwright smoke test (CMC mocked as down)
+│   └── e2e/                       # Playwright smoke suite (CMC unreachable, 390px overflow, 404s)
 │
 └── .github/
     └── workflows/
@@ -124,7 +129,7 @@ wrapper-check/
 
 ## Import direction (enforced by lint where possible)
 
-`app/components` to `services` to `domain` and `cmc` and `cache`. `domain` imports nothing from the project except `domain/types`. `cmc` imports `domain/types` only for mapper return types.
+`app/components` to `services` to `domain` and `cmc` and `cache`. `domain` imports only `domain/*` plus the constant values in `config.ts`; it never imports `cmc`, `services`, `cache`, `env`, `next/*`, `node:*`, and never uses `fetch` or `process` (enforced by ESLint, R-7.6). `cmc` imports `domain/types` only for mapper return types.
 
 ## Docs that must change together
 

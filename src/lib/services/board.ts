@@ -11,7 +11,7 @@ import { readSnapshot } from "@/lib/cache/snapshot";
 import { singleflight } from "@/lib/cache/singleflight";
 import { describeError } from "@/lib/cmc/errors";
 import { getRwaInfo, getRwaMap, getRwaQuotesLatest } from "@/lib/cmc/endpoints";
-import { toRwaAsset, toWrapperTokens } from "@/lib/cmc/mappers";
+import { toRwaAsset, toUnderlyingVenues, toWrapperTokens } from "@/lib/cmc/mappers";
 import { computeDispersion, totalMarketCapUsd } from "@/lib/domain/dispersion";
 import type { BoardRow, ServiceResult } from "@/lib/domain/types";
 import { buildFreshness } from "@/lib/services/freshness";
@@ -91,6 +91,7 @@ async function loadBoardFromCmc(): Promise<BoardRow[]> {
       snapshot: computeDispersion({ asset, tokens, asOf, fetchedAt }, DISPERSION_CONFIG),
       wrapperCount: tokens.length,
       totalTokenizedMarketCapUsd: totalMarketCapUsd(tokens),
+      venues: toUnderlyingVenues(quote),
     });
   }
 

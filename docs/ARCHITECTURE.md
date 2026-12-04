@@ -275,7 +275,7 @@ Update this table when an assumption is confirmed or broken, and update `ROADMAP
 7. **Features that depend on market-pairs.** If the probe succeeds on the Startup key, the panel stops working after 9 Dec. Mitigation: snapshot-only data for that panel, labelled with its date.
 
 ### 13.2 What edge cases are we missing?
-- Per-chain duplicates of one wrapper (Q1): either group by issuer plus base symbol or label cross-chain gaps separately. Decide after inspecting data.
+- Per-chain duplicates of one wrapper (Q1): **decided 2026-12-04.** Wrappers are keyed on `crypto_id` and deduplicated within an asset (`toWrapperTokens`). The capture had 190 tokens with 190 unique ids, so CMC currently returns one id per token regardless of chain; a repeated id is the same wrapper echoed, never a second chain, and counting it twice would inflate the wrapper count and the tokenized cap.
 - Tokens with price but `null` volume or market cap: excluded from reference, still shown with flag.
 - All tokens suspect (median itself wrong): asset shown with `SUSPECT_PRICE`, no spread.
 - Two tokens only: single spread number, deviation hidden.

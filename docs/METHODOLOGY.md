@@ -30,6 +30,20 @@ Days where fewer than two wrappers report a price are left as gaps; the line bre
 of interpolating. The RWA aggregate series is never mixed into this chart, because its daily
 periods start on a different clock per asset type.
 
+## Duplicate wrappers
+
+A wrapper is one `crypto_id`. If CMC lists the same id twice for an asset, it is dropped before
+anything is counted, so a repeated record can never inflate the wrapper count or the market cap.
+The 2026-12-04 capture contained no duplicates. Wrapper Check does not attempt to merge different
+tokens that track the same asset: each issuer's token is its own wrapper.
+
+## Where the underlying trades
+
+Asset pages list the venues CMC reports for the underlying in `tradfi_markets`, deduplicated by
+exchange and ticker. These are links for context. Wrapper Check does not compare a token against an
+underlying price, because the API does not supply one; the comparison on this site is always
+wrapper against wrapper.
+
 ## Flags
 
 Filled in by R-3.5 and R-3.6. `STRUCTURAL` marks asset types where cross-wrapper gaps are

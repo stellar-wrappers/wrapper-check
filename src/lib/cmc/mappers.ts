@@ -8,7 +8,7 @@
 
 import { assetTypeSchema, rwaQuoteTokenSchema } from "@/lib/cmc/schemas";
 import type { RwaInfoItem, RwaMapItem, RwaQuoteItem, RwaQuoteToken } from "@/lib/cmc/wire";
-import type { RwaAsset, WrapperToken } from "@/lib/domain/types";
+import type { RwaAsset, UnderlyingVenue, WrapperToken } from "@/lib/domain/types";
 
 /** Merge a `map` entry with its optional `info` entry. Returns null for unknown asset types. */
 export function toRwaAsset(map: RwaMapItem, info: RwaInfoItem | null): RwaAsset | null {
@@ -47,6 +47,7 @@ export function toWrapperToken(token: RwaQuoteToken): WrapperToken {
  */
 export function toWrapperTokens(quote: RwaQuoteItem): { tokens: WrapperToken[]; dropped: number } {
   const tokens: WrapperToken[] = [];
+  const seen = new Set<number>();
   let dropped = 0;
 
   for (const raw of quote.tokens ?? []) {
@@ -55,8 +56,33 @@ export function toWrapperTokens(quote: RwaQuoteItem): { tokens: WrapperToken[]; 
       dropped += 1;
       continue;
     }
+    // R-3.9: a wrapper is one crypto id. CMC gives one id per token across
+    // chains, so a repeated id is the same wrapper echoed twice, never a second
+    // chain: counting it twice would inflate the wrapper count and the cap.
+    if (seen.has(parsed.data.crypto_id)) continue;
+    seen.add(parsed.data.crypto_id);
     tokens.push(toWrapperToken(parsed.data));
   }
 
   return { tokens, dropped };
+}
+
+/**
+ * Venues CMC lists for the underlying (FR-11). Deduplicated by
+ * exchange+ticker; links only, because no underlying price is supplied (D10).
+ */
+export function toUnderlyingVenues(quote: RwaQuoteItem): UnderlyingVenue[] {
+  const seen = new Set<string>();
+  const venues: UnderlyingVenue[] = [];
+
+  for (const market of quote.tradfi_markets ?? []) {
+    const name = market.exchange?.name ?? null;
+    const ticker = market.ticker ?? null;
+    const key = `${name ?? ""}|${ticker ?? ""}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    venues.push({ name, ticker, url: market.market_url ?? null });
+  }
+
+  return venues;
 }

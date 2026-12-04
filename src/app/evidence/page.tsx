@@ -58,7 +58,22 @@ export default async function EvidencePage() {
 
       <div className="space-y-3">
         <h2 className="text-2xl">Endpoints used</h2>
-        <div className="overflow-x-auto border-[3px] border-ink bg-white shadow-[8px_8px_0_#111]">
+        <ul className="space-y-3 lg:hidden">
+          {evidence.endpoints.map((endpoint) => (
+            <li
+              key={endpoint.endpoint}
+              className="border-[3px] border-ink bg-white p-3 shadow-[6px_6px_0_#111]"
+            >
+              <p className="break-all font-mono text-[11px] font-bold">{endpoint.endpoint}</p>
+              <p className="mt-1 text-xs leading-snug">{endpoint.purpose}</p>
+              <p className="mt-2 border-t-2 border-ink pt-1 font-mono text-xs font-bold">
+                {endpoint.credits} credits
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden overflow-x-auto border-[3px] border-ink bg-white shadow-[8px_8px_0_#111] lg:block">
           <table className="nb-table min-w-[42rem]">
             <thead>
               <tr>

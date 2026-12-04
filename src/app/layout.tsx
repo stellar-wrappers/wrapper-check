@@ -3,9 +3,22 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wrapper Check",
+  title: { default: "Wrapper Check", template: "%s" },
   description:
     "Compare the tokenized wrappers of the same real-world asset using CoinMarketCap API data.",
+  openGraph: {
+    title: "Wrapper Check",
+    description:
+      "One real-world asset, several tokenized wrappers. Compare prices and measure the spread.",
+    type: "website",
+    siteName: "Wrapper Check",
+  },
+  twitter: {
+    card: "summary",
+    title: "Wrapper Check",
+    description:
+      "One real-world asset, several tokenized wrappers. Compare prices and measure the spread.",
+  },
 };
 
 const NAV = [

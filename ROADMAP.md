@@ -27,12 +27,12 @@ The repo is 100% ready when ALL of these are true:
 |---|---|---|---|
 | 0 | Planning docs and bootstrap | 10 / 13 | In progress |
 | 1 | Verification and kill test | 7 / 8 | Done (R-1.8 cut: plan refuses market-pairs) |
-| 2 | CMC client and schemas | 7 / 8 | In progress |
-| 3 | Domain logic | 8 / 9 | In progress |
-| 4 | Services, cache, fallback | 8 / 9 | In progress |
-| 5 | UI | 8 / 12 | In progress |
+| 2 | CMC client and schemas | 8 / 8 | Done |
+| 3 | Domain logic | 9 / 9 | Done |
+| 4 | Services, cache, fallback | 9 / 9 | Done |
+| 5 | UI | 12 / 13 | In progress (R-5.5 aggregate chart open) |
 | 6 | Own JSON API (P1) | 1 / 1 | Done |
-| 7 | Testing and CI | 4 / 7 | In progress |
+| 7 | Testing and CI | 6 / 7 | In progress (CI badge open) |
 | 8 | Deployment and resilience | 0 / 6 | In progress (R-8.4 partial) |
 | 9 | Alerts (P2) | 0 / 3 | Not started |
 | 10 | Docs and hackathon submission | 3 / 9 | In progress |
@@ -103,7 +103,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-2.6 (P0)** `mappers.ts`: wire to domain types; `issuer_id` kept as string; nulls preserved
 - [x] **R-2.7 (P0)** `credits.ts`: accumulate `credit_count` from responses; expose per-process totals; log per request type
   - Accept: credits visible in dev logs and on `/evidence`
-- [ ] **R-2.8 (P1)** `scripts/contract-check.ts`: diff live response shapes against schemas (manual; costs credits). Closes A11
+- [x] **R-2.8 (P1)** `scripts/contract-check.ts`: diff live response shapes against schemas (manual; costs credits). Closes A11
+  - Implemented: validates committed fixtures by default (`--live` costs credits); 6 captures pass, exit 1 on mismatch
 
 ## Phase 3: Domain logic (pure, test-first)
 
@@ -119,7 +120,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
   - Accept: tests around DST boundaries, weekends, a holiday, 09:30 and 16:00 edges
 - [x] **R-3.7 (P1)** `issuers.ts`: token count, share of total market cap, assets covered
 - [x] **R-3.8 (P1)** `history.ts`: divergence series on a common UTC grid from per-token histories; handle gaps without silent interpolation
-- [ ] **R-3.9 (P0)** Decide cross-chain duplicates policy from Q1 and implement grouping or labelling
+- [x] **R-3.9 (P0)** Decide cross-chain duplicates policy from Q1 and implement grouping or labelling
+  - Policy: dedupe by `crypto_id` per asset. 190 tokens in the capture had 190 unique ids, so no per-chain duplicates exist today; the dedupe still guards the count if CMC echoes one
   - Accept: documented in ARCHITECTURE.md section 6 and METHODOLOGY.md
 
 ## Phase 4: Services, cache, fallback
@@ -133,7 +135,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-4.5 (P0)** `services/asset.ts`: per-asset detail; lazy per-token history on demand only
 - [x] **R-4.6 (P1)** `services/issuers.ts`
 - [x] **R-4.7 (P0)** `lastgood.ts` in-memory fallback. **Measure whether it helps (A12); delete if it does not**
-- [~] **R-4.8 (P0)** Upstream-failure matrix test: 429, 500, 403 plan limit, timeout, malformed payload each yields degraded data, never an exception to the UI
+- [x] **R-4.8 (P0)** Upstream-failure matrix test: 429, 500, 403 plan limit, timeout, malformed payload each yields degraded data, never an exception to the UI
+  - Covered by `tests/integration/upstream-matrix.test.ts`: 429, 500, 403 plan limit, timeout, network, bad payload and invalid key all degrade to the snapshot without throwing
 
 ## Phase 5: UI
 
@@ -145,9 +148,12 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-5.6 (P0)** `/methodology` page mirroring `docs/METHODOLOGY.md`
 - [x] **R-5.7 (P0)** `/evidence` page: endpoints used, redacted real request/response, last live-call time, credits used (needed for judge persona P4)
 - [x] **R-5.8 (P1)** Issuer list and detail pages (FR-6)
-- [~] **R-5.9 (P0)** Empty, loading, error, and degraded states for every page; mobile layout; keyboard-navigable tables; contrast check
-- [~] **R-5.10 (P1)** Shareable asset deep links with page titles and Open Graph tags (FR-9)
-- [ ] **R-5.11 (P1)** `UnderlyingVenues` panel from `tradfi_markets` (FR-11): handles zero, one, or many venues; labelled as context, not a price comparison
+- [x] **R-5.9 (P0)** Empty, loading, error, and degraded states for every page; mobile layout; keyboard-navigable tables; contrast check
+  - Mobile: tables become stacked cards below `lg` at 390px; loading skeleton, error boundary, 404 page; `:focus-visible` styles. Contrast is by palette (ink on paper), not an automated audit
+- [x] **R-5.10 (P1)** Shareable asset deep links with page titles and Open Graph tags (FR-9)
+  - Per-asset titles, descriptions, Open Graph and Twitter metadata. No generated OG image
+- [x] **R-5.11 (P1)** `UnderlyingVenues` panel from `tradfi_markets` (FR-11): handles zero, one, or many venues; labelled as context, not a price comparison
+  - Panel from `tradfi_markets` on asset pages, deduplicated by exchange+ticker, labelled context-only
 
 ## Phase 6: Own JSON API (P1)
 
@@ -159,9 +165,11 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-7.1 (P0)** Domain unit tests; 90%+ line coverage on `src/lib/domain`
 - [x] **R-7.2 (P0)** CMC client integration tests with mocked fetch
 - [x] **R-7.3 (P0)** Service fallback-order tests
-- [ ] **R-7.4 (P0)** One Playwright smoke test: board renders from snapshot with CMC mocked down
+- [x] **R-7.4 (P0)** One Playwright smoke test: board renders from snapshot with CMC mocked down
+  - 4 Playwright tests against a server with CMC pointed at a closed port: snapshot board, asset fallback, 390px overflow, 404 slugs
 - [x] **R-7.5 (P0)** GitHub Actions `ci.yml`: install, lint, typecheck, test, build, secret scan
-- [ ] **R-7.6 (P0)** Enforce import direction (ESLint boundaries or equivalent); domain may not import `fetch`, env, or other layers
+- [x] **R-7.6 (P0)** Enforce import direction (ESLint boundaries or equivalent); domain may not import `fetch`, env, or other layers
+  - ESLint blocks domain imports of cmc/services/cache/env/next/node:* plus the `fetch` and `process` globals
 - [ ] **R-7.7 (P1)** CI badge in README
 
 ## Phase 8: Deployment and resilience
@@ -248,6 +256,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Item | Status | Notes |
 |---|---|---|---|
+| 2026-12-04 | Wrappers are keyed on `crypto_id`; duplicates within an asset are dropped before counting (R-3.9) | Closed | 190/190 unique ids in the capture; dedupe is a guard, not a behaviour change |
+| 2026-12-04 | Root `loading.tsx` made `notFound()` return HTTP 200, because the shell streams first | Closed | Skeletons moved into `(board)`, `issuers/(list)`, `methodology` and `evidence`; detail routes have none so 404 keeps its status |
 | 2026-12-03 | Kill test (R-1.3) not yet run | Open | Decision gate for the whole idea |
 | 2026-12-03 | Real credit limits unknown (Q2) | Open | R-1.2 |
 | 2026-12-03 | DoraHacks page could not be fetched during research | Partly closed | Tracks tab text supplied by the user and checked: RWA weights match the global rubric (PRD section 8 updated). Q&A tab still unread (Q7) |
@@ -262,6 +272,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-04 | Mobile pass: replaced all four tables with stacked cards below `lg` (0 overflow at 390px on every route), fixed the half-width stat card and hid the desktop-only sort hint. Technical: upstream-failure matrix test, ESLint import boundaries for the domain layer, working `contract-check` (fixtures + `--live`), route loading/error/404 states with correct 404 statuses, cross-chain dedupe policy, underlying-venues panel, OG metadata, and a 4-test Playwright smoke suite. Snapshot rebuilt with venues (80 assets) | R-2.8, R-3.9, R-4.8, R-5.9 to R-5.13, R-7.4, R-7.6 | ~2 |
 | 2026-12-04 | Guarded the sample seed against overwriting real data (extracted `isRealSnapshotFile`, tested), wired the 90-day per-token divergence chart from v3 history into asset pages (capped at 4 wrappers, per-token failure tolerated), and shipped a neo-brutalist redesign across every page and component | R-4.9, R-5.4, R-5.12 | ~8 |
 | 2026-12-04 | Wired the real API: verified production shapes (`data.rwa_assets[]`, `rwa_id` params, string `error_code`, object `tradfi_markets.exchange`, id-keyed v3 history), rewrote schemas/endpoints/mappers, added 60s 429 wait and status-code checks. Kill test passed: 46 assets with 2+ liquid wrappers at $10k. Captured fixtures, built a live snapshot (80 assets) and captured evidence. `market-pairs` refused (403/1006) so R-1.8 is cut. Plan read: 450k credits/month, 600 req/min. Implemented domain, services, UI, JSON API and 75 tests | R-1.1 to R-1.7, R-2.1 to R-2.7, R-3.1 to R-3.8, R-4.1 to R-4.7, R-5.1 to R-5.3, R-5.6 to R-5.8, R-6.1, R-7.1 to R-7.3, R-7.5, R-10.2 to R-10.4 | ~40 |
 | 2026-12-04 | Scaffolded the repo to match `project_structure.md`: moved PRD, ARCHITECTURE, ARCHITECTURE_ESSENTIALS and project_structure into `docs/` (all existing links already assumed `docs/`), added CLAUDE.md, Next 16 + Tailwind 4 + Vitest bootstrap, domain data models, CMC wire schemas (draft), config/env, layered stubs, component and page placeholders, 6 script stubs, CI workflows, tests/unit smoke test, docs/HACKATHON.md, METHODOLOGY.md and API_FEEDBACK.md drafts. Added R-0.13. | R-0.8, R-0.10 to R-0.13 | 0 |
