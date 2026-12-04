@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 const NAV = [
-  { href: "/", label: "Board" },
+  { href: "/board", label: "Board" },
   { href: "/issuers", label: "Issuers" },
   { href: "/methodology", label: "Method" },
   { href: "/evidence", label: "Evidence" },

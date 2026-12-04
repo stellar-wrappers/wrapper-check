@@ -48,7 +48,7 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
           <p className="nb-kicker">
-            <Link href="/" className="border-b-2 border-ink hover:bg-acid">
+            <Link href="/board" className="border-b-2 border-ink hover:bg-acid">
               Board
             </Link>{" "}
             / {asset.assetType.replace(/_/g, " ")}

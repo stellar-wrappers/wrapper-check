@@ -11,8 +11,9 @@ Built for the **Build with CMC: API Hackathon Round 2**, track: **Real World Ass
 Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
 
 > Status: **live at [wrapper-check.vercel.app](https://wrapper-check.vercel.app)** on live CMC data.
-> Board, asset detail (with a 90-day per-token divergence chart), issuer pages, methodology,
-> evidence and the read-only JSON API render from `/v5/real-world-assets/*` plus
+> A landing page at `/` introduces the idea and hands over to the board at `/board`. Board, asset
+> detail (with a 90-day per-token divergence chart), issuer pages, methodology, evidence and the
+> read-only JSON API render from `/v5/real-world-assets/*` plus
 > `/v3/cryptocurrency/quotes/historical`. A committed snapshot (80 assets) is the fallback when CMC
 > is down or the key is missing, and `pnpm seed:sample` refuses to overwrite real data. Remaining
 > work: [`ROADMAP.md`](ROADMAP.md).
@@ -59,6 +60,20 @@ still builds and serves the committed snapshot, labelled `Snapshot fallback`.
 
 API budget on the hackathon Startup key: 450,000 credits/month, 600 requests/minute. A full
 board refresh is 2 credits (map is free); see ARCHITECTURE section 8.
+
+## Routes
+
+The landing page and the capability are deliberately separate: `/` explains the idea and hands
+over to `/board`, which is the data view.
+
+| Route | What it is |
+|---|---|
+| `/` | Landing page: the pitch, live proof numbers and the way in (no data tables) |
+| `/board` | Dispersion board (FR-1): sortable, filterable, mobile card list |
+| `/assets/[slug]` | One asset: wrapper comparison, venues, 90-day divergence chart |
+| `/issuers`, `/issuers/[id]` | Issuer rollups (FR-6) |
+| `/methodology`, `/evidence` | Formulas and thresholds; endpoints, credits and freshness |
+| `/api/v1/board`, `/api/v1/assets/[slug]` | Read-only JSON API (FR-8) |
 
 ## Rules the code follows
 

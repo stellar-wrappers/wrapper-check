@@ -51,9 +51,11 @@ wrapper-check/
 │   │   ├── layout.tsx
 │   │   ├── error.tsx              # Route error boundary (R-5.9)
 │   │   ├── not-found.tsx          # 404 page (R-5.9)
-│   │   ├── (board)/page.tsx       # Board (FR-1); grouped so its loading skeleton
-│   │   │                          # never applies to routes that can 404
-│   │   ├── (board)/loading.tsx
+│   │   ├── (landing)/             # Route group: `/` only, no URL segment
+│   │   │   ├── page.tsx          # Landing (R-5.14): the first page, no data tables
+│   │   │   └── loading.tsx        # Landing skeleton (scoped so 404 statuses stay 404)
+│   │   ├── board/page.tsx         # Board (FR-1); separate route from the landing page
+│   │   ├── board/loading.tsx
 │   │   ├── assets/[slug]/page.tsx # Asset detail (FR-2); no skeleton, keeps 404 status
 │   │   ├── issuers/(list)/page.tsx  # Issuer list (FR-6) + loading.tsx
 │   │   ├── issuers/[id]/page.tsx  # Issuer detail (FR-6)

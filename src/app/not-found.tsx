@@ -12,7 +12,7 @@ export default function NotFound() {
         asset may have a single wrapper, may not be in the RWA dataset, or the link may be wrong.
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href="/" className="nb-btn">
+        <Link href="/board" className="nb-btn">
           Back to the board
         </Link>
         <Link

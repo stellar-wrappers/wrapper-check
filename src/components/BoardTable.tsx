@@ -23,7 +23,7 @@ const MOBILE_SORTS: { key: BoardSort; label: string }[] = [
 function hrefFor(sort: BoardSort, assetType: string | undefined): string {
   const params = new URLSearchParams({ sort });
   if (assetType) params.set("type", assetType);
-  return `/?${params.toString()}`;
+  return `/board?${params.toString()}`;
 }
 
 export function BoardTable({

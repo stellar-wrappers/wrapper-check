@@ -41,6 +41,9 @@ export default defineConfig([
   {
     ignores: [
       ".next/**",
+      ".open-next/**",
+      ".wrangler/**",
+      "freebuff-sites-build/**",
       "node_modules/**",
       "playwright-report/**",
       "test-results/**",

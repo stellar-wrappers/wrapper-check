@@ -39,7 +39,7 @@ export default function RouteError({
         <button type="button" onClick={reset} className="nb-btn">
           Try again
         </button>
-        <Link href="/" className="border-[3px] border-ink bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.08em] shadow-[4px_4px_0_#111] hover:bg-acid">
+        <Link href="/board" className="border-[3px] border-ink bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.08em] shadow-[4px_4px_0_#111] hover:bg-acid">
           Back to the board
         </Link>
       </div>

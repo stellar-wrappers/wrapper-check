@@ -30,7 +30,7 @@ The repo is 100% ready when ALL of these are true:
 | 2 | CMC client and schemas | 8 / 8 | Done |
 | 3 | Domain logic | 9 / 9 | Done |
 | 4 | Services, cache, fallback | 9 / 9 | Done |
-| 5 | UI | 13 / 13 | Done (R-5.5 cut) |
+| 5 | UI | 14 / 14 | Done (R-5.5 cut) |
 | 6 | Own JSON API (P1) | 1 / 1 | Done |
 | 7 | Testing and CI | 8 / 8 | Done |
 | 8 | Deployment and resilience | 7 / 7 | Done |
@@ -157,6 +157,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
   - Per-asset titles, descriptions, Open Graph and Twitter metadata. No generated OG image
 - [x] **R-5.11 (P1)** `UnderlyingVenues` panel from `tradfi_markets` (FR-11): handles zero, one, or many venues; labelled as context, not a price comparison
   - Panel from `tradfi_markets` on asset pages, deduplicated by exchange+ticker, labelled context-only
+- [x] **R-5.14 (P1)** Landing page at `/` before the capability: marketing/explanation only, with live proof numbers, example spreads, destinations, method and scope; board moved to `/board`; nav, sort links, breadcrumbs, 404 and error CTAs repointed; loading skeleton scoped to the landing route group so 404 statuses stay 404
+  - Verified: lint (0 errors, 1 warning in generated `freebuff.open-next.config.ts`), typecheck, 100 unit tests, production build, and 6 Playwright smoke tests all green; no horizontal overflow at 390px or 1280px; primary CTA above the fold at both widths
 
 ## Phase 6: Own JSON API (P1)
 
@@ -291,6 +293,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-04 | Split marketing from product: new landing page at `/` (hero, live proof numbers, example spreads, destinations, method, scope) and the board moved to `/board`, with nav, sort links, breadcrumbs, 404 and error CTAs repointed. Landing skeleton scoped to a `(landing)` route group (keeps 404 statuses honest). Lint ignores extended for `.open-next/`, `.wrangler/` and `freebuff-sites-build/`. Verified: lint 0 errors, typecheck, 100 unit tests, production build, and 6 Playwright smoke tests all green; no overflow at 390px/1280px | R-5.14 | ~1 |
 | 2026-12-04 | Resilience and submission readiness: forced-snapshot and bad-key deployments both degrade cleanly (8 routes, no blank page), Basic-tier TTL rehearsal passed, 160-request load burst returned 100% 200 at 0 extra credits, pre-commit secret guard added and tested, snapshot refreshed (80 assets), full-history secret scan clean, ARCHITECTURE section 11 closed out. R-5.5 and Phase 9 cut with reasons | R-0.8, R-0.12, R-5.5, R-8.2 to R-8.7, R-9.1 to R-9.3, R-10.1, R-10.8, R-10.9 | ~6 |
 | 2026-12-04 | Deployed live to Vercel at https://wrapper-check.vercel.app: linked project `wrapper-check`, stored `CMC_PRO_API_KEY` as a production Secret (piped from `.env.local`, never printed), production build ready in 1m. Verified live data on all six pages plus the JSON API, correct 404, and no key in served HTML | R-8.1 | ~4 |
 | 2026-12-04 | CI on the first push was green (lint, typecheck, test, build plus gitleaks). Added the OpenSSF Scorecard workflow and both badges to the README. Tried a Freebuff Sites deployment: upload and publish succeeded but the Worker returned 502, so production was unpublished; hosting moved to Vercel. Sites preparation added `@opennextjs/cloudflare` and `wrangler` as devDependencies (deploy tooling only, no runtime dependency) | R-7.7, R-7.8, R-8.1 | 0 |
