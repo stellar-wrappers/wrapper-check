@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
+import { StatCard } from "@/components/StatCard";
 import { formatRatio, formatUsdCompact } from "@/lib/format";
 import { getIssuers } from "@/lib/services/issuers";
 
@@ -15,14 +16,18 @@ export const dynamic = "force-dynamic";
 export default async function IssuersPage() {
   const { data, freshness } = await getIssuers();
   const totalTokens = data.reduce((sum, issuer) => sum + issuer.tokenCount, 0);
+  const totalMarketCap = data.reduce((sum, issuer) => sum + issuer.totalTokenizedMarketCapUsd, 0);
 
   return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-2xl font-semibold">Issuers</h1>
-          <p className="max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
-            Who wraps which assets, and how concentrated the tokenized market is. Derived from the
+    <section className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <p className="nb-kicker inline-block border-2 border-ink bg-ink px-2 py-1 text-paper">
+            Issuer explorer
+          </p>
+          <h1 className="mt-4 text-4xl sm:text-5xl">Who wraps what</h1>
+          <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed">
+            Token counts, assets covered and share of the tokenized market cap. Derived from the
             same quote data as the board, so this page costs no extra API calls.
           </p>
         </div>
@@ -31,48 +36,49 @@ export default async function IssuersPage() {
 
       <SampleDataNotice freshness={freshness} />
 
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <StatCard label="Issuers" value={String(data.length)} tone="bg-acid" />
+        <StatCard label="Wrappers" value={String(totalTokens)} />
+        <StatCard label="Tokenized market cap" value={formatUsdCompact(totalMarketCap)} />
+      </div>
+
       {data.length === 0 ? (
-        <p className="rounded border border-neutral-300 p-6 text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
-          No issuer data is available in the current dataset.
-        </p>
+        <div className="border-[3px] border-ink bg-white p-8 shadow-[8px_8px_0_#111]">
+          <p className="font-display text-xl uppercase">No issuer data</p>
+          <p className="mt-2 text-sm">The current dataset has no wrappers with issuer ids.</p>
+        </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[34rem] border-collapse text-sm">
+        <div className="overflow-x-auto border-[3px] border-ink bg-white shadow-[8px_8px_0_#111]">
+          <table className="nb-table min-w-[36rem]">
             <caption className="sr-only">Issuers ranked by tokenized market cap.</caption>
             <thead>
-              <tr className="border-b border-neutral-300 text-left dark:border-neutral-700">
-                <th scope="col" className="py-2 pr-4 font-medium">Issuer</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Tokens</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Assets covered</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Tokenized mcap</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Share</th>
+              <tr>
+                <th scope="col">Issuer</th>
+                <th scope="col">Wrappers</th>
+                <th scope="col">Assets</th>
+                <th scope="col">Tokenized mcap</th>
+                <th scope="col">Share</th>
               </tr>
             </thead>
             <tbody>
               {data.map((issuer) => (
-                <tr key={issuer.issuerId} className="border-b border-neutral-200 dark:border-neutral-800">
-                  <td className="py-2 pr-4">
-                    <Link href={`/issuers/${issuer.issuerId}`} className="font-medium hover:underline">
+                <tr key={issuer.issuerId}>
+                  <td>
+                    <Link
+                      href={`/issuers/${issuer.issuerId}`}
+                      className="font-display text-sm uppercase underline decoration-[2px] underline-offset-2 hover:bg-acid"
+                    >
                       {issuer.name}
                     </Link>
-                    <div className="font-mono text-[10px] text-neutral-500">{issuer.issuerId}</div>
+                    <div className="font-mono text-[10px] text-neutral-600">{issuer.issuerId}</div>
                   </td>
-                  <td className="py-2 pr-4 tabular-nums">{issuer.tokenCount}</td>
-                  <td className="py-2 pr-4 tabular-nums">{issuer.assetsCovered}</td>
-                  <td className="py-2 pr-4 tabular-nums">
-                    {formatUsdCompact(issuer.totalTokenizedMarketCapUsd)}
-                  </td>
-                  <td className="py-2 pr-4 tabular-nums">{formatRatio(issuer.shareOfTotalMarketCap)}</td>
+                  <td className="num font-bold">{issuer.tokenCount}</td>
+                  <td className="num">{issuer.assetsCovered}</td>
+                  <td className="num">{formatUsdCompact(issuer.totalTokenizedMarketCapUsd)}</td>
+                  <td className="num font-bold">{formatRatio(issuer.shareOfTotalMarketCap)}</td>
                 </tr>
               ))}
             </tbody>
-            <tfoot>
-              <tr>
-                <td className="pt-2 text-xs text-neutral-500" colSpan={2}>
-                  {totalTokens} wrappers across {data.length} issuers
-                </td>
-              </tr>
-            </tfoot>
           </table>
         </div>
       )}

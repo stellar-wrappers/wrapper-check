@@ -13,7 +13,7 @@ export interface VenueLink {
 export function UnderlyingVenues({ venues }: { venues: VenueLink[] }) {
   if (venues.length === 0) {
     return (
-      <p className="text-sm text-neutral-500">
+      <p className="text-sm text-neutral-600">
         No trading venue listed for the underlying asset in this response.
       </p>
     );
@@ -24,16 +24,21 @@ export function UnderlyingVenues({ venues }: { venues: VenueLink[] }) {
       {venues.map((venue, index) => (
         <li
           key={`${venue.name ?? "venue"}-${venue.ticker ?? index}`}
-          className="rounded border border-neutral-300 px-2 py-1 dark:border-neutral-700"
+          className="border-[2px] border-ink bg-white px-2 py-1 shadow-[2px_2px_0_#111]"
         >
           {venue.url ? (
-            <a href={venue.url} rel="noreferrer noopener" target="_blank" className="hover:underline">
+            <a
+              href={venue.url}
+              rel="noreferrer noopener"
+              target="_blank"
+              className="font-bold underline decoration-[2px] underline-offset-2 hover:bg-acid"
+            >
               {venue.name ?? "Venue"}
             </a>
           ) : (
-            (venue.name ?? "Unknown venue")
+            <span className="font-bold">{venue.name ?? "Unknown venue"}</span>
           )}
-          {venue.ticker ? <span className="text-neutral-500"> · {venue.ticker}</span> : null}
+          {venue.ticker ? <span className="ml-1 font-mono text-xs">· {venue.ticker}</span> : null}
         </li>
       ))}
     </ul>

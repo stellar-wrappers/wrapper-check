@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
+import { StatCard } from "@/components/StatCard";
 import { formatUtc } from "@/lib/format";
 import { getEvidence } from "@/lib/services/evidence";
 
@@ -16,12 +17,15 @@ export default async function EvidencePage() {
 
   return (
     <section className="space-y-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-2xl space-y-2">
-          <h1 className="text-2xl font-semibold">Evidence</h1>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            Which CoinMarketCap endpoints this app calls, what each one costs, and what the app is
-            serving right now.
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <p className="nb-kicker inline-block border-2 border-ink bg-ink px-2 py-1 text-paper">
+            Evidence
+          </p>
+          <h1 className="mt-4 text-4xl sm:text-5xl">Calls, credits, timestamp</h1>
+          <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed">
+            Which CoinMarketCap endpoints this app calls, what each one costs, and exactly what the
+            app is serving right now.
           </p>
         </div>
         <FreshnessBadge freshness={evidence.freshness} />
@@ -29,47 +33,46 @@ export default async function EvidencePage() {
 
       <SampleDataNotice freshness={evidence.freshness} />
 
-      <div>
-        <h2 className="mb-2 text-lg font-semibold">Current dataset</h2>
-        <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-          <div>
-            <dt className="text-xs text-neutral-500">Served from</dt>
-            <dd className="font-medium">{evidence.freshness.source}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-neutral-500">Data timestamp</dt>
-            <dd>{formatUtc(evidence.freshness.asOf)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-neutral-500">Assets / wrappers</dt>
-            <dd className="tabular-nums">
-              {evidence.assetsShown} / {evidence.wrappersShown}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs text-neutral-500">CMC key</dt>
-            <dd>{evidence.keyConfigured ? "configured (server-side)" : "not configured"}</dd>
-          </div>
-        </dl>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatCard
+          label="Served from"
+          value={evidence.freshness.source}
+          tone="bg-acid"
+          note={formatUtc(evidence.freshness.asOf)}
+        />
+        <StatCard
+          label="Assets / wrappers"
+          value={`${evidence.assetsShown} / ${evidence.wrappersShown}`}
+        />
+        <StatCard
+          label="Credits this process"
+          value={String(evidence.credits.total)}
+          note={`${evidence.credits.requests} request(s)`}
+        />
+        <StatCard
+          label="CMC key"
+          value={evidence.keyConfigured ? "set" : "missing"}
+          note={evidence.keyConfigured ? "server-side only" : "serving fallback"}
+        />
       </div>
 
-      <div>
-        <h2 className="mb-2 text-lg font-semibold">Endpoints used</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[38rem] border-collapse text-sm">
+      <div className="space-y-3">
+        <h2 className="text-2xl">Endpoints used</h2>
+        <div className="overflow-x-auto border-[3px] border-ink bg-white shadow-[8px_8px_0_#111]">
+          <table className="nb-table min-w-[42rem]">
             <thead>
-              <tr className="border-b border-neutral-300 text-left dark:border-neutral-700">
-                <th scope="col" className="py-2 pr-4 font-medium">Endpoint</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Purpose</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Credits</th>
+              <tr>
+                <th scope="col">Endpoint</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">Credits</th>
               </tr>
             </thead>
             <tbody>
               {evidence.endpoints.map((endpoint) => (
-                <tr key={endpoint.endpoint} className="border-b border-neutral-200 dark:border-neutral-800">
-                  <td className="py-2 pr-4 font-mono text-xs">{endpoint.endpoint}</td>
-                  <td className="py-2 pr-4">{endpoint.purpose}</td>
-                  <td className="py-2 pr-4">{endpoint.credits}</td>
+                <tr key={endpoint.endpoint}>
+                  <td className="font-mono text-[11px] font-bold">{endpoint.endpoint}</td>
+                  <td>{endpoint.purpose}</td>
+                  <td className="num whitespace-nowrap">{endpoint.credits}</td>
                 </tr>
               ))}
             </tbody>
@@ -77,41 +80,52 @@ export default async function EvidencePage() {
         </div>
       </div>
 
-      <div>
-        <h2 className="mb-2 text-lg font-semibold">Credits used this process</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          {evidence.credits.total} credits across {evidence.credits.requests} upstream request(s).
-          Per-instance counters only; the authoritative usage lives in the CMC account.
-        </p>
-        {Object.keys(evidence.credits.byOperation).length > 0 ? (
-          <ul className="mt-2 text-sm">
-            {Object.entries(evidence.credits.byOperation).map(([operation, credits]) => (
-              <li key={operation}>
-                <span className="font-mono text-xs">{operation}</span>: {credits}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+      <div className="space-y-3">
+        <h2 className="text-2xl">Credit accounting</h2>
+        <div className="border-[3px] border-ink bg-white p-4 shadow-[8px_8px_0_#111]">
+          <p className="text-sm">
+            <span className="font-mono text-lg font-bold">{evidence.credits.total}</span> credits
+            across {evidence.credits.requests} upstream request(s) in this process. Per-instance
+            counters; the authoritative usage lives in the CMC account.
+          </p>
+          {Object.keys(evidence.credits.byOperation).length > 0 ? (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {Object.entries(evidence.credits.byOperation).map(([operation, credits]) => (
+                <li
+                  key={operation}
+                  className="border-2 border-ink bg-paper px-2 py-1 font-mono text-[11px] shadow-[2px_2px_0_#111]"
+                >
+                  {operation}: <strong>{credits}</strong>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <h2 className="text-lg font-semibold">What a real call looks like</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+      <div className="space-y-3">
+        <h2 className="text-2xl">What a real call looks like</h2>
+        <p className="max-w-3xl text-sm">
           The key is read from the server environment and sent as a request header. It never
-          reaches the browser, a log line, or an error message. Captured, redacted responses land
-          in <code>docs/evidence/</code> (R-10.4).
+          reaches the browser, a log line, or an error message. Captured, redacted responses live
+          in <code className="border-2 border-ink bg-white px-1 font-mono text-xs">docs/evidence/</code>.
         </p>
-        <pre className="overflow-x-auto rounded border border-neutral-300 p-3 text-xs dark:border-neutral-700">
+        <pre className="nb-pre">
 {`// src/lib/cmc/endpoints.ts
 export async function getRwaQuotesLatest(rwaIds: number[]) {
   return getParsed(
     "/v5/real-world-assets/quotes/latest",
-    { id: rwaIds.join(",") },   // batched, 250 ids per call
+    { rwa_id: rwaIds.join(",") },   // batched, 250 ids per call
     rwaQuotesLatestResponseSchema,
     "quotes_latest",
     REVALIDATE.quotes,
   );
-}`}
+}
+
+// src/lib/services/asset.ts — divergence, one v3 call per wrapper
+const response = await singleflight(\`crypto-history:\${cryptoId}\`, () =>
+  getCryptoHistorical(cryptoId, timeStart, timeEnd),
+);`}
         </pre>
       </div>
     </section>

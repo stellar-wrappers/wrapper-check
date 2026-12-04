@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BoardTable, type BoardSort } from "@/components/BoardTable";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
+import { StatCard } from "@/components/StatCard";
 import { BOARD_SORTS } from "@/lib/config";
 import type { AssetType, BoardRow } from "@/lib/domain/types";
 import { formatBps, formatUsdCompact } from "@/lib/format";
@@ -40,9 +41,7 @@ function sortRows(rows: BoardRow[], sort: BoardSort): BoardRow[] {
       return sorted.sort((a, b) => a.asset.symbol.localeCompare(b.asset.symbol));
     case "market_cap":
     default:
-      return sorted.sort(
-        (a, b) => b.totalTokenizedMarketCapUsd - a.totalTokenizedMarketCapUsd,
-      );
+      return sorted.sort((a, b) => b.totalTokenizedMarketCapUsd - a.totalTokenizedMarketCapUsd);
   }
 }
 
@@ -66,14 +65,23 @@ export default async function BoardPage({
     return widest === null ? row.snapshot.spreadBps : Math.max(widest, row.snapshot.spreadBps);
   }, null);
 
+  const totalMarketCap = rows.reduce((sum, row) => sum + row.totalTokenizedMarketCapUsd, 0);
+
   return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-2xl space-y-2">
-          <h1 className="text-2xl font-semibold">Same asset, different wrapper</h1>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            Assets with two or more tokenized wrappers. Compare how far apart the wrappers are
-            in price, and how much of the market each one carries.
+    <section className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <p className="nb-kicker inline-block border-2 border-ink bg-ink px-2 py-1 text-paper">
+            RWA dispersion board
+          </p>
+          <h1 className="mt-4 text-4xl sm:text-6xl">
+            Same asset,
+            <br />
+            <span className="bg-acid px-1">different wrapper.</span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed">
+            One underlying, several tokenized wrappers, often from different issuers. This board
+            puts them side by side and measures the spread between the ones that actually trade.
           </p>
         </div>
         <FreshnessBadge freshness={freshness} />
@@ -81,46 +89,49 @@ export default async function BoardPage({
 
       <SampleDataNotice freshness={freshness} />
 
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <form method="get" className="flex items-end gap-2 text-sm">
-          <input type="hidden" name="sort" value={sort} />
-          <label className="space-y-1">
-            <span className="block text-xs text-neutral-500">Asset type</span>
-            <select
-              name="type"
-              defaultValue={assetType ?? ""}
-              className="rounded border border-neutral-300 bg-transparent px-2 py-1 dark:border-neutral-700"
-            >
-              <option value="">All types</option>
-              {ASSET_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type.replace(/_/g, " ")}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="submit" className="rounded border border-neutral-300 px-3 py-1 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
-            Apply
-          </button>
-        </form>
-
-        <dl className="flex gap-6 text-sm">
-          <div>
-            <dt className="text-xs text-neutral-500">Assets shown</dt>
-            <dd className="tabular-nums">{rows.length}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-neutral-500">Tokenized market cap</dt>
-            <dd className="tabular-nums">
-              {formatUsdCompact(rows.reduce((sum, row) => sum + row.totalTokenizedMarketCapUsd, 0))}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs text-neutral-500">Widest spread</dt>
-            <dd className="tabular-nums">{formatBps(widestSpread)}</dd>
-          </div>
-        </dl>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <StatCard
+          label="Assets with 2+ wrappers"
+          value={String(rows.length)}
+          tone="bg-acid"
+          note={assetType ? `filtered: ${assetType.replace(/_/g, " ")}` : "all asset types"}
+        />
+        <StatCard
+          label="Tokenized market cap"
+          value={formatUsdCompact(totalMarketCap)}
+          note="sum of wrapper caps shown"
+        />
+        <StatCard
+          label="Widest spread"
+          value={formatBps(widestSpread)}
+          tone="bg-white"
+          note="highest max-min gap in view"
+        />
       </div>
+
+      <form
+        method="get"
+        className="flex flex-wrap items-end gap-4 border-[3px] border-ink bg-white p-3 shadow-[6px_6px_0_#111]"
+      >
+        <input type="hidden" name="sort" value={sort} />
+        <label className="space-y-1">
+          <span className="nb-label">Asset type</span>
+          <select name="type" defaultValue={assetType ?? ""} className="nb-input block">
+            <option value="">All types</option>
+            {ASSET_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {type.replace(/_/g, " ")}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="submit" className="nb-btn">
+          Apply filter
+        </button>
+        <p className="nb-kicker ml-auto text-neutral-600">
+          sort: click a column header
+        </p>
+      </form>
 
       <BoardTable rows={rows} sort={sort} assetType={assetType} />
       <DisclaimerBanner />

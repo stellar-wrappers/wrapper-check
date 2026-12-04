@@ -1,11 +1,11 @@
 /**
- * Build the committed sample snapshot (`fixtures/snapshot/board.json`).
+ * Build the sample snapshot (`fixtures/snapshot/board.json`) used when there is
+ * no CMC key. It is NOT recorded CMC data: hand-built inputs run through the
+ * real domain functions, marked `sample: true` and labelled in the UI.
  *
- * This is NOT recorded CMC data. It is hand-built sample input run through the
- * real domain functions, so the shipped fallback is internally consistent and
- * the app can render with CMC unreachable or without a key. The file is marked
- * `sample: true` and the UI labels it. Replace it with real data via
- * `scripts/build-snapshot.ts` once a CMC key is configured (R-8.5).
+ * Refuses to overwrite a real snapshot: fake numbers must never replace recorded
+ * market data that the deployed app falls back to. Use `pnpm build:snapshot` to
+ * refresh real data; delete the file deliberately if you truly want samples.
  *
  * Usage: pnpm seed:sample
  */
@@ -13,6 +13,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import { isRealSnapshotFile } from "../src/lib/cache/snapshot";
 import { DISPERSION_CONFIG, SNAPSHOT_PATH } from "../src/lib/config";
 import { computeDispersion, totalMarketCapUsd } from "../src/lib/domain/dispersion";
 import type { AssetType, BoardRow, DispersionSnapshot, WrapperToken } from "../src/lib/domain/types";
@@ -145,13 +146,23 @@ const SAMPLE: SampleAsset[] = [
 ];
 
 async function main(): Promise<void> {
+  const target = path.join(process.cwd(), SNAPSHOT_PATH);
+
+  if (await isRealSnapshotFile(target)) {
+    console.error(
+      `refusing to overwrite ${SNAPSHOT_PATH}: it holds a real snapshot, not sample data.\n` +
+        "Refresh it from CMC with `pnpm build:snapshot`, or delete the file deliberately if you really want samples.",
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   const builtAt = new Date().toISOString();
   const board: BoardRow[] = [];
   const assets: Record<string, DispersionSnapshot> = {};
 
   for (const sample of SAMPLE) {
-    const { tokens, ...assetFields } = sample;
-    const asset = assetFields;
+    const { tokens, ...asset } = sample;
     const snapshot = computeDispersion(
       { asset, tokens, asOf: builtAt, fetchedAt: builtAt },
       DISPERSION_CONFIG,
@@ -169,7 +180,6 @@ async function main(): Promise<void> {
   board.sort((a, b) => b.totalTokenizedMarketCapUsd - a.totalTokenizedMarketCapUsd);
 
   const payload = { builtAt, sample: true, board, assets };
-  const target = path.join(process.cwd(), SNAPSHOT_PATH);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
 
@@ -180,3 +190,5 @@ main().catch((error: unknown) => {
   console.error(error);
   process.exitCode = 1;
 });
+
+export {};

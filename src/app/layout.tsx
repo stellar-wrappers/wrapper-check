@@ -11,25 +11,51 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/", label: "Board" },
   { href: "/issuers", label: "Issuers" },
-  { href: "/methodology", label: "Methodology" },
+  { href: "/methodology", label: "Method" },
   { href: "/evidence", label: "Evidence" },
 ] as const;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="antialiased">
-        <header className="border-b border-neutral-200 dark:border-neutral-800">
-          <nav className="mx-auto flex max-w-5xl gap-4 px-4 py-3 text-sm">
-            <span className="font-semibold">Wrapper Check</span>
-            {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="text-neutral-600 hover:underline dark:text-neutral-400">
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+      <body className="min-h-screen bg-paper text-ink">
+        <header className="border-b-[4px] border-ink bg-paper">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-4">
+            <Link
+              href="/"
+              className="border-[3px] border-ink bg-ink px-3 py-1.5 font-display text-sm font-black uppercase tracking-[0.08em] text-paper"
+            >
+              Wrapper<span className="text-acid">/</span>Check
+            </Link>
+            <nav aria-label="Main" className="flex flex-wrap gap-2 text-xs font-black uppercase">
+              {NAV.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="border-[3px] border-ink bg-white px-2.5 py-1.5 tracking-[0.08em] transition-transform hover:-translate-y-0.5 hover:bg-acid"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <span className="nb-kicker ml-auto hidden text-neutral-600 sm:block">
+              CMC API · RWA track
+            </span>
+          </div>
         </header>
-        <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+
+        <main className="mx-auto max-w-6xl px-4 py-10">{children}</main>
+
+        <footer className="mt-10 border-t-[4px] border-ink bg-paper">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs">
+            <p className="font-bold uppercase tracking-wide">
+              Informational only · not financial advice
+            </p>
+            <p className="font-mono text-neutral-600">
+              Built on CoinMarketCap API data · #BuildwithCMC
+            </p>
+          </div>
+        </footer>
       </body>
     </html>
   );

@@ -1,13 +1,33 @@
 import type { Flag } from "@/lib/domain/types";
 
-const LABELS: Record<Flag, { text: string; hint: string }> = {
-  SUSPECT_PRICE: { text: "suspect price", hint: "Far from the wrappers' median price; excluded." },
-  LOW_LIQUIDITY: { text: "low liquidity", hint: "24h volume below the floor; excluded." },
-  STRUCTURAL: { text: "structural", hint: "Value-accruing asset type; gaps are expected." },
-  SINGLE_WRAPPER: { text: "single wrapper", hint: "Only one token; no dispersion." },
-  OUTSIDE_SESSION: { text: "outside session", hint: "Underlying market is closed." },
-  UNKNOWN_SESSION: { text: "unknown session", hint: "No US exchange known for this asset." },
-  STALE: { text: "stale", hint: "Older than the freshness window." },
+const LABELS: Record<Flag, { text: string; hint: string; tone: string }> = {
+  SUSPECT_PRICE: {
+    text: "suspect price",
+    hint: "Far from the wrappers' median price; excluded from the reference and spread.",
+    tone: "bg-hot",
+  },
+  LOW_LIQUIDITY: {
+    text: "low liquidity",
+    hint: "24h volume below the floor, or too few wrappers for a reference price.",
+    tone: "bg-amber",
+  },
+  STRUCTURAL: {
+    text: "structural",
+    hint: "Value-accruing asset type; cross-wrapper gaps are expected.",
+    tone: "bg-sky",
+  },
+  SINGLE_WRAPPER: { text: "single wrapper", hint: "Only one token; no dispersion.", tone: "bg-sky" },
+  OUTSIDE_SESSION: {
+    text: "outside session",
+    hint: "The underlying market is closed, so its last price is old by design.",
+    tone: "bg-white",
+  },
+  UNKNOWN_SESSION: {
+    text: "unknown session",
+    hint: "No US exchange known for this asset, so session hours cannot be applied.",
+    tone: "bg-white",
+  },
+  STALE: { text: "stale", hint: "Older than the freshness window during an open session.", tone: "bg-hot" },
 };
 
 export function FlagBadge({ flag }: { flag: Flag }) {
@@ -15,7 +35,7 @@ export function FlagBadge({ flag }: { flag: Flag }) {
   return (
     <span
       title={label.hint}
-      className="inline-block rounded bg-neutral-200 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+      className={`inline-block border-2 border-ink px-1.5 py-0.5 text-[9px] font-black uppercase tracking-[0.08em] shadow-[2px_2px_0_#111] ${label.tone}`}
     >
       {label.text}
     </span>

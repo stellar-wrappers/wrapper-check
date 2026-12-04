@@ -55,6 +55,10 @@ export const REQUEST_TIMEOUT_MS = 10_000;
 /** Committed fallback data (R-4.2). */
 export const SNAPSHOT_PATH = "fixtures/snapshot/board.json";
 
+/** Divergence chart window in days, and the most tokens to fetch history for. */
+export const DIVERGENCE_WINDOW_DAYS = 90;
+export const MAX_DIVERGENCE_TOKENS = 4;
+
 /** Default domain config; tests override individual fields. */
 export const DISPERSION_CONFIG: DispersionConfig = {
   minVolumeUsd: MIN_VOLUME_USD,

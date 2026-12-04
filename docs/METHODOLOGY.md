@@ -22,6 +22,14 @@ use for comparison (decision D10).
 | Spread | `(max - min) / min * 10,000` bps over included wrappers | R-3.4 |
 | Turnover | 24h volume / market cap; null when market cap is missing or not positive | R-3.4 |
 
+## Divergence history
+
+Asset pages chart the daily spread over the last 90 days, computed from each wrapper's own
+token history (`/v3/cryptocurrency/quotes/historical` by `crypto_id`) on one UTC daily grid.
+Days where fewer than two wrappers report a price are left as gaps; the line breaks instead
+of interpolating. The RWA aggregate series is never mixed into this chart, because its daily
+periods start on a different clock per asset type.
+
 ## Flags
 
 Filled in by R-3.5 and R-3.6. `STRUCTURAL` marks asset types where cross-wrapper gaps are

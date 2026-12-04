@@ -7,51 +7,55 @@ export function WrapperTable({ snapshot }: { snapshot: DispersionSnapshot }) {
 
   return (
     <div className="space-y-2">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[46rem] border-collapse text-sm">
+      <div className="overflow-x-auto border-[3px] border-ink bg-white shadow-[8px_8px_0_#111]">
+        <table className="nb-table min-w-[48rem]">
           <caption className="sr-only">
             Each tokenized wrapper of this asset, its price and its distance from the reference
             price.
           </caption>
           <thead>
-            <tr className="border-b border-neutral-300 text-left dark:border-neutral-700">
-              <th scope="col" className="py-2 pr-4 font-medium">Wrapper</th>
-              <th scope="col" className="py-2 pr-4 font-medium">Issuer</th>
-              <th scope="col" className="py-2 pr-4 font-medium">Price</th>
-              <th scope="col" className="py-2 pr-4 font-medium">Deviation</th>
-              <th scope="col" className="py-2 pr-4 font-medium">24h volume</th>
-              <th scope="col" className="py-2 pr-4 font-medium">Market cap</th>
-              <th scope="col" className="py-2 pr-4 font-medium">Turnover</th>
-              <th scope="col" className="py-2 pr-4 font-medium">Flags</th>
+            <tr>
+              <th scope="col">Wrapper</th>
+              <th scope="col">Issuer</th>
+              <th scope="col">Price</th>
+              <th scope="col">Deviation</th>
+              <th scope="col">24h volume</th>
+              <th scope="col">Market cap</th>
+              <th scope="col">Turnover</th>
+              <th scope="col">Flags</th>
             </tr>
           </thead>
           <tbody>
             {snapshot.wrappers.map((wrapper) => (
               <tr
                 key={wrapper.token.cryptoId}
-                className="border-b border-neutral-200 align-top dark:border-neutral-800"
+                className={wrapper.included ? undefined : "opacity-70"}
               >
-                <td className="py-2 pr-4 font-medium">{wrapper.token.symbol}</td>
-                <td className="py-2 pr-4">{wrapper.token.issuerName ?? "—"}</td>
-                <td className="py-2 pr-4 tabular-nums">{formatUsdPrice(wrapper.token.priceUsd)}</td>
-                <td className="py-2 pr-4 tabular-nums">
+                <td>
+                  <span className="font-display text-sm uppercase">{wrapper.token.symbol}</span>
+                  {wrapper.included ? null : (
+                    <span className="nb-kicker ml-2 text-hot">excluded</span>
+                  )}
+                </td>
+                <td className="text-xs font-bold">{wrapper.token.issuerName ?? "—"}</td>
+                <td className="num font-bold">{formatUsdPrice(wrapper.token.priceUsd)}</td>
+                <td className="num">
                   {twoWrappers && wrapper.deviationBps !== null ? (
-                    <span title="With two wrappers the deviations mirror each other; use the spread.">
+                    <span
+                      title="With two wrappers the deviations mirror each other; read the spread."
+                      className="text-neutral-500"
+                    >
                       —
                     </span>
                   ) : (
                     formatBps(wrapper.deviationBps)
                   )}
                 </td>
-                <td className="py-2 pr-4 tabular-nums">
-                  {formatUsdCompact(wrapper.token.volume24hUsd)}
-                </td>
-                <td className="py-2 pr-4 tabular-nums">
-                  {formatUsdCompact(wrapper.token.marketCapUsd)}
-                </td>
-                <td className="py-2 pr-4 tabular-nums">{formatRatio(wrapper.turnover)}</td>
-                <td className="py-2 pr-4">
-                  <div className="flex flex-wrap gap-1">
+                <td className="num">{formatUsdCompact(wrapper.token.volume24hUsd)}</td>
+                <td className="num">{formatUsdCompact(wrapper.token.marketCapUsd)}</td>
+                <td className="num">{formatRatio(wrapper.turnover)}</td>
+                <td>
+                  <div className="flex max-w-[14rem] flex-wrap gap-1">
                     {wrapper.flags.map((flag) => (
                       <FlagBadge key={flag} flag={flag} />
                     ))}
@@ -65,9 +69,9 @@ export function WrapperTable({ snapshot }: { snapshot: DispersionSnapshot }) {
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-neutral-500">
-        Deviation is measured against the volume-weighted reference price of the wrappers that
-        are liquid and not suspect.{" "}
+      <p className="text-xs">
+        Deviation is measured against the volume-weighted reference price of wrappers that are
+        liquid and not suspect.{" "}
         {twoWrappers ? "With two wrappers, read the spread instead." : ""}
       </p>
     </div>

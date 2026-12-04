@@ -8,7 +8,7 @@ export type BoardSort = "market_cap" | "spread" | "wrappers" | "asset";
 
 const HEADERS: { key: BoardSort; label: string }[] = [
   { key: "asset", label: "Asset" },
-  { key: "wrappers", label: "Wrappers" },
+  { key: "wrappers", label: "Wraps" },
   { key: "market_cap", label: "Tokenized mcap" },
   { key: "spread", label: "Spread" },
 ];
@@ -30,56 +30,60 @@ export function BoardTable({
 }) {
   if (rows.length === 0) {
     return (
-      <p className="rounded border border-neutral-300 p-6 text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
-        No assets match this filter. Try another asset type, or clear the filter.
-      </p>
+      <div className="border-[3px] border-ink bg-white p-8 shadow-[8px_8px_0_#111]">
+        <p className="font-display text-xl uppercase">No assets match this filter</p>
+        <p className="mt-2 text-sm">Try another asset type, or clear the filter.</p>
+      </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[42rem] border-collapse text-sm">
+    <div className="overflow-x-auto border-[3px] border-ink bg-white shadow-[8px_8px_0_#111]">
+      <table className="nb-table min-w-[44rem]">
         <caption className="sr-only">
           Real-world assets with two or more tokenized wrappers, with the spread between them.
         </caption>
         <thead>
-          <tr className="border-b border-neutral-300 text-left dark:border-neutral-700">
-            {HEADERS.map((header) => (
-              <th key={header.key} scope="col" className="py-2 pr-4 font-medium">
-                <Link
-                  href={hrefFor(header.key, assetType)}
-                  className={header.key === sort ? "underline" : "hover:underline"}
-                  aria-current={header.key === sort ? "true" : undefined}
-                >
-                  {header.label}
-                </Link>
-              </th>
-            ))}
-            <th scope="col" className="py-2 pr-4 font-medium">
-              Flags
-            </th>
+          <tr>
+            {HEADERS.map((header) => {
+              const active = header.key === sort;
+              return (
+                <th key={header.key} scope="col" aria-sort={active ? "descending" : "none"}>
+                  <Link
+                    href={hrefFor(header.key, assetType)}
+                    className="inline-flex items-center gap-1 hover:underline"
+                  >
+                    {header.label}
+                    <span aria-hidden className={active ? "opacity-100" : "opacity-25"}>
+                      ▾
+                    </span>
+                  </Link>
+                </th>
+              );
+            })}
+            <th scope="col">Flags</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr
-              key={row.asset.rwaId}
-              className="border-b border-neutral-200 align-top dark:border-neutral-800"
-            >
-              <td className="py-2 pr-4">
-                <Link href={`/assets/${row.asset.slug}`} className="font-medium hover:underline">
+            <tr key={row.asset.rwaId}>
+              <td>
+                <Link
+                  href={`/assets/${row.asset.slug}`}
+                  className="font-display text-sm uppercase underline decoration-[2px] underline-offset-2 hover:bg-acid"
+                >
                   {row.asset.symbol}
                 </Link>
-                <div className="text-xs text-neutral-600 dark:text-neutral-400">{row.asset.name}</div>
-                <div className="text-xs text-neutral-500">{row.asset.assetType.replace(/_/g, " ")}</div>
+                <div className="text-xs font-bold">{row.asset.name}</div>
+                <div className="nb-kicker text-neutral-600">
+                  {row.asset.assetType.replace(/_/g, " ")}
+                </div>
               </td>
-              <td className="py-2 pr-4 tabular-nums">{row.wrapperCount}</td>
-              <td className="py-2 pr-4 tabular-nums">
-                {formatUsdCompact(row.totalTokenizedMarketCapUsd)}
-              </td>
-              <td className="py-2 pr-4 tabular-nums">{formatBps(row.snapshot.spreadBps)}</td>
-              <td className="py-2 pr-4">
-                <div className="flex flex-wrap gap-1">
+              <td className="num text-base font-bold">{row.wrapperCount}</td>
+              <td className="num">{formatUsdCompact(row.totalTokenizedMarketCapUsd)}</td>
+              <td className="num text-base font-bold">{formatBps(row.snapshot.spreadBps)}</td>
+              <td>
+                <div className="flex max-w-[16rem] flex-wrap gap-1">
                   {row.snapshot.assetFlags.map((flag) => (
                     <FlagBadge key={flag} flag={flag} />
                   ))}

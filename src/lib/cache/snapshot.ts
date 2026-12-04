@@ -44,6 +44,26 @@ export async function readSnapshot(): Promise<SnapshotFile> {
   return cached;
 }
 
+/**
+ * True when a snapshot file already holds recorded data rather than samples.
+ *
+ * A missing file is not "real", so the sample seed can create one. A malformed
+ * file counts as real, so a corrupt fallback is never silently replaced by
+ * sample numbers. `scripts/sample-snapshot.ts` refuses to write in that case.
+ */
+export async function isRealSnapshotFile(filePath: string): Promise<boolean> {
+  try {
+    const parsed = JSON.parse(await readFile(filePath, "utf8")) as {
+      sample?: boolean;
+      board?: unknown[];
+    };
+    return parsed.sample !== true && Array.isArray(parsed.board) && parsed.board.length > 0;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    return true;
+  }
+}
+
 /** Test helper. */
 export function resetSnapshotCache(): void {
   cached = null;

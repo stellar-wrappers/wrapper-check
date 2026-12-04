@@ -1,13 +1,19 @@
 /**
- * Asset detail service (R-4.5, FR-2).
+ * Asset detail service (R-4.5, FR-2, R-3.8).
  *
- * Reads through the board service so one page view never costs a second set of
- * upstream calls. Divergence history stays lazy (one call per token) and is
- * deferred (P1, cut order 5).
+ * Reads the asset through the board service so a page view never costs a second
+ * set of quotes. Divergence history is the one deliberate extra cost: one v3
+ * call per wrapper, capped at MAX_DIVERGENCE_TOKENS and cached for 6 hours.
+ * History is on the per-token UTC daily grid, never mixed with RWA aggregates (D5).
  */
 
+import { DIVERGENCE_WINDOW_DAYS, MAX_DIVERGENCE_TOKENS } from "@/lib/config";
+import { singleflight } from "@/lib/cache/singleflight";
+import { cryptoHistoryPoints, getCryptoHistorical } from "@/lib/cmc/endpoints";
+import { divergenceSeries, type TokenSeries } from "@/lib/domain/history";
 import type {
   DispersionSnapshot,
+  DivergencePoint,
   RwaAsset,
   ServiceResult,
 } from "@/lib/domain/types";
@@ -18,6 +24,15 @@ export interface AssetView {
   snapshot: DispersionSnapshot;
   wrapperCount: number;
   totalTokenizedMarketCapUsd: number;
+}
+
+export interface DivergenceView {
+  points: DivergencePoint[];
+  tokens: { cryptoId: number; symbol: string }[];
+  /** Wrappers whose history failed or was too sparse to chart. */
+  skipped: string[];
+  from: string;
+  to: string;
 }
 
 /** Look up one asset by slug (or numeric rwa_id) from the board dataset. */
@@ -36,5 +51,76 @@ export async function getAssetBySlug(slug: string): Promise<ServiceResult<AssetV
       totalTokenizedMarketCapUsd: row.totalTokenizedMarketCapUsd,
     },
     freshness: board.freshness,
+  };
+}
+
+function isoDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+/**
+ * Spread across wrappers over time. Returns null when fewer than two wrappers
+ * have history, so the page can hide the chart instead of showing an empty box.
+ */
+export async function getAssetDivergence(
+  slug: string,
+): Promise<ServiceResult<DivergenceView> | null> {
+  const assetResult = await getAssetBySlug(slug);
+  if (!assetResult) return null;
+
+  const wrappers = assetResult.data.snapshot.wrappers
+    .filter((wrapper) => wrapper.included)
+    .sort((a, b) => (b.token.marketCapUsd ?? 0) - (a.token.marketCapUsd ?? 0))
+    .slice(0, MAX_DIVERGENCE_TOKENS);
+
+  if (wrappers.length < 2) return null;
+
+  const to = new Date();
+  const from = new Date(to.getTime() - DIVERGENCE_WINDOW_DAYS * 86_400_000);
+  const timeStart = isoDay(from);
+  const timeEnd = isoDay(to);
+
+  const series: TokenSeries[] = [];
+  const skipped: string[] = [];
+
+  await Promise.all(
+    wrappers.map(async (wrapper) => {
+      const { cryptoId, symbol } = wrapper.token;
+      try {
+        const response = await singleflight(`crypto-history:${cryptoId}`, () =>
+          getCryptoHistorical(cryptoId, timeStart, timeEnd),
+        );
+        const points = cryptoHistoryPoints(response, cryptoId);
+        if (points.length < 2) {
+          skipped.push(symbol || String(cryptoId));
+          return;
+        }
+        series.push({ cryptoId, points, symbol });
+      } catch {
+        // One wrapper's history failing must not blank the chart (rule 7).
+        skipped.push(symbol || String(cryptoId));
+      }
+    }),
+  );
+
+  if (series.length < 2) return null;
+
+  const points = divergenceSeries(series);
+  if (points.length === 0) return null;
+
+  series.sort((a, b) => a.cryptoId - b.cryptoId);
+
+  return {
+    data: {
+      points,
+      tokens: series.map((entry) => ({
+        cryptoId: entry.cryptoId,
+        symbol: entry.symbol ?? String(entry.cryptoId),
+      })),
+      skipped: skipped.sort(),
+      from: timeStart,
+      to: timeEnd,
+    },
+    freshness: assetResult.freshness,
   };
 }

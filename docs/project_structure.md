@@ -65,6 +65,7 @@ wrapper-check/
 │   │   ├── FlagBadge.tsx
 │   │   ├── UnderlyingVenues.tsx   # FR-11: links to where the underlying trades (from tradfi_markets)
 │   │   ├── FreshnessBadge.tsx
+│   │   ├── StatCard.tsx
 │   │   └── DisclaimerBanner.tsx
 │   │
 │   └── lib/

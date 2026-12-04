@@ -7,10 +7,11 @@ wrappers**, not arbitrage and not a premium to the underlying asset.
 Built for the **Build with CMC: API Hackathon Round 2**, track: **Real World Assets**.
 Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
 
-> Status: **working locally on live CMC data.** Board, asset detail, issuer pages, methodology,
-> evidence and the read-only JSON API render from `/v5/real-world-assets/*`. A committed snapshot
-> (80 assets) is the fallback when CMC is down or the key is missing. Not deployed yet.
-> Remaining work: [`ROADMAP.md`](ROADMAP.md).
+> Status: **working locally on live CMC data.** Board, asset detail (with a 90-day per-token
+> divergence chart), issuer pages, methodology, evidence and the read-only JSON API render from
+> `/v5/real-world-assets/*` plus `/v3/cryptocurrency/quotes/historical`. A committed snapshot
+> (80 assets) is the fallback when CMC is down or the key is missing, and `pnpm seed:sample`
+> refuses to overwrite real data. Not deployed yet. Remaining work: [`ROADMAP.md`](ROADMAP.md).
 
 ## Run locally
 
@@ -29,7 +30,7 @@ Useful data scripts (they cost credits; each is deliberate, never polled):
 pnpm kill-test          # viability gate: assets with 2+ liquid wrappers
 pnpm capture:fixtures   # redacted real responses into fixtures/cmc
 pnpm build:snapshot     # refresh the committed fallback from live data
-pnpm seed:sample        # no-key sample snapshot (clearly labelled in the UI)
+pnpm seed:sample        # no-key sample snapshot; refuses if a real one is committed
 ```
 
 ```bash

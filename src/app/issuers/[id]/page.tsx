@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
+import { StatCard } from "@/components/StatCard";
 import { formatBps, formatRatio, formatUsdCompact } from "@/lib/format";
 import { getIssuer } from "@/lib/services/issuers";
 
@@ -24,59 +25,59 @@ export default async function IssuerPage({ params }: { params: Promise<{ id: str
   const { score, assets } = result.data;
 
   return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wide text-neutral-500">
-            <Link href="/issuers" className="hover:underline">
+    <section className="space-y-8">
+      <div className="flex flex-wrap items-start justify-between gap-6">
+        <div>
+          <p className="nb-kicker">
+            <Link href="/issuers" className="border-b-2 border-ink hover:bg-acid">
               Issuers
-            </Link>
+            </Link>{" "}
+            / detail
           </p>
-          <h1 className="text-2xl font-semibold">{score.name}</h1>
-          <p className="font-mono text-xs text-neutral-500">{score.issuerId}</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl">{score.name}</h1>
+          <p className="mt-2 border-2 border-ink bg-white px-2 py-1 font-mono text-[11px]">
+            {score.issuerId}
+          </p>
         </div>
         <FreshnessBadge freshness={result.freshness} />
       </div>
 
       <SampleDataNotice freshness={result.freshness} />
 
-      <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-        <div>
-          <dt className="text-xs text-neutral-500">Wrappers</dt>
-          <dd className="text-lg tabular-nums">{score.tokenCount}</dd>
-        </div>
-        <div>
-          <dt className="text-xs text-neutral-500">Assets covered</dt>
-          <dd className="text-lg tabular-nums">{score.assetsCovered}</dd>
-        </div>
-        <div>
-          <dt className="text-xs text-neutral-500">Tokenized market cap</dt>
-          <dd className="text-lg tabular-nums">
-            {formatUsdCompact(score.totalTokenizedMarketCapUsd)}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-xs text-neutral-500">Share of shown market</dt>
-          <dd className="text-lg tabular-nums">{formatRatio(score.shareOfTotalMarketCap)}</dd>
-        </div>
-      </dl>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatCard label="Wrappers" value={String(score.tokenCount)} tone="bg-acid" />
+        <StatCard label="Assets covered" value={String(score.assetsCovered)} />
+        <StatCard
+          label="Tokenized market cap"
+          value={formatUsdCompact(score.totalTokenizedMarketCapUsd)}
+        />
+        <StatCard label="Share of shown market" value={formatRatio(score.shareOfTotalMarketCap)} />
+      </div>
 
-      <h2 className="text-lg font-semibold">Assets wrapped</h2>
-      <ul className="divide-y divide-neutral-200 dark:divide-neutral-800">
-        {assets.map(({ asset, spreadBps, wrapperCount }) => (
-          <li key={asset.rwaId} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-            <span>
-              <Link href={`/assets/${asset.slug}`} className="font-medium hover:underline">
-                {asset.symbol}
-              </Link>
-              <span className="text-neutral-500"> · {asset.name}</span>
-            </span>
-            <span className="text-neutral-600 dark:text-neutral-400">
-              {wrapperCount} wrappers · spread {formatBps(spreadBps)}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="space-y-3">
+        <h2 className="text-2xl">Assets wrapped</h2>
+        <ul className="divide-y-[2px] divide-ink border-[3px] border-ink bg-white shadow-[8px_8px_0_#111]">
+          {assets.map(({ asset, spreadBps, wrapperCount }) => (
+            <li
+              key={asset.rwaId}
+              className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm"
+            >
+              <span>
+                <Link
+                  href={`/assets/${asset.slug}`}
+                  className="font-display text-sm uppercase underline decoration-[2px] underline-offset-2 hover:bg-acid"
+                >
+                  {asset.symbol}
+                </Link>
+                <span className="ml-2 text-neutral-700">{asset.name}</span>
+              </span>
+              <span className="font-mono text-xs">
+                {wrapperCount} wrappers · spread {formatBps(spreadBps)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

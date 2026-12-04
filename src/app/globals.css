@@ -1,18 +1,156 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #111111;
+  --color-paper: #f3efe3;
+  --color-acid: #e4ff3f;
+  --color-hot: #ff5a5f;
+  --color-sky: #8ecbff;
+  --color-mint: #7cf29c;
+  --color-amber: #ffc247;
+  --font-display: "Arial Black", "Helvetica Neue", Impact, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-paper);
+  }
+
+  body {
+    color: var(--color-ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+@layer components {
+  /* The workhorse: hard border, offset shadow, no rounding. */
+  .nb-card {
+    border: 3px solid var(--color-ink);
+    background: #ffffff;
+    box-shadow: 8px 8px 0 var(--color-ink);
+  }
+
+  .nb-card-flat {
+    border: 3px solid var(--color-ink);
+    background: #ffffff;
+  }
+
+  .nb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 3px solid var(--color-ink);
+    background: var(--color-acid);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 var(--color-ink);
+    transition: transform 80ms ease, box-shadow 80ms ease;
+  }
+
+  .nb-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 var(--color-ink);
+  }
+
+  .nb-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+
+  .nb-input {
+    border: 3px solid var(--color-ink);
+    background: #ffffff;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+
+  .nb-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .nb-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .nb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  .nb-table thead th {
+    background: var(--color-acid);
+    border-bottom: 3px solid var(--color-ink);
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .nb-table tbody td {
+    border-bottom: 2px solid var(--color-ink);
+    padding: 0.6rem 0.75rem;
+    vertical-align: top;
+  }
+
+  .nb-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .nb-table tbody tr:hover {
+    background: color-mix(in srgb, var(--color-acid) 35%, #ffffff);
+  }
+
+  .nb-table .num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nb-pre {
+    border: 3px solid var(--color-ink);
+    background: var(--color-ink);
+    color: #f3efe3;
+    padding: 0.9rem;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    line-height: 1.55;
+  }
 }

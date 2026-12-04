@@ -29,8 +29,8 @@ The repo is 100% ready when ALL of these are true:
 | 1 | Verification and kill test | 7 / 8 | Done (R-1.8 cut: plan refuses market-pairs) |
 | 2 | CMC client and schemas | 7 / 8 | In progress |
 | 3 | Domain logic | 8 / 9 | In progress |
-| 4 | Services, cache, fallback | 7 / 8 | In progress |
-| 5 | UI | 6 / 11 | In progress |
+| 4 | Services, cache, fallback | 8 / 9 | In progress |
+| 5 | UI | 8 / 12 | In progress |
 | 6 | Own JSON API (P1) | 1 / 1 | Done |
 | 7 | Testing and CI | 4 / 7 | In progress |
 | 8 | Deployment and resilience | 0 / 6 | In progress (R-8.4 partial) |
@@ -140,7 +140,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-5.1 (P0)** Layout, navigation, disclaimer banner, freshness badge
 - [x] **R-5.2 (P0)** Board page (FR-1): sortable, filter by asset type, default sort by tokenized market cap, toggle for spread
 - [x] **R-5.3 (P0)** Asset detail (FR-2): wrapper table with flags; two-wrapper assets show spread only
-- [ ] **R-5.4 (P1)** Divergence chart (Recharts) with gaps shown honestly and a caveat note for splits or multiplier tokens
+- [x] **R-5.4 (P1)** Divergence chart (Recharts) with gaps shown honestly and a caveat note for splits or multiplier tokens
 - [ ] **R-5.5 (P1)** Aggregate price and market cap chart from RWA historical (FR-7); respects Basic lookback limits
 - [x] **R-5.6 (P0)** `/methodology` page mirroring `docs/METHODOLOGY.md`
 - [x] **R-5.7 (P0)** `/evidence` page: endpoints used, redacted real request/response, last live-call time, credits used (needed for judge persona P4)
@@ -262,6 +262,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-04 | Guarded the sample seed against overwriting real data (extracted `isRealSnapshotFile`, tested), wired the 90-day per-token divergence chart from v3 history into asset pages (capped at 4 wrappers, per-token failure tolerated), and shipped a neo-brutalist redesign across every page and component | R-4.9, R-5.4, R-5.12 | ~8 |
 | 2026-12-04 | Wired the real API: verified production shapes (`data.rwa_assets[]`, `rwa_id` params, string `error_code`, object `tradfi_markets.exchange`, id-keyed v3 history), rewrote schemas/endpoints/mappers, added 60s 429 wait and status-code checks. Kill test passed: 46 assets with 2+ liquid wrappers at $10k. Captured fixtures, built a live snapshot (80 assets) and captured evidence. `market-pairs` refused (403/1006) so R-1.8 is cut. Plan read: 450k credits/month, 600 req/min. Implemented domain, services, UI, JSON API and 75 tests | R-1.1 to R-1.7, R-2.1 to R-2.7, R-3.1 to R-3.8, R-4.1 to R-4.7, R-5.1 to R-5.3, R-5.6 to R-5.8, R-6.1, R-7.1 to R-7.3, R-7.5, R-10.2 to R-10.4 | ~40 |
 | 2026-12-04 | Scaffolded the repo to match `project_structure.md`: moved PRD, ARCHITECTURE, ARCHITECTURE_ESSENTIALS and project_structure into `docs/` (all existing links already assumed `docs/`), added CLAUDE.md, Next 16 + Tailwind 4 + Vitest bootstrap, domain data models, CMC wire schemas (draft), config/env, layered stubs, component and page placeholders, 6 script stubs, CI workflows, tests/unit smoke test, docs/HACKATHON.md, METHODOLOGY.md and API_FEEDBACK.md drafts. Added R-0.13. | R-0.8, R-0.10 to R-0.13 | 0 |
 | 2026-12-03 | Checked plan against Tracks tab: updated PRD (rubric wording, FR-11, scope, hard questions, Q6 and Q7), ARCHITECTURE (market-pairs row, A13, A14, D10, hard questions), ESSENTIALS, AGENTS rule 8, project_structure; added R-1.7, R-1.8, R-5.11 | R-1.7, R-1.8, R-5.11, R-10.3 | 0 |

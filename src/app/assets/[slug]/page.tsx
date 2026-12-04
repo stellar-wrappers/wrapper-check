@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { DivergenceChart } from "@/components/DivergenceChart";
 import { FlagBadge } from "@/components/FlagBadge";
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
+import { StatCard } from "@/components/StatCard";
 import { WrapperTable } from "@/components/WrapperTable";
 import { formatBps, formatUsdCompact, formatUsdPrice } from "@/lib/format";
-import { getAssetBySlug } from "@/lib/services/asset";
+import { getAssetBySlug, getAssetDivergence } from "@/lib/services/asset";
 
 export async function generateMetadata({
   params,
@@ -25,26 +27,27 @@ export async function generateMetadata({
 
 export default async function AssetPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const result = await getAssetBySlug(slug);
+  const [result, divergence] = await Promise.all([getAssetBySlug(slug), getAssetDivergence(slug)]);
   if (!result) notFound();
 
   const { asset, snapshot, wrapperCount, totalTokenizedMarketCapUsd } = result.data;
   const included = snapshot.wrappers.filter((wrapper) => wrapper.included);
 
   return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wide text-neutral-500">
-            <Link href="/" className="hover:underline">
+    <section className="space-y-8">
+      <div className="flex flex-wrap items-start justify-between gap-6">
+        <div>
+          <p className="nb-kicker">
+            <Link href="/" className="border-b-2 border-ink hover:bg-acid">
               Board
             </Link>{" "}
             / {asset.assetType.replace(/_/g, " ")}
           </p>
-          <h1 className="text-2xl font-semibold">
-            {asset.name} <span className="text-neutral-500">({asset.symbol})</span>
-          </h1>
-          <div className="flex flex-wrap gap-1 pt-1">
+          <h1 className="mt-3 text-4xl sm:text-5xl">{asset.name}</h1>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="border-[3px] border-ink bg-ink px-2 py-0.5 font-mono text-sm font-bold text-paper">
+              {asset.symbol}
+            </span>
             {snapshot.assetFlags.map((flag) => (
               <FlagBadge key={flag} flag={flag} />
             ))}
@@ -55,39 +58,79 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
 
       <SampleDataNotice freshness={result.freshness} />
 
-      <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-        <div>
-          <dt className="text-xs text-neutral-500">Spread across wrappers</dt>
-          <dd className="text-lg tabular-nums">{formatBps(snapshot.spreadBps)}</dd>
-        </div>
-        <div>
-          <dt className="text-xs text-neutral-500">Reference price</dt>
-          <dd className="text-lg tabular-nums">{formatUsdPrice(snapshot.referencePriceUsd)}</dd>
-        </div>
-        <div>
-          <dt className="text-xs text-neutral-500">Wrappers counted</dt>
-          <dd className="text-lg tabular-nums">
-            {included.length} / {wrapperCount}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-xs text-neutral-500">Tokenized market cap</dt>
-          <dd className="text-lg tabular-nums">{formatUsdCompact(totalTokenizedMarketCapUsd)}</dd>
-        </div>
-      </dl>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatCard
+          label="Spread across wrappers"
+          value={formatBps(snapshot.spreadBps)}
+          tone="bg-acid"
+          note="max-min, included wrappers"
+        />
+        <StatCard
+          label="Reference price"
+          value={formatUsdPrice(snapshot.referencePriceUsd)}
+          note="volume-weighted"
+        />
+        <StatCard
+          label="Wrappers counted"
+          value={`${included.length} / ${wrapperCount}`}
+          note="liquid and not suspect"
+        />
+        <StatCard
+          label="Tokenized market cap"
+          value={formatUsdCompact(totalTokenizedMarketCapUsd)}
+          note="sum of wrappers"
+        />
+      </div>
 
-      <WrapperTable snapshot={snapshot} />
+      <div className="space-y-3">
+        <h2 className="text-2xl">The wrappers</h2>
+        <WrapperTable snapshot={snapshot} />
+      </div>
 
       {snapshot.spreadBps === null ? (
-        <p className="rounded border border-neutral-300 p-3 text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
-          No spread is shown because fewer than two wrappers are liquid and not suspect. Check the
-          flags above each wrapper.
+        <p className="border-[3px] border-ink bg-amber p-3 text-sm font-bold shadow-[5px_5px_0_#111]">
+          No spread is shown: fewer than two wrappers are liquid and not suspect. Check the flags
+          on each wrapper.
         </p>
       ) : null}
 
-      <p className="text-xs text-neutral-500">
-        Wrappers that are not counted are still listed, with the reason in their flags.
-      </p>
+      <div className="border-[3px] border-ink bg-white p-4 shadow-[8px_8px_0_#111] sm:p-5">
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-2xl">Divergence history</h2>
+          {divergence ? (
+            <p className="nb-kicker text-neutral-600">
+              {divergence.data.from} → {divergence.data.to} · UTC daily
+            </p>
+          ) : null}
+        </div>
+
+        {divergence ? (
+          <div className="space-y-3">
+            <DivergenceChart
+              points={divergence.data.points}
+              tokens={divergence.data.tokens}
+            />
+            {divergence.data.skipped.length > 0 ? (
+              <p className="border-2 border-ink bg-paper px-2 py-1 text-xs font-bold">
+                Not charted (history unavailable or too sparse):{" "}
+                {divergence.data.skipped.join(", ")}
+              </p>
+            ) : null}
+            <p className="text-xs text-neutral-700">
+              Per-token history from{" "}
+              <code className="font-mono">/v3/cryptocurrency/quotes/historical</code> by{" "}
+              <code className="font-mono">crypto_id</code>. The RWA aggregate series is not mixed
+              in: its daily periods start on a different clock.
+            </p>
+          </div>
+        ) : (
+          <p className="text-sm">
+            No divergence history to show. It needs at least two wrappers with daily prices, which
+            requires a live CMC key; with the fallback snapshot only, this panel stays empty on
+            purpose.
+          </p>
+        )}
+      </div>
 
       <DisclaimerBanner />
     </section>
