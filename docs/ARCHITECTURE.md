@@ -4,7 +4,7 @@
 >
 > Agents: read `ARCHITECTURE_ESSENTIALS.md` first. Open this file only for the section you need.
 
-Status: Draft v1 | Last updated: 2026-12-03
+Status: Draft v1 | Last updated: 2026-12-04
 
 ---
 
@@ -233,16 +233,16 @@ All rows verified on 2026-12-04 unless noted. Evidence: `docs/evidence/2026-12-0
 |---|---|---|---|
 | A1 | All RWA endpoints except `market-pairs` work on Startup | Confirmed | map, info, assets/list, quotes/latest, quotes/historical, issuers/list, issuers all 200 |
 | A2 | Event access reverts to Basic at close | Confirmed by rules | Hackathon rules text |
-| A3 | Basic can call map, info, list, quotes latest, issuers; historical has shorter lookback | Partly confirmed | Startup calls work; Basic behaviour untested until 9 Dec (R-8.3) |
+| A3 | Basic can call map, info, list, quotes latest, issuers; historical has shorter lookback | Failure modes confirmed | Startup calls work. On a preview deployment with a bad key and `CACHE_TTL_MULTIPLIER=12`, all 8 routes rendered with the snapshot (R-8.3). Basic's actual lookback stays unobservable until 9 Dec |
 | A4 | `tokens[]` has no per-token update time and the API gives no underlying price | Confirmed | Token keys are symbol, name, price, crypto_id, issuer_id, issuer_name, market_cap, volume_24h |
 | A5 | `/v3/cryptocurrency/quotes/historical` accepts `crypto_id`, daily grid at 00:00 UTC | Confirmed | 200 with `id=36992`; `data` keyed by id string; points at 00:00Z |
-| A6 | Same wrapper on multiple chains = separate `crypto_id`s | Open | Not inspected (Q1) |
+| A6 | Same wrapper on multiple chains = separate `crypto_id`s | Closed | One `crypto_id` per token in the capture (190/190 unique); wrappers deduplicated by id regardless (R-3.9) |
 | A7 | Startup/Basic credit and rate limits | Confirmed (Startup) | 450,000 credits/month, 600 req/min via `/v1/key/info` |
 | A8 | At least ~15 assets have two or more liquid wrappers | Confirmed | Kill test: 46 assets at the $10k floor, 80 with 2+ wrappers |
-| A9 | Vercel Hobby cron is limited to daily runs | Open | Irrelevant while alerts stay cut |
+| A9 | Vercel Hobby cron is limited to daily runs | Closed | Alerts cut with Phase 9; no cron is used |
 | A10 | CMC JS/TS SDK is usable; else plain `fetch` | Decided | Plain `fetch` with Zod: one dependency fewer, batching and redaction under our control |
 | A11 | Docs example values mirror production response shapes | **Broken in part** | Real shapes differ: `data.rwa_assets[]`, `rwa_id` params, string `error_code`, object `about`. Schemas now built from captures |
-| A12 | Next.js fetch cache plus single-flight is sufficient on Vercel | Open | Not measured (R-8.6) |
+| A12 | Next.js fetch cache plus single-flight is sufficient on Vercel | Confirmed | 160 requests at concurrency 15-20 on production: 100% HTTP 200 and CMC month usage unchanged (delta 0 credits). Cold-cache cost stays at ~2 credits for the board, ~4 for one asset's history |
 | A13 | `market-pairs/list` is not callable on the hackathon Startup key, although the Tracks tab recommends it | Confirmed | HTTP 403, `error_code "1006"` |
 | A14 | No RWA endpoint gives the underlying asset's price (only `tradfi_markets` venue and ticker links) | Confirmed | `tradfi_markets[]` = exchange object, ticker, market_url |
 

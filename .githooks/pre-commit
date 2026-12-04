@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+/**
+ * Pre-commit secret guard (R-0.12).
+ *
+ * Runs a staged-content scan without needing gitleaks installed: it looks for a
+ * CMC key assignment with a real value, a 32-character hex token, and any file
+ * from the .env family that is not the placeholder. CI runs gitleaks over the
+ * full history; this stops the leak before it is created.
+ *
+ * Install once per clone: git config core.hooksPath .githooks
+ */
+
+import { execFileSync } from "node:child_process";
+
+const ALLOW = new Set([".env.example", ".env.sample", ".env.template"]);
+
+const CHECKS = [
+  { name: "CMC key assignment", pattern: /CMC_(?:PRO_)?API_KEY\s*=\s*[A-Za-z0-9-]{16,}/ },
+  { name: "bare 32-char hex token", pattern: /\b[0-9a-f]{32}\b/ },
+  { name: "Authorization header", pattern: /X-CMC_PRO_API_KEY["']?\s*[:=]\s*["'][A-Za-z0-9-]{16,}/ },
+];
+
+const staged = execFileSync("git", ["diff", "--cached", "--name-only", "--diff-filter=ACM"], {
+  encoding: "utf8",
+})
+  .split("\n")
+  .map((line) => line.trim())
+  .filter(Boolean);
+
+const problems = [];
+
+for (const file of staged) {
+  if (/^\.env($|\.)/.test(file) && !ALLOW.has(file)) {
+    problems.push(`${file}: env file must not be committed`);
+    continue;
+  }
+
+  let content;
+  try {
+    content = execFileSync("git", ["show", `:${file}`], { encoding: "utf8", maxBuffer: 20_000_000 });
+  } catch {
+    continue; // binary or unreadable staged blob
+  }
+
+  for (const check of CHECKS) {
+    const match = content.match(check.pattern);
+    if (match) problems.push(`${file}: ${check.name} ("${match[0].slice(0, 24)}…")`);
+  }
+}
+
+if (problems.length > 0) {
+  console.error("commit blocked: possible secret in staged content");
+  for (const problem of problems) console.error(`  ${problem}`);
+  console.error("Remove the value, or override deliberately with: git commit --no-verify");
+  process.exit(1);
+}

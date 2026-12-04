@@ -13,6 +13,7 @@ wrapper-check/
 ├── README.md                      # Human-facing: what, demo link, run locally, endpoints, evidence
 ├── ROADMAP.md                     # All remaining work to 100% readiness. MUST be updated on every change
 ├── .env.example                   # Placeholder env vars. Never real values
+├── .githooks/pre-commit           # Staged-content secret guard; enable with git config core.hooksPath .githooks
 ├── .gitignore
 ├── package.json / pnpm-lock.yaml
 ├── tsconfig.json                  # strict: true

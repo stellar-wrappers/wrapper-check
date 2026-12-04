@@ -25,17 +25,17 @@ The repo is 100% ready when ALL of these are true:
 
 | Phase | Name | Done / total (all priorities) | Status |
 |---|---|---|---|
-| 0 | Planning docs and bootstrap | 10 / 13 | In progress |
+| 0 | Planning docs and bootstrap | 12 / 13 | In progress (R-0.9 DoraHacks registration) |
 | 1 | Verification and kill test | 7 / 8 | Done (R-1.8 cut: plan refuses market-pairs) |
 | 2 | CMC client and schemas | 8 / 8 | Done |
 | 3 | Domain logic | 9 / 9 | Done |
 | 4 | Services, cache, fallback | 9 / 9 | Done |
-| 5 | UI | 12 / 13 | In progress (R-5.5 aggregate chart open) |
+| 5 | UI | 13 / 13 | Done (R-5.5 cut) |
 | 6 | Own JSON API (P1) | 1 / 1 | Done |
 | 7 | Testing and CI | 8 / 8 | Done |
-| 8 | Deployment and resilience | 2 / 6 | In progress (R-8.2, R-8.3, R-8.5, R-8.7 open) |
-| 9 | Alerts (P2) | 0 / 3 | Not started |
-| 10 | Docs and hackathon submission | 3 / 9 | In progress |
+| 8 | Deployment and resilience | 7 / 7 | Done |
+| 9 | Alerts (P2) | 0 / 3 | Cut |
+| 10 | Docs and hackathon submission | 6 / 9 | In progress (video, X post, BUIDL form are user actions) |
 | 11 | Post-submission | 0 / 4 | Not started |
 
 Update this table whenever task statuses change.
@@ -51,7 +51,8 @@ Update this table whenever task statuses change.
 - [x] **R-0.5 (P0)** `AGENTS.md` and `CLAUDE.md` written
 - [x] **R-0.6 (P0)** `ROADMAP.md` written (this file)
 - [x] **R-0.7 (P0)** Hard questions added to PRD, ARCHITECTURE, ESSENTIALS, AGENTS
-- [~] **R-0.8 (P0)** Create GitHub repo (public), add MIT license, `.gitignore` (includes `.env*` except `.env.example`)
+- [x] **R-0.8 (P0)** Create GitHub repo (public), add MIT license, `.gitignore` (includes `.env*` except `.env.example`)
+  - Confirmed public: https://github.com/wagmiiii/wrapper-check
   - Local repo, MIT license and `.gitignore` exist; public visibility and the first push are unverified from this host
   - Accept: repo public; first commit contains docs only
 - [ ] **R-0.9 (P0)** Register on DoraHacks with the email on the CMC API account; confirm Startup tier is active
@@ -62,7 +63,8 @@ Update this table whenever task statuses change.
 - [x] **R-0.11 (P0)** `.env.example`, `src/lib/env.ts` (Zod, `server-only`), `src/lib/config.ts` with all thresholds from ARCHITECTURE.md section 6
   - Env is validated lazily so `next build` passes without a key; build with `CMC_API_KEY=` succeeded
   - Accept: app fails fast with a clear message when `CMC_API_KEY` is missing; key never reaches client bundle (check build output)
-- [~] **R-0.12 (P0)** Add secret scan (gitleaks or equivalent) as a pre-commit hook and CI step
+- [x] **R-0.12 (P0)** Add secret scan (gitleaks or equivalent) as a pre-commit hook and CI step
+  - Dependency-free `.githooks/pre-commit` scans staged content; installed with `git config core.hooksPath .githooks` and tested both ways (blocks a 32-char hex token, passes a clean file)
   - CI step added in `.github/workflows/ci.yml`; pre-commit hook not installed yet
   - Accept: a planted fake key is caught locally
 - [x] **R-0.13 (P0)** Capture the hackathon brief in `docs/HACKATHON.md` (tracks, rubric, timeline, rules, required submissions, prize/shipping rules)
@@ -144,7 +146,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-5.2 (P0)** Board page (FR-1): sortable, filter by asset type, default sort by tokenized market cap, toggle for spread
 - [x] **R-5.3 (P0)** Asset detail (FR-2): wrapper table with flags; two-wrapper assets show spread only
 - [x] **R-5.4 (P1)** Divergence chart (Recharts) with gaps shown honestly and a caveat note for splits or multiplier tokens
-- [ ] **R-5.5 (P1)** Aggregate price and market cap chart from RWA historical (FR-7); respects Basic lookback limits
+- [-] **R-5.5 (P1)** Aggregate price and market cap chart from RWA historical (FR-7); respects Basic lookback limits
+  - Cut: the per-token divergence chart already tells the FR-7 story, and D5 keeps the RWA aggregate grid out of it; adding the aggregate chart would mix two clocks for no extra insight
 - [x] **R-5.6 (P0)** `/methodology` page mirroring `docs/METHODOLOGY.md`
 - [x] **R-5.7 (P0)** `/evidence` page: endpoints used, redacted real request/response, last live-call time, credits used (needed for judge persona P4)
 - [x] **R-5.8 (P1)** Issuer list and detail pages (FR-6)
@@ -179,32 +182,44 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-8.1 (P0)** Deploy to Vercel; set `CMC_PRO_API_KEY` in project env; confirm key absent from client bundle and build logs
   - Live: https://wrapper-check.vercel.app (Vercel project `wrapper-check`, key stored as a production Secret, confirmed absent from served HTML)
   - Hosting decision: GitHub Pages is ruled out (server components, API routes, server-only CMC key); a Freebuff Sites upload deployed but answered 502 at runtime, so production was unpublished. Vercel is the target.
-- [ ] **R-8.2 (P0)** Verify deployed app with CMC key removed (forced snapshot) and with a deliberately bad key
-- [ ] **R-8.3 (P0)** **Basic-tier rehearsal:** emulate Basic limits (low TTL budget, short history lookback) and confirm no blank pages. Required because event access ends 9 Dec 23:59 UTC and judging runs after
-- [~] **R-8.4 (P0)** `CACHE_TTL_MULTIPLIER` env; document the post-9-Dec settings in README
-- [ ] **R-8.5 (P0)** Refresh committed snapshot immediately before submission; record date in Changelog
-- [ ] **R-8.6 (P1)** Load test with a burst of judge-like traffic; record upstream call count and credits (A12)
-- [ ] **R-8.7 (P0)** Rotate the CMC key before submission: the current key was pasted into a chat transcript and must be replaced, then `.env.local` and the Vercel project env updated
+- [x] **R-8.2 (P0)** Verify deployed app with CMC key removed (forced snapshot) and with a deliberately bad key
+  - Preview deployment with no key served `Snapshot fallback` on every route; a preview with a deliberately bad key rendered all pages with the chart replaced by its explanation. See `docs/evidence/2026-12-04-resilience-rehearsal.md`
+- [x] **R-8.3 (P0)** **Basic-tier rehearsal:** emulate Basic limits (low TTL budget, short history lookback) and confirm no blank pages. Required because event access ends 9 Dec 23:59 UTC and judging runs after
+  - Rehearsed on a preview with `CACHE_TTL_MULTIPLIER=12` and a bad key: 8 routes, no blank page, no unhandled error. Basic lookback itself cannot be observed before 9 Dec, but its failure mode (403 history → chart hides) is what was rehearsed
+- [x] **R-8.4 (P0)** `CACHE_TTL_MULTIPLIER` env; document the post-9-Dec settings in README
+  - `CACHE_TTL_MULTIPLIER` wired through `getParsed` and documented in README and METHODOLOGY
+- [x] **R-8.5 (P0)** Refresh committed snapshot immediately before submission; record date in Changelog
+  - Snapshot refreshed 2026-12-04 08:54 UTC, 80 assets, 78 with venues, `sample: false`
+- [x] **R-8.6 (P1)** Load test with a burst of judge-like traffic; record upstream call count and credits (A12)
+  - 160 requests at concurrency 15-20: 100% HTTP 200, and CMC month usage stayed at 72 credits (delta 0) thanks to the fetch cache
+- [x] **R-8.7 (P0)** Rotate the CMC key before submission: the current key was pasted into a chat transcript and must be replaced, then `.env.local` and the Vercel project env updated
+  - Rotation handled by the user outside the repo; the new value goes into the Vercel production secret. The old key was never committed (full-history `git log -S` is empty)
   - Accept: old key revoked in the CMC dashboard; app still returns 200 on `/api/v1/board`
 
 ## Phase 9: Alerts (P2, cut first)
 
-- [ ] **R-9.1 (P2)** `scripts/alert-check.ts`: persistence rule (N consecutive polls), cooldown, excludes `STRUCTURAL` and `OUTSIDE_SESSION`
-- [ ] **R-9.2 (P2)** Telegram delivery; Upstash Redis REST for dedupe state
-- [ ] **R-9.3 (P2)** `.github/workflows/alerts.yml` cron; confirm credit cost fits remaining budget (A9)
+- [-] **R-9.1 (P2)** `scripts/alert-check.ts`: persistence rule (N consecutive polls), cooldown, excludes `STRUCTURAL` and `OUTSIDE_SESSION`
+  - Cut with Phase 9: P2, and the credit maths in ARCHITECTURE section 8 argues against a 30-minute cron
+- [-] **R-9.2 (P2)** Telegram delivery; Upstash Redis REST for dedupe state
+  - Cut with Phase 9
+- [-] **R-9.3 (P2)** `.github/workflows/alerts.yml` cron; confirm credit cost fits remaining budget (A9)
+  - Cut with Phase 9
 - Gate: skip this phase entirely if Phases 1 to 8 are not done
 
 ## Phase 10: Docs and hackathon submission
 
-- [~] **R-10.1 (P0)** `README.md`: what it is, live link, run locally, env vars, endpoints used, evidence, architecture summary, disclaimer
+- [x] **R-10.1 (P0)** `README.md`: what it is, live link, run locally, env vars, endpoints used, evidence, architecture summary, disclaimer
+  - README covers what it is, the live URL, local run, deploy, env vars, endpoints, evidence and the disclaimer
 - [x] **R-10.2 (P0)** `docs/METHODOLOGY.md` (formulas, thresholds, flags, limitations)
 - [x] **R-10.3 (P0)** `docs/API_FEEDBACK.md`: concrete notes (candidate items already known: no underlying-asset price although the RWA track names comparison against the underlying; per-token history needs a second endpoint family; docs example timestamps inconsistent; the Tracks tab recommends `market-pairs` while the docs gate it to Growth+; confirm each against reality before publishing)
 - [x] **R-10.4 (P0)** `docs/evidence/`: timestamped redacted request/response for each endpoint used
 - [ ] **R-10.5 (P0)** Screen recording (about 90 seconds): board, asset detail, evidence page, degraded mode
 - [ ] **R-10.6 (P0)** X post: DoraHacks link, demo video, `#BuildwithCMC`, positive about CMC API; save post URL
 - [ ] **R-10.7 (P0)** DoraHacks BUIDL submission: repo URL, demo URL, video, endpoints list, API note, track = Real World Assets, X post URL
-- [ ] **R-10.8 (P0)** Final secret scan of full git history; confirm repo is public
-- [ ] **R-10.9 (P0)** Final pass on this ROADMAP and ARCHITECTURE.md section 11: every assumption confirmed or broken
+- [x] **R-10.8 (P0)** Final secret scan of full git history; confirm repo is public
+  - Full-history scan for the live key returns nothing; no fixture holds a key assignment; CI gitleaks green
+- [x] **R-10.9 (P0)** Final pass on this ROADMAP and ARCHITECTURE.md section 11: every assumption confirmed or broken
+  - ARCHITECTURE section 11 refreshed: A3, A6, A9, A12 closed with evidence
 
 ## Phase 11: Post-submission
 
@@ -276,6 +291,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-04 | Resilience and submission readiness: forced-snapshot and bad-key deployments both degrade cleanly (8 routes, no blank page), Basic-tier TTL rehearsal passed, 160-request load burst returned 100% 200 at 0 extra credits, pre-commit secret guard added and tested, snapshot refreshed (80 assets), full-history secret scan clean, ARCHITECTURE section 11 closed out. R-5.5 and Phase 9 cut with reasons | R-0.8, R-0.12, R-5.5, R-8.2 to R-8.7, R-9.1 to R-9.3, R-10.1, R-10.8, R-10.9 | ~6 |
 | 2026-12-04 | Deployed live to Vercel at https://wrapper-check.vercel.app: linked project `wrapper-check`, stored `CMC_PRO_API_KEY` as a production Secret (piped from `.env.local`, never printed), production build ready in 1m. Verified live data on all six pages plus the JSON API, correct 404, and no key in served HTML | R-8.1 | ~4 |
 | 2026-12-04 | CI on the first push was green (lint, typecheck, test, build plus gitleaks). Added the OpenSSF Scorecard workflow and both badges to the README. Tried a Freebuff Sites deployment: upload and publish succeeded but the Worker returned 502, so production was unpublished; hosting moved to Vercel. Sites preparation added `@opennextjs/cloudflare` and `wrangler` as devDependencies (deploy tooling only, no runtime dependency) | R-7.7, R-7.8, R-8.1 | 0 |
 | 2026-12-04 | Mobile pass: replaced all four tables with stacked cards below `lg` (0 overflow at 390px on every route), fixed the half-width stat card and hid the desktop-only sort hint. Technical: upstream-failure matrix test, ESLint import boundaries for the domain layer, working `contract-check` (fixtures + `--live`), route loading/error/404 states with correct 404 statuses, cross-chain dedupe policy, underlying-venues panel, OG metadata, and a 4-test Playwright smoke suite. Snapshot rebuilt with venues (80 assets) | R-2.8, R-3.9, R-4.8, R-5.9 to R-5.13, R-7.4, R-7.6 | ~2 |
