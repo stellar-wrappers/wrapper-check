@@ -13,9 +13,18 @@ export interface FreshnessInput {
   asOf: string;
   /** ISO now, injected. */
   now: string;
+  sample?: boolean;
 }
 
 /** Build the freshness descriptor, including a non-negative age in seconds. */
-export function buildFreshness(_input: FreshnessInput): Freshness {
-  throw new Error("TODO(R-4.3): buildFreshness is not implemented yet");
+export function buildFreshness(input: FreshnessInput): Freshness {
+  const ageMs = Date.parse(input.now) - Date.parse(input.asOf);
+  const ageSeconds = Number.isFinite(ageMs) ? Math.max(0, Math.round(ageMs / 1000)) : 0;
+
+  return {
+    source: input.source,
+    asOf: input.asOf,
+    ageSeconds,
+    ...(input.sample ? { sample: true } : {}),
+  };
 }

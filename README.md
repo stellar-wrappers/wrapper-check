@@ -7,24 +7,39 @@ wrappers**, not arbitrage and not a premium to the underlying asset.
 Built for the **Build with CMC: API Hackathon Round 2**, track: **Real World Assets**.
 Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
 
-> Status: **scaffolding.** Folders, data models and stubs exist; features land per
-> [`ROADMAP.md`](ROADMAP.md). Nothing is deployed yet.
+> Status: **working locally on live CMC data.** Board, asset detail, issuer pages, methodology,
+> evidence and the read-only JSON API render from `/v5/real-world-assets/*`. A committed snapshot
+> (80 assets) is the fallback when CMC is down or the key is missing. Not deployed yet.
+> Remaining work: [`ROADMAP.md`](ROADMAP.md).
 
 ## Run locally
 
 ```bash
 pnpm install
-cp .env.example .env.local   # then set CMC_API_KEY
+cp .env.example .env.local   # then set CMC_PRO_API_KEY (same key as CMC_API_KEY, if you prefer)
 pnpm dev
+```
+
+`.env.local` is git-ignored. The key is read server-side only and sent as the
+`X-CMC_PRO_API_KEY` header.
+
+Useful data scripts (they cost credits; each is deliberate, never polled):
+
+```bash
+pnpm kill-test          # viability gate: assets with 2+ liquid wrappers
+pnpm capture:fixtures   # redacted real responses into fixtures/cmc
+pnpm build:snapshot     # refresh the committed fallback from live data
+pnpm seed:sample        # no-key sample snapshot (clearly labelled in the UI)
 ```
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
 
-Other scripts: `pnpm test:e2e`, `pnpm kill-test`, `pnpm capture:fixtures`,
-`pnpm build:snapshot`, `pnpm contract-check`. Scripts that call CMC cost credits; run them
-deliberately, never in a loop.
+Other scripts: `pnpm test:e2e`, `pnpm contract-check`, `pnpm capture:evidence`.
+
+API budget on the hackathon Startup key: 450,000 credits/month, 600 requests/minute. A full
+board refresh is 2 credits (map is free); see ARCHITECTURE section 8.
 
 ## Rules the code follows
 
@@ -40,7 +55,7 @@ deliberately, never in a loop.
 | `GET /v5/real-world-assets/map` | Universe of RWA ids (0 credits) |
 | `GET /v5/real-world-assets/info` | Metadata, primary exchange |
 | `GET /v5/real-world-assets/assets/list` | Ranked list with tokenized aggregates |
-| `GET /v5/real-world-assets/quotes/latest` | Core call: aggregate quote plus `tokens[]` |
+| `GET /v5/real-world-assets/quotes/latest` | Core call: aggregate quote plus `tokens[]` (params: `rwa_id`) |
 | `GET /v5/real-world-assets/quotes/historical` | Aggregate history chart |
 | `GET /v5/real-world-assets/issuers/list` | Issuer list |
 | `GET /v5/real-world-assets/issuers` | One issuer with linked tokens |

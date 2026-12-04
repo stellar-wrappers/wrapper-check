@@ -1,0 +1,619 @@
+{
+  "status": {
+    "timestamp": "2026-12-04T07:30:29.413Z",
+    "error_code": "0",
+    "error_message": "",
+    "credit_count": 1,
+    "elapsed": 5
+  },
+  "data": {
+    "issuer_id": "6878977dcbbf471de3366e85",
+    "name": "Backed Assets",
+    "website": "https://assets.backed.fi/",
+    "num_tokens": 1218,
+    "total_size": 1218,
+    "has_more": true,
+    "tokens": [
+      {
+        "crypto_id": 36989,
+        "rwa_id": 82,
+        "symbol": "COINX",
+        "name": "Coinbase tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 36992,
+        "rwa_id": 2,
+        "symbol": "NVDAX",
+        "name": "NVIDIA tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 36994,
+        "rwa_id": 3,
+        "symbol": "AAPLX",
+        "name": "Apple tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37003,
+        "rwa_id": 114,
+        "symbol": "MSTRX",
+        "name": "MicroStrategy tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37004,
+        "rwa_id": 14,
+        "symbol": "TSLAX",
+        "name": "Tesla tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37005,
+        "rwa_id": 115,
+        "symbol": "CRCLX",
+        "name": "Circle tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37006,
+        "rwa_id": 86,
+        "symbol": "SPYX",
+        "name": "SP500 tokenized ETF (xStock)"
+      },
+      {
+        "crypto_id": 37010,
+        "rwa_id": 112,
+        "symbol": "ABTX",
+        "name": "Abbott tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37011,
+        "rwa_id": 21,
+        "symbol": "ABBVX",
+        "name": "AbbVie tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37012,
+        "rwa_id": 136,
+        "symbol": "ACNX",
+        "name": "Accenture tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37013,
+        "rwa_id": 4,
+        "symbol": "GOOGLX",
+        "name": "Alphabet tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37014,
+        "rwa_id": 6,
+        "symbol": "AMZNX",
+        "name": "Amazon tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37015,
+        "rwa_id": 117,
+        "symbol": "AMBRX",
+        "name": "Amber tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37017,
+        "rwa_id": 108,
+        "symbol": "APPX",
+        "name": "AppLovin tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37018,
+        "rwa_id": 40,
+        "symbol": "AZNX",
+        "name": "AstraZeneca tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37019,
+        "rwa_id": 23,
+        "symbol": "BACX",
+        "name": "Bank of America tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37020,
+        "rwa_id": 15,
+        "symbol": "BRK.BX",
+        "name": "Berkshire Hathaway tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37021,
+        "rwa_id": 13,
+        "symbol": "AVGOX",
+        "name": "Broadcom tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37022,
+        "rwa_id": 51,
+        "symbol": "CVXX",
+        "name": "Chevron tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37023,
+        "rwa_id": 116,
+        "symbol": "GMEX",
+        "name": "Gamestop tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37024,
+        "rwa_id": 87,
+        "symbol": "GLDX",
+        "name": "Gold tokenized ETF (xStock)"
+      },
+      {
+        "crypto_id": 37025,
+        "rwa_id": 39,
+        "symbol": "GSX",
+        "name": "Goldman Sachs tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37026,
+        "rwa_id": 36,
+        "symbol": "HDX",
+        "name": "Home Depot tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37027,
+        "rwa_id": null,
+        "symbol": "HONX",
+        "name": "Honeywell tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37028,
+        "rwa_id": 20,
+        "symbol": "INTCX",
+        "name": "Intel tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37029,
+        "rwa_id": 42,
+        "symbol": "IBMX",
+        "name": "International Business Machines tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37030,
+        "rwa_id": 19,
+        "symbol": "JNJX",
+        "name": "Johnson & Johnson tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37031,
+        "rwa_id": 16,
+        "symbol": "JPMX",
+        "name": "JPMorgan Chase tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37032,
+        "rwa_id": 29,
+        "symbol": "CSCOX",
+        "name": "Cisco tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37033,
+        "rwa_id": 34,
+        "symbol": "KOX",
+        "name": "Coca-Cola tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37034,
+        "rwa_id": 208,
+        "symbol": "CMCSAX",
+        "name": "Comcast tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37035,
+        "rwa_id": 102,
+        "symbol": "CRWDX",
+        "name": "CrowdStrike tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37036,
+        "rwa_id": 145,
+        "symbol": "DHRX",
+        "name": "Danaher tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37037,
+        "rwa_id": 85,
+        "symbol": "DFDVx",
+        "name": "DFDV tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37038,
+        "rwa_id": 11,
+        "symbol": "LLYX",
+        "name": "Eli Lilly tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37039,
+        "rwa_id": 27,
+        "symbol": "XOMX",
+        "name": "Exxon Mobil tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37040,
+        "rwa_id": 50,
+        "symbol": "PGX",
+        "name": "Procter & Gamble tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37041,
+        "rwa_id": 84,
+        "symbol": "HOODX",
+        "name": "Robinhood tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37042,
+        "rwa_id": 198,
+        "symbol": "CRMX",
+        "name": "Salesforce tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37043,
+        "rwa_id": 104,
+        "symbol": "TMOX",
+        "name": "Thermo Fisher tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37044,
+        "rwa_id": 211,
+        "symbol": "TQQQX",
+        "name": "TQQQ tokenized ETF (xStock)"
+      },
+      {
+        "crypto_id": 37045,
+        "rwa_id": 33,
+        "symbol": "UNHX",
+        "name": "UnitedHealth tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37046,
+        "rwa_id": 18,
+        "symbol": "VX",
+        "name": "Visa tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37047,
+        "rwa_id": 148,
+        "symbol": "VTIX",
+        "name": "Vanguard tokenized ETF (xStock)"
+      },
+      {
+        "crypto_id": 37048,
+        "rwa_id": 17,
+        "symbol": "WMTX",
+        "name": "Walmart tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37049,
+        "rwa_id": 61,
+        "symbol": "LINX",
+        "name": "Linde tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37050,
+        "rwa_id": 70,
+        "symbol": "MRVLX",
+        "name": "Marvell tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37051,
+        "rwa_id": 28,
+        "symbol": "MAX",
+        "name": "Mastercard tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37052,
+        "rwa_id": 68,
+        "symbol": "MCDX",
+        "name": "McDonald's tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37053,
+        "rwa_id": 146,
+        "symbol": "MDTX",
+        "name": "Medtronic tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37054,
+        "rwa_id": 38,
+        "symbol": "MRKX",
+        "name": "Merck tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37055,
+        "rwa_id": 10,
+        "symbol": "METAX",
+        "name": "Meta tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37056,
+        "rwa_id": 7,
+        "symbol": "MSFTX",
+        "name": "Microsoft tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37057,
+        "rwa_id": 118,
+        "symbol": "QQQX",
+        "name": "Nasdaq tokenized ETF (xStock)"
+      },
+      {
+        "crypto_id": 37058,
+        "rwa_id": 65,
+        "symbol": "NVOX",
+        "name": "Novo Nordisk tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37059,
+        "rwa_id": 24,
+        "symbol": "ORCLX",
+        "name": "Oracle tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37060,
+        "rwa_id": 37,
+        "symbol": "NFLXX",
+        "name": "Netflix tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37062,
+        "rwa_id": 53,
+        "symbol": "PLTRX",
+        "name": "Palantir tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37063,
+        "rwa_id": 92,
+        "symbol": "PFEX",
+        "name": "Pfizer tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37064,
+        "rwa_id": 69,
+        "symbol": "PEPX",
+        "name": "PepsiCo tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37065,
+        "rwa_id": 56,
+        "symbol": "PMX",
+        "name": "Philip Morris tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37095,
+        "rwa_id": 112,
+        "symbol": "WABTX",
+        "name": "Wrapped Abbott tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37099,
+        "rwa_id": 136,
+        "symbol": "WACNX",
+        "name": "Wrapped Accenture Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37112,
+        "rwa_id": 6,
+        "symbol": "WAMZNX",
+        "name": "Wrapped Amazon Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37113,
+        "rwa_id": 108,
+        "symbol": "WAPPX",
+        "name": "Wrapped AppLovin Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37115,
+        "rwa_id": 92,
+        "symbol": "WPFEX",
+        "name": "Wrapped Pfizer Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37116,
+        "rwa_id": 50,
+        "symbol": "WPGX",
+        "name": "Wrapped Procter & Gamble Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37118,
+        "rwa_id": 51,
+        "symbol": "WCVXX",
+        "name": "Wrapped Chevron Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37119,
+        "rwa_id": 145,
+        "symbol": "WDHRX",
+        "name": "Wrapped Danaher Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37120,
+        "rwa_id": 116,
+        "symbol": "WGMEX",
+        "name": "Wrapped Gamestop Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37121,
+        "rwa_id": 4,
+        "symbol": "WGOOGLX",
+        "name": "Wrapped Alphabet Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37129,
+        "rwa_id": 13,
+        "symbol": "WAVGOX",
+        "name": "Wrapped Broadcom Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37183,
+        "rwa_id": 40,
+        "symbol": "WAZNX",
+        "name": "Wrapped AstraZeneca Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37190,
+        "rwa_id": 23,
+        "symbol": "WBACX",
+        "name": "Wrapped Bank of America Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37191,
+        "rwa_id": 15,
+        "symbol": "WBRK.BX",
+        "name": "Wrapped Berkshire Hathaway Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37192,
+        "rwa_id": 208,
+        "symbol": "WCMCSAX",
+        "name": "Wrapped Comcast Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37193,
+        "rwa_id": 82,
+        "symbol": "WCOINX",
+        "name": "Wrapped Coinbase Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37194,
+        "rwa_id": 198,
+        "symbol": "WCRMX",
+        "name": "Wrapped Salesforce Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37195,
+        "rwa_id": 102,
+        "symbol": "WCRWDX",
+        "name": "Wrapped CrowdStrike Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37196,
+        "rwa_id": 29,
+        "symbol": "WCSCOX",
+        "name": "Wrapped Cisco Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37197,
+        "rwa_id": 39,
+        "symbol": "WGSX",
+        "name": "Wrapped Goldman Sachs Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37198,
+        "rwa_id": 36,
+        "symbol": "WHDX",
+        "name": "Wrapped Home Depot Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37199,
+        "rwa_id": null,
+        "symbol": "WHONX",
+        "name": "Wrapped Honeywell Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37200,
+        "rwa_id": 84,
+        "symbol": "WHOODX",
+        "name": "Wrapped Robinhood Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37202,
+        "rwa_id": 20,
+        "symbol": "WINTCX",
+        "name": "Wrapped Intel Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37203,
+        "rwa_id": 19,
+        "symbol": "WJNJX",
+        "name": "Wrapped Johnson & Johnson Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37204,
+        "rwa_id": 16,
+        "symbol": "WJPMX",
+        "name": "Wrapped JPMorgan Chase Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37205,
+        "rwa_id": 34,
+        "symbol": "WKOX",
+        "name": "Wrapped Coca-Cola Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37207,
+        "rwa_id": 11,
+        "symbol": "WLLYX",
+        "name": "Wrapped Eli Lilly Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37208,
+        "rwa_id": 28,
+        "symbol": "WMAX",
+        "name": "Wrapped Mastercard Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37209,
+        "rwa_id": 68,
+        "symbol": "WMCDX",
+        "name": "Wrapped McDonald's Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37210,
+        "rwa_id": 146,
+        "symbol": "WMDTX",
+        "name": "Wrapped Medtronic Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37211,
+        "rwa_id": 10,
+        "symbol": "WMETAX",
+        "name": "Wrapped Meta Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37212,
+        "rwa_id": 38,
+        "symbol": "WMRKX",
+        "name": "Wrapped Merck Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37213,
+        "rwa_id": 70,
+        "symbol": "WMRVLX",
+        "name": "Wrapped Marvell Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37214,
+        "rwa_id": 7,
+        "symbol": "WMSFTX",
+        "name": "Wrapped Microsoft Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37215,
+        "rwa_id": 114,
+        "symbol": "WMSTRX",
+        "name": "Wrapped MicroStrategy Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37216,
+        "rwa_id": 37,
+        "symbol": "WNFLXX",
+        "name": "Wrapped Netflix Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37217,
+        "rwa_id": 65,
+        "symbol": "WNVOX",
+        "name": "Wrapped Novo Nordisk Tokenized stock (xStock)"
+      },
+      {
+        "crypto_id": 37218,
+        "rwa_id": 24,
+        "symbol": "WORCLX",
+        "name": "Wrapped Oracle Tokenized stock (xStock)"
+      }
+    ]
+  }
+}

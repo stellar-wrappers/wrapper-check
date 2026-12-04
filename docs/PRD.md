@@ -144,12 +144,12 @@ Track criteria were checked against the Tracks tab text on 2026-12-03 (pasted by
 
 | ID | Question | Resolve by |
 |---|---|---|
-| Q1 | Do same-issuer tokens on different chains appear as separate `crypto_id`s, and do we group them? | Day-1 data inspection |
-| Q2 | What are the real Startup and Basic credit and rate limits? | Call the key info utility on day 1 |
-| Q3 | Does `tokens[]` ever expose a per-token update time? | Inspect real responses |
-| Q4 | Which exchanges appear as `primary_exchange` for tokenized stocks? | Call `/info` for top assets |
-| Q5 | Are there duplicate or deprecated tokens (delisted wrappers) in `tokens[]`? | Inspect real responses |
-| Q6 | Is `market-pairs/list` callable with the hackathon key, and what does it cost? | R-1.7 |
+| Q1 | Do same-issuer tokens on different chains appear as separate `crypto_id`s, and do we group them? | Open; inspect `tokens[]` per asset for duplicate symbols (R-3.9) |
+| Q2 | What are the real Startup and Basic credit and rate limits? | **Answered 2026-12-04**: 450,000 credits/month, 600 requests/minute (Startup) |
+| Q3 | Does `tokens[]` ever expose a per-token update time? | **Answered**: no. Only the asset has `last_updated` |
+| Q4 | Which exchanges appear as `primary_exchange` for tokenized stocks? | **Answered**: e.g. `NASDAQ`; consumed by session logic |
+| Q5 | Are there duplicate or deprecated tokens (delisted wrappers) in `tokens[]`? | Open; needs a duplicate-symbol sweep over captured fixtures |
+| Q6 | Is `market-pairs/list` callable with the hackathon key, and what does it cost? | **Answered 2026-12-04**: no, HTTP 403, `error_code "1006"` (R-1.7). R-1.8 cut |
 | Q7 | Does the Q&A tab say anything about underlying prices or plan limits for RWA endpoints? | Read the Q&A tab manually (405 to automated fetch) |
 | Q8 | Does the Tracks tab publish weights that differ from the global rubric? | Read the Tracks tab manually (405 to automated fetch) |
 

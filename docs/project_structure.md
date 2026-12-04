@@ -40,6 +40,7 @@ wrapper-check/
 │   ├── capture-fixtures.ts        # Fetch real responses, redact, write to fixtures/cmc
 │   ├── capture-evidence.ts        # Write docs/evidence entries
 │   ├── build-snapshot.ts          # Build fixtures/snapshot from live data
+│   ├── sample-snapshot.ts         # No-key sample snapshot, labelled in the UI
 │   ├── kill-test.ts               # Count assets with 2+ liquid wrappers (day-1 viability check)
 │   ├── contract-check.ts          # Diff live shapes vs Zod schemas (manual, costs credits)
 │   └── alert-check.ts             # P2: poll and notify (run by GitHub Actions)
@@ -88,6 +89,7 @@ wrapper-check/
 │       │   ├── board.ts
 │       │   ├── asset.ts
 │       │   ├── issuers.ts
+│       │   ├── evidence.ts        # Endpoint list, credits, key status for /evidence
 │       │   └── freshness.ts
 │       ├── cache/
 │       │   ├── singleflight.ts
@@ -96,6 +98,7 @@ wrapper-check/
 │       └── format/                # Number, bps, date formatting (pure)
 │
 ├── tests/
+│   ├── stubs/server-only.ts       # Test alias for the bundler-only guard
 │   ├── unit/                      # domain/*, format/*; scaffold.test.ts is temporary
 │   ├── integration/               # cmc client with mocked fetch; services fallback order
 │   └── e2e/                       # one Playwright smoke test (CMC mocked as down)

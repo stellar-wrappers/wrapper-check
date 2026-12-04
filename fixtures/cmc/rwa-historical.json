@@ -1,0 +1,104 @@
+{
+  "status": {
+    "timestamp": "2026-12-04T07:30:30.468Z",
+    "error_code": "0",
+    "error_message": "",
+    "credit_count": 1,
+    "elapsed": 98
+  },
+  "data": {
+    "rwa_assets": [
+      {
+        "rwa_id": 1,
+        "slug": "gold",
+        "symbol": "GOLD",
+        "name": "Gold",
+        "asset_type": "commodity",
+        "rwa_rank": 1,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "timestamp": "2026-11-25T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3540.0066391070263,
+            "tokenized_market_cap": 4340899637.040263,
+            "tokenized_volume_24h": 285910521.1024559
+          },
+          {
+            "timestamp": "2026-11-26T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3572.375545554004,
+            "tokenized_market_cap": 4379332805.836586,
+            "tokenized_volume_24h": 476244601.7333282
+          },
+          {
+            "timestamp": "2026-11-27T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3557.3707300152105,
+            "tokenized_market_cap": 4360930143.494134,
+            "tokenized_volume_24h": 213265465.09129775
+          },
+          {
+            "timestamp": "2026-11-28T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3650.5783515419976,
+            "tokenized_market_cap": 4473390218.466492,
+            "tokenized_volume_24h": 329178895.3435331
+          },
+          {
+            "timestamp": "2026-11-29T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3646.4325268198895,
+            "tokenized_market_cap": 4469690822.062341,
+            "tokenized_volume_24h": 97799703.21962065
+          },
+          {
+            "timestamp": "2026-11-30T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3675.397348847958,
+            "tokenized_market_cap": 4502670060.179643,
+            "tokenized_volume_24h": 149369501.85053647
+          },
+          {
+            "timestamp": "2026-12-01T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3609.7099336571573,
+            "tokenized_market_cap": 4420853709.729009,
+            "tokenized_volume_24h": 270166078.9306212
+          },
+          {
+            "timestamp": "2026-12-02T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3589.960846354895,
+            "tokenized_market_cap": 4396250483.055421,
+            "tokenized_volume_24h": 251157255.3523507
+          },
+          {
+            "timestamp": "2026-12-03T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3630.844081698656,
+            "tokenized_market_cap": 4446327463.7786255,
+            "tokenized_volume_24h": 236559204.03569758
+          },
+          {
+            "timestamp": "2026-12-04T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3708.9621287257814,
+            "tokenized_market_cap": 4541069216.445103,
+            "tokenized_volume_24h": 628555297.7071606
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,10 +1,35 @@
 import type { Freshness } from "@/lib/domain/types";
+import { formatAge, formatUtc } from "@/lib/format";
 
-/** Placeholder until R-5.1. Must always render `source` and `asOf`. */
+const SOURCE_LABEL: Record<Freshness["source"], string> = {
+  live: "Live CMC data",
+  cache: "Cached CMC data",
+  snapshot: "Snapshot fallback",
+};
+
 export function FreshnessBadge({ freshness }: { freshness: Freshness }) {
   return (
-    <span className="rounded border border-neutral-300 px-2 py-1 text-xs text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
-      {freshness.source} · {freshness.asOf}
-    </span>
+    <div className="space-y-1 text-xs text-neutral-600 dark:text-neutral-400">
+      <p>
+        <span className="font-medium">{SOURCE_LABEL[freshness.source]}</span> ·{" "}
+        {formatAge(freshness.ageSeconds)}
+      </p>
+      <p className="text-neutral-500">
+        As of {formatUtc(freshness.asOf)}
+        {freshness.source === "snapshot" ? " (committed fallback)" : ""}
+      </p>
+    </div>
+  );
+}
+
+/** Visible, non-dismissible note when the served data is sample data. */
+export function SampleDataNotice({ freshness }: { freshness: Freshness }) {
+  if (!freshness.sample) return null;
+  return (
+    <p className="rounded border border-amber-400 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-200">
+      Sample snapshot data, not a live CoinMarketCap response. Numbers are illustrative and
+      computed with the real formulas. Set <code>CMC_API_KEY</code> and run{" "}
+      <code>pnpm build:snapshot</code> to replace it.
+    </p>
   );
 }

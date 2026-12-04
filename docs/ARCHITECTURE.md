@@ -185,17 +185,29 @@ Rules:
 - After 9 Dec (Basic tier): raise TTLs via env (`CACHE_TTL_MULTIPLIER`), and refresh the committed snapshot before submission.
 - Memory caching on serverless is per instance and not durable. Treat it as a best-effort optimisation, never as correctness.
 
-## 8. Credit budget (to be filled from real limits, Q2)
+## 8. Credit budget (measured 2026-12-04)
+
+Plan on the hackathon key, read from `/v1/key/info`: **450,000 credits/month**, **600
+requests/minute**, monthly reset on the 1st. Q2 is answered.
 
 | Operation | Calls | Credits per refresh |
 |---|---|---|
-| Universe (`map`) | 1 | 0 |
-| Quotes for all tokenized assets in batches of 250 ids | ceil(N/250) | ceil(N/250) |
-| Issuers list plus detail per issuer | 1 + ~24 | ~25 |
-| Divergence history, top K assets, daily 90 points per token | K * tokens | verify per-token cost (A5) |
+| Universe (`map`, 91 tokenized assets) | 1 | 0 |
+| `info` for all asset ids, 250 per call | ceil(91/250) = 1 | 1 |
+| `quotes/latest` for all ids, 250 per call | 1 | 1 |
+| Issuers list plus detail per issuer | 1 + 24 | 25 |
+| Divergence history, per token, daily | K * tokens | ~1 per call (A5) |
 | Asset aggregate history, 90 daily points | 1 per asset | 1 per 100 points |
 
-Fill in the daily total once Q2 is answered. Alerting (P2) must fit inside whatever remains. If it does not fit, cut alerts.
+Board refresh cost is 2 credits (map is free). At the 5-minute TTL that is 288 refreshes/day,
+about 576 credits/day, comfortably inside 450k/month. Issuer pages add 25 credits per cold
+refresh and are cached for an hour. The snapshot build costs one full refresh (2 credits plus
+history when enabled).
+
+After 9 Dec the key reverts to Basic: raise `CACHE_TTL_MULTIPLIER` (R-8.4) instead of adding
+calls, and keep serving the committed snapshot if limits bite. Alerting (P2) must fit inside
+whatever remains; its 30-minute cron at 2 credits/poll would cost ~2,900/day, which is the main
+reason it stays cut.
 
 ## 9. Security and key handling
 
@@ -215,22 +227,24 @@ Fill in the daily total once Q2 is answered. Alerting (P2) must fit inside whate
 
 ## 11. Assumptions and verification status
 
-| ID | Assumption | Confidence | How to verify |
+All rows verified on 2026-12-04 unless noted. Evidence: `docs/evidence/2026-12-04-rwa-quotes-latest.md`.
+
+| ID | Assumption | Status | Evidence |
 |---|---|---|---|
-| A1 | All RWA endpoints except `market-pairs` work on Startup | Certain (per docs plan table) | Day-1 calls |
-| A2 | Event access reverts to Basic at close | Certain (per hackathon rules) | n/a |
-| A3 | Basic can call map, info, list, quotes latest, issuers; historical has shorter lookback | Certain (per docs) | Day-1 calls |
-| A4 | `tokens[]` has no per-token update time and the API gives no underlying price | Likely (from example responses only) | Inspect real responses |
-| A5 | `/v3/cryptocurrency/quotes/historical` accepts `crypto_id`, daily grid at 00:00 UTC | Likely (referenced in docs; schema not yet read) | Read reference, test |
-| A6 | Same wrapper on multiple chains = separate `crypto_id`s | Guessing | Inspect real responses (Q1) |
-| A7 | Startup/Basic credit and rate limits | Guessing | Key info utility (Q2) |
-| A8 | At least ~15 assets have two or more liquid wrappers | Guessing | Kill test, day 1 |
-| A9 | Vercel Hobby cron is limited to daily runs | Guessing | Check Vercel docs |
-| A10 | CMC JS/TS SDK is usable; else plain `fetch` | Guessing | Try it, time-box 30 min |
-| A11 | Docs example values mirror production response shapes | Likely | Contract guard script |
-| A12 | Next.js fetch cache plus single-flight is sufficient on Vercel | Likely | Load test, count upstream calls |
-| A13 | `market-pairs/list` is not callable on the hackathon Startup key, although the Tracks tab recommends it | Likely | R-1.7 probe |
-| A14 | No RWA endpoint gives the underlying asset's price (only `tradfi_markets` venue and ticker links) | Likely | Inspect real `quotes/latest` and `info` responses |
+| A1 | All RWA endpoints except `market-pairs` work on Startup | Confirmed | map, info, assets/list, quotes/latest, quotes/historical, issuers/list, issuers all 200 |
+| A2 | Event access reverts to Basic at close | Confirmed by rules | Hackathon rules text |
+| A3 | Basic can call map, info, list, quotes latest, issuers; historical has shorter lookback | Partly confirmed | Startup calls work; Basic behaviour untested until 9 Dec (R-8.3) |
+| A4 | `tokens[]` has no per-token update time and the API gives no underlying price | Confirmed | Token keys are symbol, name, price, crypto_id, issuer_id, issuer_name, market_cap, volume_24h |
+| A5 | `/v3/cryptocurrency/quotes/historical` accepts `crypto_id`, daily grid at 00:00 UTC | Confirmed | 200 with `id=36992`; `data` keyed by id string; points at 00:00Z |
+| A6 | Same wrapper on multiple chains = separate `crypto_id`s | Open | Not inspected (Q1) |
+| A7 | Startup/Basic credit and rate limits | Confirmed (Startup) | 450,000 credits/month, 600 req/min via `/v1/key/info` |
+| A8 | At least ~15 assets have two or more liquid wrappers | Confirmed | Kill test: 46 assets at the $10k floor, 80 with 2+ wrappers |
+| A9 | Vercel Hobby cron is limited to daily runs | Open | Irrelevant while alerts stay cut |
+| A10 | CMC JS/TS SDK is usable; else plain `fetch` | Decided | Plain `fetch` with Zod: one dependency fewer, batching and redaction under our control |
+| A11 | Docs example values mirror production response shapes | **Broken in part** | Real shapes differ: `data.rwa_assets[]`, `rwa_id` params, string `error_code`, object `about`. Schemas now built from captures |
+| A12 | Next.js fetch cache plus single-flight is sufficient on Vercel | Open | Not measured (R-8.6) |
+| A13 | `market-pairs/list` is not callable on the hackathon Startup key, although the Tracks tab recommends it | Confirmed | HTTP 403, `error_code "1006"` |
+| A14 | No RWA endpoint gives the underlying asset's price (only `tradfi_markets` venue and ticker links) | Confirmed | `tradfi_markets[]` = exchange object, ticker, market_url |
 
 Update this table when an assumption is confirmed or broken, and update `ROADMAP.md` accordingly.
 

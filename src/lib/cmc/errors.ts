@@ -34,7 +34,41 @@ export class CmcError extends Error {
   }
 }
 
+/** Translate an HTTP status (and optional CMC error code) into a typed error. */
+export function classifyHttpStatus(status: number, errorCode: number | null): CmcError {
+  if (status === 429) {
+    return new CmcError("rate_limit", "CMC rate limit reached", { httpStatus: status, errorCode });
+  }
+  if (status === 401) {
+    return new CmcError("invalid_key", "CMC rejected the API key", { httpStatus: status, errorCode });
+  }
+  if (status === 403) {
+    return new CmcError("plan_limit", "CMC plan does not allow this request", {
+      httpStatus: status,
+      errorCode,
+    });
+  }
+  if (status === 404) {
+    return new CmcError("not_found", "CMC endpoint or resource not found", {
+      httpStatus: status,
+      errorCode,
+    });
+  }
+  if (status >= 500) {
+    return new CmcError("server", "CMC server error", { httpStatus: status, errorCode });
+  }
+  return new CmcError("bad_payload", "CMC rejected the request", { httpStatus: status, errorCode });
+}
+
 /** True when a failure should fall back to cache/snapshot instead of failing the page. */
 export function isDegradable(error: unknown): boolean {
   return error instanceof CmcError && error.kind !== "invalid_key";
+}
+
+/** Short, safe description for logs. Never includes the key or the URL. */
+export function describeError(error: unknown): string {
+  if (error instanceof CmcError) {
+    return `CmcError(${error.kind}${error.httpStatus ? ` ${error.httpStatus}` : ""})`;
+  }
+  return error instanceof Error ? error.name : "UnknownError";
 }

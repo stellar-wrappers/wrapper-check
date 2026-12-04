@@ -7,7 +7,7 @@
 
 import type { DispersionConfig } from "@/lib/domain/types";
 
-/** A wrapper with 24h volume below this is LOW_LIQUIDITY (default is a guess; tune from real data). */
+/** A wrapper with 24h volume below this is LOW_LIQUIDITY. Tune from real data (R-1.3). */
 export const MIN_VOLUME_USD = 10_000;
 
 /** Fractional distance from the median price that marks a price SUSPECT_PRICE. */
@@ -15,6 +15,20 @@ export const SUSPECT_THRESHOLD = 0.1;
 
 /** Asset-level `asOf` older than this is STALE. */
 export const STALE_AFTER_SECONDS = 900;
+
+/** Fewer included wrappers than this means no reference price and no spread. */
+export const MIN_INCLUDED_WRAPPERS = 2;
+
+/** Exchanges we can reason about for US session hours. Anything else is UNKNOWN_SESSION. */
+export const US_EXCHANGES: readonly string[] = [
+  "NASDAQ",
+  "NYSE",
+  "NYSE ARCA",
+  "NYSE AMERICAN",
+  "AMEX",
+  "CBOE",
+  "BATS",
+];
 
 /** Revalidate windows in seconds (docs upstream TTLs are much shorter). */
 export const REVALIDATE = {
@@ -26,12 +40,20 @@ export const REVALIDATE = {
 /** Maximum ids per quotes request (docs: 250). */
 export const QUOTES_BATCH_SIZE = 250;
 
-/** Retry policy for 429 and 5xx only. */
+/** Retry policy for 429 and 5xx only. `maxAttempts` counts total attempts. */
 export const RETRY = {
   maxAttempts: 2,
   baseDelayMs: 250,
   jitterMs: 250,
+  /** CMC asks clients to wait a minute after a 429. */
+  rateLimitWaitMs: 60_000,
 } as const;
+
+/** Per-request timeout. */
+export const REQUEST_TIMEOUT_MS = 10_000;
+
+/** Committed fallback data (R-4.2). */
+export const SNAPSHOT_PATH = "fixtures/snapshot/board.json";
 
 /** Default domain config; tests override individual fields. */
 export const DISPERSION_CONFIG: DispersionConfig = {
@@ -39,6 +61,10 @@ export const DISPERSION_CONFIG: DispersionConfig = {
   suspectThreshold: SUSPECT_THRESHOLD,
   staleAfterSeconds: STALE_AFTER_SECONDS,
 };
+
+/** Board sort keys exposed in the URL. */
+export const BOARD_SORTS = ["market_cap", "spread", "wrappers", "asset"] as const;
+export type BoardSort = (typeof BOARD_SORTS)[number];
 
 /** Alert rule (P2, Phase 9). */
 export const ALERT = {

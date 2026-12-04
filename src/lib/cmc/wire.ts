@@ -12,6 +12,7 @@ import type {
   tradfiMarketSchema,
   rwaHistoricalPointSchema,
   rwaIssuerItemSchema,
+  rwaAggregateQuoteSchema,
 } from "@/lib/cmc/schemas";
 
 export type RwaMapItem = z.infer<typeof rwaMapItemSchema>;
@@ -21,3 +22,4 @@ export type RwaQuoteToken = z.infer<typeof rwaQuoteTokenSchema>;
 export type TradfiMarket = z.infer<typeof tradfiMarketSchema>;
 export type RwaHistoricalPoint = z.infer<typeof rwaHistoricalPointSchema>;
 export type RwaIssuerItem = z.infer<typeof rwaIssuerItemSchema>;
+export type RwaAggregateQuote = z.infer<typeof rwaAggregateQuoteSchema>;

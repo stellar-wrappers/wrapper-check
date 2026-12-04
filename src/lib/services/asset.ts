@@ -1,20 +1,40 @@
 /**
  * Asset detail service (R-4.5, FR-2).
  *
- * One asset's wrapper metrics plus, lazily on request, its divergence history.
- * History is never fetched for the board: it costs one call per token.
- *
- * TODO(R-4.5): implement.
+ * Reads through the board service so one page view never costs a second set of
+ * upstream calls. Divergence history stays lazy (one call per token) and is
+ * deferred (P1, cut order 5).
  */
 
-import type { DispersionSnapshot, DivergencePoint, ServiceResult } from "@/lib/domain/types";
+import type {
+  DispersionSnapshot,
+  RwaAsset,
+  ServiceResult,
+} from "@/lib/domain/types";
+import { getBoard } from "@/lib/services/board";
 
-export async function getAssetBySlug(_slug: string): Promise<ServiceResult<DispersionSnapshot> | null> {
-  throw new Error("TODO(R-4.5): getAssetBySlug is not implemented yet");
+export interface AssetView {
+  asset: RwaAsset;
+  snapshot: DispersionSnapshot;
+  wrapperCount: number;
+  totalTokenizedMarketCapUsd: number;
 }
 
-export async function getAssetDivergence(
-  _rwaId: number,
-): Promise<ServiceResult<DivergencePoint[]> | null> {
-  throw new Error("TODO(R-4.5): getAssetDivergence is not implemented yet");
+/** Look up one asset by slug (or numeric rwa_id) from the board dataset. */
+export async function getAssetBySlug(slug: string): Promise<ServiceResult<AssetView> | null> {
+  const board = await getBoard();
+  const row = board.data.find(
+    (entry) => entry.asset.slug === slug || String(entry.asset.rwaId) === slug,
+  );
+  if (!row) return null;
+
+  return {
+    data: {
+      asset: row.asset,
+      snapshot: row.snapshot,
+      wrapperCount: row.wrapperCount,
+      totalTokenizedMarketCapUsd: row.totalTokenizedMarketCapUsd,
+    },
+    freshness: board.freshness,
+  };
 }

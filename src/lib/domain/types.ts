@@ -109,6 +109,8 @@ export interface Freshness {
   source: "live" | "cache" | "snapshot";
   asOf: string;
   ageSeconds: number;
+  /** True when the shown data is sample data, not a recorded CMC response. */
+  sample?: boolean;
 }
 
 /** Every service response is wrapped so the UI can always show freshness. */

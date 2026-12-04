@@ -6,15 +6,49 @@
  * Gaps stay gaps; no silent interpolation.
  */
 
+import { computeSpreadBps } from "@/lib/domain/dispersion";
 import type { DivergencePoint } from "@/lib/domain/types";
 
 export interface TokenSeries {
   cryptoId: number;
   /** Sparse, ascending. Missing days are absent, not zero. */
   points: { t: string; priceUsd: number }[];
+  /** Echoed for labelling only. */
+  symbol?: string;
 }
 
-/** Align per-token series on one UTC daily grid and compute spread per point. */
-export function divergenceSeries(_series: TokenSeries[]): DivergencePoint[] {
-  throw new Error("TODO(R-3.8): divergenceSeries is not implemented yet");
+/** UTC calendar day of an ISO timestamp. */
+function utcDay(iso: string): string {
+  return iso.slice(0, 10);
+}
+
+/**
+ * Align per-token series on one UTC daily grid and compute spread per point.
+ * A day is only emitted when at least two tokens report a price that day, so a
+ * one-token day never produces a misleading zero spread.
+ */
+export function divergenceSeries(series: TokenSeries[]): DivergencePoint[] {
+  const byDay = new Map<string, Map<number, number>>();
+
+  for (const tokenSeries of series) {
+    for (const point of tokenSeries.points) {
+      if (!(point.priceUsd > 0)) continue;
+      const day = utcDay(point.t);
+      const prices = byDay.get(day) ?? new Map<number, number>();
+      prices.set(tokenSeries.cryptoId, point.priceUsd);
+      byDay.set(day, prices);
+    }
+  }
+
+  return [...byDay.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([day, prices]) => {
+      const perToken = Object.fromEntries(prices) as Record<number, number>;
+      const tokenPrices = [...prices.values()].map((priceUsd) => ({ priceUsd }));
+      return {
+        t: `${day}T00:00:00.000Z`,
+        spreadBps: prices.size >= 2 ? computeSpreadBps(tokenPrices) : null,
+        perToken,
+      };
+    });
 }

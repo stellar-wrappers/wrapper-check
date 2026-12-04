@@ -1,19 +1,50 @@
 /**
  * Committed snapshot fallback (R-4.2).
  *
- * Reads `fixtures/snapshot` (built by `scripts/build-snapshot.ts`). This is the
+ * Reads `fixtures/snapshot/board.json` (written by `scripts/build-snapshot.ts`,
+ * or by `scripts/sample-snapshot.ts` for the committed sample). This is the
  * floor: with CMC unreachable the app must still render, labelled as snapshot.
  */
 
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+import { SNAPSHOT_PATH } from "@/lib/config";
 import type { BoardRow, DispersionSnapshot } from "@/lib/domain/types";
 
 export interface SnapshotFile {
   builtAt: string;
+  /** True when this is hand-built sample data rather than a recorded CMC response. */
+  sample?: boolean;
   board: BoardRow[];
   assets: Record<string, DispersionSnapshot>;
 }
 
+let cached: SnapshotFile | null = null;
+
+function isValid(value: unknown): value is SnapshotFile {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as Partial<SnapshotFile>;
+  return typeof candidate.builtAt === "string" && Array.isArray(candidate.board);
+}
+
 /** Load the committed snapshot. Throws only if the file is missing or malformed. */
 export async function readSnapshot(): Promise<SnapshotFile> {
-  throw new Error("TODO(R-4.2): readSnapshot is not implemented yet");
+  if (cached) return cached;
+
+  const file = path.join(process.cwd(), SNAPSHOT_PATH);
+  const raw = await readFile(file, "utf8");
+  const parsed = JSON.parse(raw) as unknown;
+
+  if (!isValid(parsed)) {
+    throw new Error(`Snapshot at ${SNAPSHOT_PATH} is missing required fields`);
+  }
+
+  cached = parsed;
+  return cached;
+}
+
+/** Test helper. */
+export function resetSnapshotCache(): void {
+  cached = null;
 }

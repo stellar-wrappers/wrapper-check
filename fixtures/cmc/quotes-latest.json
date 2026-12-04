@@ -1,0 +1,2793 @@
+{
+  "status": {
+    "timestamp": "2026-12-04T07:30:27.042Z",
+    "error_code": "0",
+    "error_message": "",
+    "credit_count": 1,
+    "elapsed": 7
+  },
+  "data": {
+    "rwa_assets": [
+      {
+        "rwa_id": 1,
+        "slug": "gold",
+        "symbol": "GOLD",
+        "name": "Gold",
+        "asset_type": "commodity",
+        "rwa_rank": 1,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 3619.6483649268,
+            "tokenized_market_cap": 4432318359.618858,
+            "tokenized_volume_24h": 656677991.6870202,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 3619.6483649268,
+        "tokenized_market_cap": 4432318359.618858,
+        "tokenized_volume_24h": 656677991.6870202,
+        "last_updated": "2026-12-04T07:30:12.655Z",
+        "tokens": [
+          {
+            "crypto_id": 4705,
+            "symbol": "PAXG",
+            "name": "PAX Gold",
+            "issuer_id": "68904c24abae9b5b9fb35815",
+            "issuer_name": "Paxos",
+            "price": 3619.6842564007543,
+            "market_cap": 1619129722.3141608,
+            "volume_24h": 257093534.5874118
+          },
+          {
+            "crypto_id": 5176,
+            "symbol": "XAUt",
+            "name": "Tether Gold",
+            "issuer_id": "68904e9cabae9b5b9fb358ac",
+            "issuer_name": "Tether Holdings",
+            "price": 3620.270535838827,
+            "market_cap": 2713116049.5385075,
+            "volume_24h": 396991807.49840146
+          },
+          {
+            "crypto_id": 34212,
+            "symbol": "XAUM",
+            "name": "Matrixdock Gold",
+            "issuer_id": "68905a7babae9b5b9fb35a8d",
+            "issuer_name": "Matrixdock",
+            "price": 3657.6261007272733,
+            "market_cap": 63496073.04481837,
+            "volume_24h": 577063.8443149566
+          },
+          {
+            "crypto_id": 20245,
+            "symbol": "CGO",
+            "name": "Comtech Gold",
+            "issuer_id": "68904cceabae9b5b9fb35839",
+            "issuer_name": "Comtech Gold",
+            "price": 116.55833614656017,
+            "market_cap": 16434725.396664985,
+            "volume_24h": 797560.4843387327
+          },
+          {
+            "crypto_id": 22492,
+            "symbol": "VNXAU",
+            "name": "VNX Gold",
+            "issuer_id": "68905b43abae9b5b9fb35a95",
+            "issuer_name": "VNX",
+            "price": 117.76525091790302,
+            "market_cap": 4957917.063643717,
+            "volume_24h": 23077.0206592778
+          },
+          {
+            "crypto_id": 37082,
+            "symbol": "XAUT0",
+            "name": "Tether Gold Tokens",
+            "issuer_id": "68904e9cabae9b5b9fb358ac",
+            "issuer_name": "Tether Holdings",
+            "price": 3625.261601630974,
+            "market_cap": 15233267.982564028,
+            "volume_24h": 1214341.3760248253
+          },
+          {
+            "crypto_id": 39344,
+            "symbol": "XAU",
+            "name": "Gold (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 3642.4870908910416,
+            "market_cap": 0,
+            "volume_24h": 0
+          }
+        ],
+        "tradfi_markets": []
+      },
+      {
+        "rwa_id": 2,
+        "slug": "nvidia",
+        "symbol": "NVDA",
+        "name": "Nvidia Corp",
+        "asset_type": "stock",
+        "rwa_rank": 3,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 143.32045231094096,
+            "tokenized_market_cap": 379691826.4378509,
+            "tokenized_volume_24h": 286576822.46230644,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 143.32045231094096,
+        "tokenized_market_cap": 379691826.4378509,
+        "tokenized_volume_24h": 286576822.46230644,
+        "last_updated": "2026-12-04T07:30:12.661Z",
+        "tokens": [
+          {
+            "crypto_id": 36992,
+            "symbol": "NVDAX",
+            "name": "NVIDIA tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 143.60336511574434,
+            "market_cap": 130129766.29463086,
+            "volume_24h": 65584892.58013044
+          },
+          {
+            "crypto_id": 28616,
+            "symbol": "NVDA.D",
+            "name": "NVIDIA tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 38093,
+            "symbol": "NVDAon",
+            "name": "NVIDIA Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 143.5955212541168,
+            "market_cap": 33807606.53360044,
+            "volume_24h": 11179383.001882263
+          },
+          {
+            "crypto_id": 38153,
+            "symbol": "NVDA",
+            "name": "NVIDIA (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 143.46820870554464,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40215,
+            "symbol": "NVDAB",
+            "name": "NVIDIA Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 143.17183474872016,
+            "market_cap": 168176164.67510855,
+            "volume_24h": 108424328.02539434
+          },
+          {
+            "crypto_id": 40605,
+            "symbol": "rNVDA",
+            "name": "NVIDIA Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 142.9891286184862,
+            "market_cap": 13820994.70235211,
+            "volume_24h": 16232349.54833513
+          },
+          {
+            "crypto_id": 40685,
+            "symbol": "NVDA",
+            "name": "NVIDIA Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 143.30390857735048,
+            "market_cap": 19980337.4199706,
+            "volume_24h": 35180702.354626276
+          },
+          {
+            "crypto_id": 37270,
+            "symbol": "WNVDAX",
+            "name": "Wrapped NVIDIA Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 143.1683380446965,
+            "market_cap": 2602782.3180029118,
+            "volume_24h": 3420064.9039000757
+          },
+          {
+            "crypto_id": 42461,
+            "symbol": "NVDAc",
+            "name": "NVIDIA Corporation Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 143.24765738493278,
+            "market_cap": 11118646.330156544,
+            "volume_24h": 46554711.496679954
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "NVDA",
+            "market_url": "https://www.binance.com/en/stocks/EQ_NVDA"
+          }
+        ]
+      },
+      {
+        "rwa_id": 3,
+        "slug": "apple",
+        "symbol": "AAPL",
+        "name": "Apple Inc.",
+        "asset_type": "stock",
+        "rwa_rank": 2,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 346.15209402053455,
+            "tokenized_market_cap": 31513607.16983005,
+            "tokenized_volume_24h": 25063648.11916359,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 346.15209402053455,
+        "tokenized_market_cap": 31513607.16983005,
+        "tokenized_volume_24h": 25063648.11916359,
+        "last_updated": "2026-12-04T07:30:12.666Z",
+        "tokens": [
+          {
+            "crypto_id": 36994,
+            "symbol": "AAPLX",
+            "name": "Apple tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 346.9775416715719,
+            "market_cap": 12586303.625850962,
+            "volume_24h": 8305630.149355442
+          },
+          {
+            "crypto_id": 28624,
+            "symbol": "AAPL.D",
+            "name": "AAPL tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 38037,
+            "symbol": "AAPLon",
+            "name": "Apple Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 346.61796781411,
+            "market_cap": 7245381.5628395425,
+            "volume_24h": 2602050.8216242115
+          },
+          {
+            "crypto_id": 39491,
+            "symbol": "AAPL",
+            "name": "Apple Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 346.4077448746386,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 39624,
+            "symbol": "AAPL",
+            "name": "Apple Tokenized Stock (Hyperliquid)",
+            "issuer_id": "699ed38db54c9320b15928e3",
+            "issuer_name": "Hyperliquid Assets",
+            "price": 355.70312619813996,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40598,
+            "symbol": "rAAPL",
+            "name": "Apple Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 345.88149009913394,
+            "market_cap": 516110.20382303366,
+            "volume_24h": 73338.51384120918
+          },
+          {
+            "crypto_id": 40703,
+            "symbol": "AAPL",
+            "name": "Apple Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 346.3264285216682,
+            "market_cap": 3416601.1037786715,
+            "volume_24h": 1968776.4694451378
+          },
+          {
+            "crypto_id": 40927,
+            "symbol": "AAPLB",
+            "name": "Apple Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 346.01321533230083,
+            "market_cap": 4927871.397410357,
+            "volume_24h": 4943131.520785207
+          },
+          {
+            "crypto_id": 37269,
+            "symbol": "WAAPLX",
+            "name": "Wrapped Apple Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 346.9751450294436,
+            "market_cap": 661266.6085000541,
+            "volume_24h": 244014.7488680953
+          },
+          {
+            "crypto_id": 42427,
+            "symbol": "AAPLc",
+            "name": "Apple Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 345.04685497659773,
+            "market_cap": 2161433.8895520484,
+            "volume_24h": 6926705.895244278
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "AAPL",
+            "market_url": "https://www.binance.com/en/stocks/EQ_AAPL"
+          }
+        ]
+      },
+      {
+        "rwa_id": 4,
+        "slug": "google",
+        "symbol": "GOOGL",
+        "name": "Alphabet Inc Class A",
+        "asset_type": "stock",
+        "rwa_rank": 4,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 284.33821868238743,
+            "tokenized_market_cap": 206156727.60659185,
+            "tokenized_volume_24h": 72370870.82521933,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 284.33821868238743,
+        "tokenized_market_cap": 206156727.60659185,
+        "tokenized_volume_24h": 72370870.82521933,
+        "last_updated": "2026-12-04T07:30:12.616Z",
+        "tokens": [
+          {
+            "crypto_id": 37013,
+            "symbol": "GOOGLX",
+            "name": "Alphabet tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 284.4618060955432,
+            "market_cap": 66857589.48769735,
+            "volume_24h": 14934266.393421398
+          },
+          {
+            "crypto_id": 28634,
+            "symbol": "GOOGL.D",
+            "name": "GOOGL tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 38001,
+            "symbol": "GOOGLon",
+            "name": "Alphabet Class A Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 284.57098179950253,
+            "market_cap": 23472590.89588255,
+            "volume_24h": 7435931.392395588
+          },
+          {
+            "crypto_id": 39470,
+            "symbol": "GOOGL",
+            "name": "Alphabet Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 284.7112260293139,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 39622,
+            "symbol": "GOOGL",
+            "name": "Alphabet Tokenized Stock (Hyperliquid)",
+            "issuer_id": "699ed38db54c9320b15928e3",
+            "issuer_name": "Hyperliquid Assets",
+            "price": 269.9579944428885,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40613,
+            "symbol": "rGOOGL",
+            "name": "Google Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 284.26102988587763,
+            "market_cap": 14033618.59970073,
+            "volume_24h": 999937.2794353267
+          },
+          {
+            "crypto_id": 40757,
+            "symbol": "GOOGL",
+            "name": "Alphabet Class A Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 284.6287281897571,
+            "market_cap": 8131193.270102557,
+            "volume_24h": 2991625.355346457
+          },
+          {
+            "crypto_id": 40793,
+            "symbol": "GOOGLB",
+            "name": "Alphabet Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 284.35306763482663,
+            "market_cap": 76058653.7438654,
+            "volume_24h": 29861963.885957826
+          },
+          {
+            "crypto_id": 37121,
+            "symbol": "WGOOGLX",
+            "name": "Wrapped Alphabet Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 284.6361232988057,
+            "market_cap": 1135072.838486829,
+            "volume_24h": 503962.4741183075
+          },
+          {
+            "crypto_id": 42272,
+            "symbol": "GOOGon",
+            "name": "Alphabet Class C Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 281.7103099288619,
+            "market_cap": 5756504.448580175,
+            "volume_24h": 17654.339950144284
+          },
+          {
+            "crypto_id": 42421,
+            "symbol": "GOOGLc",
+            "name": "Alphabet Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 284.00251494983405,
+            "market_cap": 10713177.9572808,
+            "volume_24h": 15625297.0129649
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "GOOGL",
+            "market_url": "https://www.binance.com/en/stocks/EQ_GOOGL"
+          }
+        ]
+      },
+      {
+        "rwa_id": 5,
+        "slug": "silver",
+        "symbol": "SILVER",
+        "name": "Silver",
+        "asset_type": "commodity",
+        "rwa_rank": 7,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 44.04983840847102,
+            "tokenized_market_cap": 0,
+            "tokenized_volume_24h": 476401.59672083,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 44.04983840847102,
+        "tokenized_market_cap": 0,
+        "tokenized_volume_24h": 476401.59672083,
+        "last_updated": "2026-12-04T07:30:12.652Z",
+        "tokens": [
+          {
+            "crypto_id": 24439,
+            "symbol": "KAG",
+            "name": "Kinesis Silver",
+            "issuer_id": "68e25e8dd4cd001228754c7c",
+            "issuer_name": "Kinesis Assets",
+            "price": 44.04983840847102,
+            "market_cap": 0,
+            "volume_24h": 476401.5967208305
+          },
+          {
+            "crypto_id": 32149,
+            "symbol": "XAGX",
+            "name": "Silver Token",
+            "issuer_id": "68e27862d4cd001228754d31",
+            "issuer_name": "XAGx",
+            "price": 43.28065068235939,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 37080,
+            "symbol": "GRAMS",
+            "name": "Silver (Grams)",
+            "issuer_id": "68e27c8ad4cd001228754d67",
+            "issuer_name": "Token",
+            "price": 1.3892233284418813,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 39318,
+            "symbol": null,
+            "name": null,
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 39343,
+            "symbol": "XAG",
+            "name": "Silver (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 43.25213404266666,
+            "market_cap": 0,
+            "volume_24h": 0
+          }
+        ],
+        "tradfi_markets": []
+      },
+      {
+        "rwa_id": 6,
+        "slug": "amazon",
+        "symbol": "AMZN",
+        "name": "Amazon.com Inc",
+        "asset_type": "stock",
+        "rwa_rank": 6,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 253.43996198078963,
+            "tokenized_market_cap": 29500492.30943013,
+            "tokenized_volume_24h": 27740746.44291455,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 253.43996198078963,
+        "tokenized_market_cap": 29500492.30943013,
+        "tokenized_volume_24h": 27740746.44291455,
+        "last_updated": "2026-12-04T07:30:12.614Z",
+        "tokens": [
+          {
+            "crypto_id": 37014,
+            "symbol": "AMZNX",
+            "name": "Amazon tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 253.57139141268667,
+            "market_cap": 9933376.125206318,
+            "volume_24h": 5979886.974071262
+          },
+          {
+            "crypto_id": 38083,
+            "symbol": "AMZNon",
+            "name": "Amazon Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 253.723326700794,
+            "market_cap": 9436075.396789115,
+            "volume_24h": 2521188.3302541096
+          },
+          {
+            "crypto_id": 39471,
+            "symbol": "AMZN",
+            "name": "Amazon.com Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 253.79141008544607,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 39619,
+            "symbol": "AMZN",
+            "name": "Amazon Tokenized Stock (Hyperliquid)",
+            "issuer_id": "699ed38db54c9320b15928e3",
+            "issuer_name": "Hyperliquid Assets",
+            "price": 239.97156023660793,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40603,
+            "symbol": "rAMZN",
+            "name": "Amazon Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 253.1812116070515,
+            "market_cap": 656009.2472193234,
+            "volume_24h": 404134.7826735729
+          },
+          {
+            "crypto_id": 40718,
+            "symbol": "AMZN",
+            "name": "Amazon Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 253.53726219978915,
+            "market_cap": 2363559.1562991496,
+            "volume_24h": 2459137.5905332104
+          },
+          {
+            "crypto_id": 40929,
+            "symbol": "AMZNB",
+            "name": "Amazon Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 253.55148939983272,
+            "market_cap": 4551890.068588441,
+            "volume_24h": 4504554.348138932
+          },
+          {
+            "crypto_id": 37112,
+            "symbol": "WAMZNX",
+            "name": "Wrapped Amazon Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 253.92865605127236,
+            "market_cap": 42278.800042963994,
+            "volume_24h": 56419.65492549207
+          },
+          {
+            "crypto_id": 42425,
+            "symbol": "AMZNc",
+            "name": "Amazon.com Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 253.25520120168258,
+            "market_cap": 2517230.820247254,
+            "volume_24h": 11816204.8016625
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "AMZN",
+            "market_url": "https://www.binance.com/en/stocks/EQ_AMZN"
+          }
+        ]
+      },
+      {
+        "rwa_id": 7,
+        "slug": "microsoft",
+        "symbol": "MSFT",
+        "name": "Microsoft Corp",
+        "asset_type": "stock",
+        "rwa_rank": 5,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 459.146923837435,
+            "tokenized_market_cap": 20658565.642976638,
+            "tokenized_volume_24h": 12726166.6233907,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 459.146923837435,
+        "tokenized_market_cap": 20658565.642976638,
+        "tokenized_volume_24h": 12726166.6233907,
+        "last_updated": "2026-12-04T07:30:12.625Z",
+        "tokens": [
+          {
+            "crypto_id": 37056,
+            "symbol": "MSFTX",
+            "name": "Microsoft tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 461.57125964164453,
+            "market_cap": 7126213.5043336665,
+            "volume_24h": 490805.2401766529
+          },
+          {
+            "crypto_id": 28618,
+            "symbol": "MSFT.D",
+            "name": "MSFT tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 38086,
+            "symbol": "MSFTon",
+            "name": "Microsoft Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 460.55341865826864,
+            "market_cap": 5912920.97651726,
+            "volume_24h": 2797421.1954359645
+          },
+          {
+            "crypto_id": 39495,
+            "symbol": "MSFT",
+            "name": "Microsoft Corporation (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 459.5775483706349,
+            "market_cap": 0,
+            "volume_24h": 28620.34149845674
+          },
+          {
+            "crypto_id": 39616,
+            "symbol": "MSFT",
+            "name": "Microsoft Tokenized Stock (Hyperliquid)",
+            "issuer_id": "699ed38db54c9320b15928e3",
+            "issuer_name": "Hyperliquid Assets",
+            "price": 489.9244414897715,
+            "market_cap": 0,
+            "volume_24h": 21.899622534592787
+          },
+          {
+            "crypto_id": 40589,
+            "symbol": "MSFTB",
+            "name": "Microsoft Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 458.5093692978011,
+            "market_cap": 2712136.819457686,
+            "volume_24h": 2608906.117983763
+          },
+          {
+            "crypto_id": 40609,
+            "symbol": "rMSFT",
+            "name": "Microsoft Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 458.3898800628793,
+            "market_cap": 1736511.8525904953,
+            "volume_24h": 1401173.2267914019
+          },
+          {
+            "crypto_id": 40695,
+            "symbol": "MSFT",
+            "name": "Microsoft Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 458.90057980312804,
+            "market_cap": 1702727.8031839007,
+            "volume_24h": 417187.43021858693
+          },
+          {
+            "crypto_id": 37214,
+            "symbol": "WMSFTX",
+            "name": "Wrapped Microsoft Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 464.33877365415435,
+            "market_cap": 223977.29568387254,
+            "volume_24h": 214633.92729377697
+          },
+          {
+            "crypto_id": 42494,
+            "symbol": "MSFTc",
+            "name": "Microsoft Corporation Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 458.42851509667224,
+            "market_cap": 1244077.39121081,
+            "volume_24h": 4767397.244369569
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "MSFT",
+            "market_url": "https://www.binance.com/en/stocks/EQ_MSFT"
+          }
+        ]
+      },
+      {
+        "rwa_id": 8,
+        "slug": "tsm",
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+        "asset_type": "stock",
+        "rwa_rank": 8,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 360.92519215950244,
+            "tokenized_market_cap": 20633167.544521704,
+            "tokenized_volume_24h": 8201462.78564168,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 360.92519215950244,
+        "tokenized_market_cap": 20633167.544521704,
+        "tokenized_volume_24h": 8201462.78564168,
+        "last_updated": "2026-12-04T07:30:12.639Z",
+        "tokens": [
+          {
+            "crypto_id": 38075,
+            "symbol": "TSMon",
+            "name": "Taiwan Semiconductor Manufacturing Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 364.8268407549235,
+            "market_cap": 7781522.686090522,
+            "volume_24h": 1604637.0318656566
+          },
+          {
+            "crypto_id": 39490,
+            "symbol": "TSM",
+            "name": "Taiwan Semiconductor Manufacturing (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 360.78600839372666,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40607,
+            "symbol": "rTSM",
+            "name": "TSMC Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 359.7391622944627,
+            "market_cap": 3517085.1178384107,
+            "volume_24h": 369119.5803969721
+          },
+          {
+            "crypto_id": 40769,
+            "symbol": "TSM",
+            "name": "TSMC Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 360.53251825726096,
+            "market_cap": 1258915.9089898667,
+            "volume_24h": 279992.1714511496
+          },
+          {
+            "crypto_id": 40846,
+            "symbol": "TSMB",
+            "name": "TSMC Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 359.9646554967738,
+            "market_cap": 8075643.831602948,
+            "volume_24h": 5947714.0016359305
+          },
+          {
+            "crypto_id": 41688,
+            "symbol": "wTSMx",
+            "name": "Wrapped TSMC Tokenized Stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 368.676109255303,
+            "market_cap": 0,
+            "volume_24h": 0
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "TSM",
+            "market_url": "https://www.binance.com/en/stocks/EQ_TSM"
+          }
+        ]
+      },
+      {
+        "rwa_id": 9,
+        "slug": "spacex",
+        "symbol": "SPCX",
+        "name": "SpaceX",
+        "asset_type": "stock",
+        "rwa_rank": 9,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 134.7350326163488,
+            "tokenized_market_cap": 312318883.57628065,
+            "tokenized_volume_24h": 89630045.07615691,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 134.7350326163488,
+        "tokenized_market_cap": 312318883.57628065,
+        "tokenized_volume_24h": 89630045.07615691,
+        "last_updated": "2026-12-04T07:30:12.587Z",
+        "tokens": [
+          {
+            "crypto_id": 37656,
+            "symbol": "SPACEX",
+            "name": "SpaceX tokenized stock (PreStocks)",
+            "issuer_id": "689612983f270c6ff4781b96",
+            "issuer_name": "PreStocks Assets",
+            "price": 560.1226324304239,
+            "market_cap": 4103690.375701451,
+            "volume_24h": 13789.690039436082
+          },
+          {
+            "crypto_id": 39501,
+            "symbol": "SPCX",
+            "name": "SpaceX (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 134.7487526688109,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40018,
+            "symbol": "tSpaceX",
+            "name": "T-SpaceX tokenized stock (Tessera)",
+            "issuer_id": "6a0be4e680ee5978ec4455ce",
+            "issuer_name": "Tessera Assets",
+            "price": 537.0387746288644,
+            "market_cap": 638539.1030337198,
+            "volume_24h": 213448.26720731863
+          },
+          {
+            "crypto_id": 40217,
+            "symbol": "SPCXB",
+            "name": "SpaceX Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 134.754625843367,
+            "market_cap": 105368943.16832156,
+            "volume_24h": 36613847.27686475
+          },
+          {
+            "crypto_id": 40218,
+            "symbol": "SPCXx",
+            "name": "SpaceX tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 134.78696650340657,
+            "market_cap": 79040667.53285968,
+            "volume_24h": 16227717.119401373
+          },
+          {
+            "crypto_id": 40232,
+            "symbol": "SPCXon",
+            "name": "SpaceX Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 134.8634435979522,
+            "market_cap": 15310101.832159176,
+            "volume_24h": 2660603.535366847
+          },
+          {
+            "crypto_id": 40238,
+            "symbol": "SPCX",
+            "name": "SpaceX tokenized stock (Backpack)",
+            "issuer_id": "6a2d54b697c45356b1a634f4",
+            "issuer_name": "Backpack",
+            "price": 134.98339661741954,
+            "market_cap": 14403932.146476407,
+            "volume_24h": 10751281.150200203
+          },
+          {
+            "crypto_id": 40643,
+            "symbol": "preSPCX",
+            "name": "SpaceX \nPre-IPO stock (Republic)",
+            "issuer_id": "6a436076282e7240b76c8bf9",
+            "issuer_name": "Republic",
+            "price": 134.9321375002682,
+            "market_cap": 64059032.278252326,
+            "volume_24h": 20418.03587728004
+          },
+          {
+            "crypto_id": 40668,
+            "symbol": "rSPCX",
+            "name": "SpaceX Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 134.5408922995962,
+            "market_cap": 25283829.94202815,
+            "volume_24h": 771264.7873925756
+          },
+          {
+            "crypto_id": 37068,
+            "symbol": "SPCX",
+            "name": "SpaceX Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 134.92516077051184,
+            "market_cap": 0,
+            "volume_24h": 12329208.106369583
+          },
+          {
+            "crypto_id": 41610,
+            "symbol": "wSPCXx",
+            "name": "Wrapped SpaceX Tokenized ETF (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 134.74968193318432,
+            "market_cap": 0,
+            "volume_24h": 918517.1774949412
+          },
+          {
+            "crypto_id": 42487,
+            "symbol": "SPCXc",
+            "name": "Space Exploration Technologies Corp. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 134.67373163713955,
+            "market_cap": 4116357.350560493,
+            "volume_24h": 9109815.493470352
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "SPCX",
+            "market_url": "https://www.binance.com/en/stocks/EQ_SPCX"
+          }
+        ]
+      },
+      {
+        "rwa_id": 10,
+        "slug": "meta",
+        "symbol": "META",
+        "name": "Meta Platforms, Inc.",
+        "asset_type": "stock",
+        "rwa_rank": 13,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 617.0750075298807,
+            "tokenized_market_cap": 37001805.08385605,
+            "tokenized_volume_24h": 24176924.35935472,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 617.0750075298807,
+        "tokenized_market_cap": 37001805.08385605,
+        "tokenized_volume_24h": 24176924.35935472,
+        "last_updated": "2026-12-04T07:30:12.623Z",
+        "tokens": [
+          {
+            "crypto_id": 37055,
+            "symbol": "METAX",
+            "name": "Meta tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 618.5091630274297,
+            "market_cap": 9824986.598848294,
+            "volume_24h": 2389348.2019551974
+          },
+          {
+            "crypto_id": 28621,
+            "symbol": "META.D",
+            "name": "META tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 38065,
+            "symbol": "METAon",
+            "name": "Meta Platforms Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 618.2205184718854,
+            "market_cap": 9134681.408429358,
+            "volume_24h": 3281438.6423034985
+          },
+          {
+            "crypto_id": 39615,
+            "symbol": "META",
+            "name": "Meta Platforms Tokenized Stock (Hyperliquid)",
+            "issuer_id": "699ed38db54c9320b15928e3",
+            "issuer_name": "Hyperliquid Assets",
+            "price": 629.8899984460644,
+            "market_cap": 0,
+            "volume_24h": 1259.7799968921288
+          },
+          {
+            "crypto_id": 40592,
+            "symbol": "METAB",
+            "name": "Meta Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 616.5982046953824,
+            "market_cap": 4021840.068055221,
+            "volume_24h": 3722840.014697285
+          },
+          {
+            "crypto_id": 40602,
+            "symbol": "rMETA",
+            "name": "Meta Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 615.7757635667067,
+            "market_cap": 1807514.2415785356,
+            "volume_24h": 808275.0157468871
+          },
+          {
+            "crypto_id": 40780,
+            "symbol": "META",
+            "name": "Meta Platforms Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 617.3334951784572,
+            "market_cap": 5989575.117406488,
+            "volume_24h": 3863056.2311017057
+          },
+          {
+            "crypto_id": 37211,
+            "symbol": "WMETAX",
+            "name": "Wrapped Meta Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 617.1180027135803,
+            "market_cap": 239653.58417399245,
+            "volume_24h": 321442.0301340586
+          },
+          {
+            "crypto_id": 42440,
+            "symbol": "METAc",
+            "name": "Meta Platforms Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 616.5245136184661,
+            "market_cap": 5983554.065365437,
+            "volume_24h": 9789264.44341919
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "META",
+            "market_url": "https://www.binance.com/en/stocks/EQ_META"
+          }
+        ]
+      },
+      {
+        "rwa_id": 11,
+        "slug": "eli-lilly",
+        "symbol": "LLY",
+        "name": "Eli Lilly And Co",
+        "asset_type": "stock",
+        "rwa_rank": 14,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 1409.2804054617777,
+            "tokenized_market_cap": 3710436.737070147,
+            "tokenized_volume_24h": 4374798.21400735,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 1409.2804054617777,
+        "tokenized_market_cap": 3710436.737070147,
+        "tokenized_volume_24h": 4374798.21400735,
+        "last_updated": "2026-12-04T07:30:12.596Z",
+        "tokens": [
+          {
+            "crypto_id": 38043,
+            "symbol": "LLYon",
+            "name": "Eli Lilly Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 1408.9895658307107,
+            "market_cap": 505003.2662664226,
+            "volume_24h": 2465371.9703528825
+          },
+          {
+            "crypto_id": 37038,
+            "symbol": "LLYX",
+            "name": "Eli Lilly tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 1408.0362579634084,
+            "market_cap": 1267130.0070326873,
+            "volume_24h": 411564.3454319736
+          },
+          {
+            "crypto_id": 39509,
+            "symbol": "LLY",
+            "name": "Eli Lilly and Company (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 1412.0922559664773,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40608,
+            "symbol": "rLLY",
+            "name": "Eli Lilly Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 1410.5225590853047,
+            "market_cap": 34188.77430709146,
+            "volume_24h": 1052.961180523948
+          },
+          {
+            "crypto_id": 40720,
+            "symbol": "LLY",
+            "name": "Eli Lilly Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 1411.6778206307672,
+            "market_cap": 748822.0718767308,
+            "volume_24h": 137759.30422607233
+          },
+          {
+            "crypto_id": 37207,
+            "symbol": "WLLYX",
+            "name": "Wrapped Eli Lilly Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 1420.5478331108686,
+            "market_cap": 3533.001606643713,
+            "volume_24h": 4054.541254121914
+          },
+          {
+            "crypto_id": 42415,
+            "symbol": "LLYB",
+            "name": "Eli Lilly Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 1410.1579824312118,
+            "market_cap": 961465.7762548032,
+            "volume_24h": 1259869.956709329
+          },
+          {
+            "crypto_id": 42430,
+            "symbol": "LLYc",
+            "name": "Eli Lilly & Co Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 1406.6121656827297,
+            "market_cap": 190293.83972119822,
+            "volume_24h": 95125.13485246238
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "LLY",
+            "market_url": "https://www.binance.com/en/stocks/EQ_LLY"
+          }
+        ]
+      },
+      {
+        "rwa_id": 12,
+        "slug": "micron-technology",
+        "symbol": "MU",
+        "name": "Micron Technology Inc",
+        "asset_type": "stock",
+        "rwa_rank": 18,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 721.6268938775033,
+            "tokenized_market_cap": 124130270.63803847,
+            "tokenized_volume_24h": 77606339.14006545,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 721.6268938775033,
+        "tokenized_market_cap": 124130270.63803847,
+        "tokenized_volume_24h": 77606339.14006545,
+        "last_updated": "2026-12-04T07:30:12.603Z",
+        "tokens": [
+          {
+            "crypto_id": 38014,
+            "symbol": "MUon",
+            "name": "Micron Technology Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 723.6014262238075,
+            "market_cap": 23907885.188812714,
+            "volume_24h": 5062448.035761971
+          },
+          {
+            "crypto_id": 39469,
+            "symbol": "MU",
+            "name": "Micron Technology Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 722.8349718453886,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40175,
+            "symbol": "MUx",
+            "name": "Micron Technology tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 721.1665411353591,
+            "market_cap": 25669724.255725153,
+            "volume_24h": 8693633.546704054
+          },
+          {
+            "crypto_id": 40212,
+            "symbol": "MUB",
+            "name": "Micron Technology Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 721.6820213854342,
+            "market_cap": 58364120.71125107,
+            "volume_24h": 37743983.05069405
+          },
+          {
+            "crypto_id": 40616,
+            "symbol": "rMU",
+            "name": "Micron Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 720.9359710613663,
+            "market_cap": 6547310.081902148,
+            "volume_24h": 2524071.463589424
+          },
+          {
+            "crypto_id": 40696,
+            "symbol": "MU",
+            "name": "Micron Technology Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 721.7049575848831,
+            "market_cap": 3830007.6600250616,
+            "volume_24h": 4243254.265449457
+          },
+          {
+            "crypto_id": 40817,
+            "symbol": "MU",
+            "name": "Micron Technology Inc tokenized stock (Backpack)",
+            "issuer_id": "6a2d54b697c45356b1a634f4",
+            "issuer_name": "Backpack",
+            "price": 721.756236179362,
+            "market_cap": 4699677.758121061,
+            "volume_24h": 8391787.131029429
+          },
+          {
+            "crypto_id": 41636,
+            "symbol": "wMUx",
+            "name": "Wrapped Micron Technology Tokenized Stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": null,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 42431,
+            "symbol": "MUc",
+            "name": "Micron Technology Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 720.5819956647166,
+            "market_cap": 1102397.3101020711,
+            "volume_24h": 10947161.646837074
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "MU",
+            "market_url": "https://www.binance.com/en/stocks/EQ_MU"
+          }
+        ]
+      },
+      {
+        "rwa_id": 13,
+        "slug": "broadcom",
+        "symbol": "AVGO",
+        "name": "Broadcom Inc",
+        "asset_type": "stock",
+        "rwa_rank": 12,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 330.6871439006413,
+            "tokenized_market_cap": 16869284.508054934,
+            "tokenized_volume_24h": 8884864.20390763,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 330.6871439006413,
+        "tokenized_market_cap": 16869284.508054934,
+        "tokenized_volume_24h": 8884864.20390763,
+        "last_updated": "2026-12-04T07:30:12.626Z",
+        "tokens": [
+          {
+            "crypto_id": 37021,
+            "symbol": "AVGOX",
+            "name": "Broadcom tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 330.36176998723175,
+            "market_cap": 5799120.353878208,
+            "volume_24h": 893626.1688746247
+          },
+          {
+            "crypto_id": 38062,
+            "symbol": "AVGOon",
+            "name": "Broadcom Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 331.6113367487298,
+            "market_cap": 4765518.949331475,
+            "volume_24h": 3908436.3146248953
+          },
+          {
+            "crypto_id": 37126,
+            "symbol": "AVGO.D",
+            "name": "AVGO tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 40604,
+            "symbol": "rAVGO",
+            "name": "Broadcom Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 329.7376030500449,
+            "market_cap": 2015347.8253262981,
+            "volume_24h": 35598.55279422683
+          },
+          {
+            "crypto_id": 40705,
+            "symbol": "AVGO",
+            "name": "Broadcom Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 329.63640656107776,
+            "market_cap": 209464.66253481823,
+            "volume_24h": 523704.9612542416
+          },
+          {
+            "crypto_id": 40845,
+            "symbol": "AVGOB",
+            "name": "Broadcom Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 329.83504436326905,
+            "market_cap": 3682173.1961308867,
+            "volume_24h": 3052823.7174462695
+          },
+          {
+            "crypto_id": 37129,
+            "symbol": "WAVGOX",
+            "name": "Wrapped Broadcom Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 332.6557192556171,
+            "market_cap": 56796.35067428296,
+            "volume_24h": 120132.75635833993
+          },
+          {
+            "crypto_id": 42432,
+            "symbol": "AVGOc",
+            "name": "Broadcom Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 329.6181934005336,
+            "market_cap": 340819.4941552745,
+            "volume_24h": 350541.73255502613
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "AVGO",
+            "market_url": "https://www.binance.com/en/stocks/EQ_AVGO"
+          }
+        ]
+      },
+      {
+        "rwa_id": 14,
+        "slug": "tesla",
+        "symbol": "TSLA",
+        "name": "Tesla, Inc.",
+        "asset_type": "stock",
+        "rwa_rank": 10,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 413.2108729795162,
+            "tokenized_market_cap": 118515359.20444994,
+            "tokenized_volume_24h": 46128258.56325935,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 413.2108729795162,
+        "tokenized_market_cap": 118515359.20444994,
+        "tokenized_volume_24h": 46128258.56325935,
+        "last_updated": "2026-12-04T07:30:12.644Z",
+        "tokens": [
+          {
+            "crypto_id": 37004,
+            "symbol": "TSLAX",
+            "name": "Tesla tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 413.3119114273299,
+            "market_cap": 68682291.36003602,
+            "volume_24h": 17165096.67269169
+          },
+          {
+            "crypto_id": 28626,
+            "symbol": "TSLA.D",
+            "name": "TSLA tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 38029,
+            "symbol": "TSLAon",
+            "name": "Tesla Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 413.2139169268412,
+            "market_cap": 22485290.366716616,
+            "volume_24h": 6223224.890068118
+          },
+          {
+            "crypto_id": 38152,
+            "symbol": "TSLA",
+            "name": "Tesla (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 413.74284014946807,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 39618,
+            "symbol": "TSLA",
+            "name": "Tesla Tokenized Stock (Hyperliquid)",
+            "issuer_id": "699ed38db54c9320b15928e3",
+            "issuer_name": "Hyperliquid Assets",
+            "price": 1448.7608951006969,
+            "market_cap": 29280.196558041585,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40214,
+            "symbol": "TSLAB",
+            "name": "Tesla Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 413.30338589584414,
+            "market_cap": 16545683.4191136,
+            "volume_24h": 12414243.207115097
+          },
+          {
+            "crypto_id": 40624,
+            "symbol": "rTSLA",
+            "name": "Tesla Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 412.2843224619737,
+            "market_cap": 2797259.8508307175,
+            "volume_24h": 806816.8711786754
+          },
+          {
+            "crypto_id": 40691,
+            "symbol": "TSLA",
+            "name": "Tesla Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 413.5132493343393,
+            "market_cap": 4358272.761057138,
+            "volume_24h": 3036556.9056164133
+          },
+          {
+            "crypto_id": 37227,
+            "symbol": "WTSLAX",
+            "name": "Wrapped Tesla Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 411.99557618937325,
+            "market_cap": 1037534.2832863174,
+            "volume_24h": 715062.4749816786
+          },
+          {
+            "crypto_id": 42490,
+            "symbol": "TSLAc",
+            "name": "Tesla Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 412.69699614464275,
+            "market_cap": 2572386.58298334,
+            "volume_24h": 5767257.541607666
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "TSLA",
+            "market_url": "https://www.binance.com/en/stocks/EQ_TSLA"
+          }
+        ]
+      },
+      {
+        "rwa_id": 15,
+        "slug": "berkshire-hathaway-inc-class-b",
+        "symbol": "BRK.B",
+        "name": "Berkshire Hathaway Inc Class B",
+        "asset_type": "stock",
+        "rwa_rank": 15,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 578.0801293663465,
+            "tokenized_market_cap": 2514018.270250764,
+            "tokenized_volume_24h": 2384436.43411111,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 578.0801293663465,
+        "tokenized_market_cap": 2514018.270250764,
+        "tokenized_volume_24h": 2384436.43411111,
+        "last_updated": "2026-12-04T07:30:12.645Z",
+        "tokens": [
+          {
+            "crypto_id": 37020,
+            "symbol": "BRK.BX",
+            "name": "Berkshire Hathaway tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 578.0845616579064,
+            "market_cap": 2317843.5608104607,
+            "volume_24h": 2367423.282292773
+          },
+          {
+            "crypto_id": 28630,
+            "symbol": "BRK.A.D",
+            "name": "BRK tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 40016,
+            "symbol": "BRKB",
+            "name": "Berkshire Hathaway Inc Class B (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 579.1068439018184,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 37191,
+            "symbol": "WBRK.BX",
+            "name": "Wrapped Berkshire Hathaway Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 577.463364739489,
+            "market_cap": 50549.584168662645,
+            "volume_24h": 17013.151818342812
+          },
+          {
+            "crypto_id": 42549,
+            "symbol": "BRK.Bc",
+            "name": "Berkshire Hathaway Inc. Class B Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 579.7872805066776,
+            "market_cap": 145625.12527352874,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 42987,
+            "symbol": "BRK.B",
+            "name": "Berkshire Hathaway Inc. Class B tokenized stock (Backpack)",
+            "issuer_id": "6a2d54b697c45356b1a634f4",
+            "issuer_name": "Backpack",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "BRK.B",
+            "market_url": "https://www.binance.com/en/stocks/EQ_BRK.B"
+          }
+        ]
+      },
+      {
+        "rwa_id": 16,
+        "slug": "jpmorgan",
+        "symbol": "JPM",
+        "name": "JPmorgan Chase & Co",
+        "asset_type": "stock",
+        "rwa_rank": 19,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 322.88359203661287,
+            "tokenized_market_cap": 3655783.401527031,
+            "tokenized_volume_24h": 2291606.49767825,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 322.88359203661287,
+        "tokenized_market_cap": 3655783.401527031,
+        "tokenized_volume_24h": 2291606.49767825,
+        "last_updated": "2026-12-04T07:30:12.663Z",
+        "tokens": [
+          {
+            "crypto_id": 37031,
+            "symbol": "JPMX",
+            "name": "JPMorgan Chase tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 318.62164152878415,
+            "market_cap": 545376.9326843574,
+            "volume_24h": 777.89418105
+          },
+          {
+            "crypto_id": 38082,
+            "symbol": "JPMon",
+            "name": "JPMorgan Chase Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 324.23762270265195,
+            "market_cap": 2649685.0553059746,
+            "volume_24h": 1211203.4364056669
+          },
+          {
+            "crypto_id": 40013,
+            "symbol": "JPM",
+            "name": "JPmorgan Chase & Co (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 321.6456213831796,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 37204,
+            "symbol": "WJPMX",
+            "name": "Wrapped JPMorgan Chase Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 42416,
+            "symbol": "JPMB",
+            "name": "JPMorgan Chase Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 321.3676110284872,
+            "market_cap": 460721.41353638336,
+            "volume_24h": 1079625.1670915307
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "JPM",
+            "market_url": "https://www.binance.com/en/stocks/EQ_JPM"
+          }
+        ]
+      },
+      {
+        "rwa_id": 17,
+        "slug": "walmart",
+        "symbol": "WMT",
+        "name": "Walmart Inc",
+        "asset_type": "stock",
+        "rwa_rank": 17,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 127.44403530918486,
+            "tokenized_market_cap": 249017.10284161492,
+            "tokenized_volume_24h": 983041.11919313,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 127.44403530918486,
+        "tokenized_market_cap": 249017.10284161492,
+        "tokenized_volume_24h": 983041.11919313,
+        "last_updated": "2026-12-04T07:30:12.657Z",
+        "tokens": [
+          {
+            "crypto_id": 37048,
+            "symbol": "WMTX",
+            "name": "Walmart tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 125.32651092186566,
+            "market_cap": 215056.02906671131,
+            "volume_24h": 7.128942699801373
+          },
+          {
+            "crypto_id": 38060,
+            "symbol": "WMTon",
+            "name": "Walmart Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 127.44405066542906,
+            "market_cap": 33961.07377510901,
+            "volume_24h": 983033.9902504284
+          },
+          {
+            "crypto_id": 40015,
+            "symbol": "WMT",
+            "name": "Walmart Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 127.33183009920553,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 37229,
+            "symbol": "WWMTX",
+            "name": "Wrapped Walmart Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": null,
+            "market_cap": 149.5,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 42545,
+            "symbol": "WMTc",
+            "name": "Walmart Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "WMT",
+            "market_url": "https://www.binance.com/en/stocks/EQ_WMT"
+          }
+        ]
+      },
+      {
+        "rwa_id": 18,
+        "slug": "visa",
+        "symbol": "V",
+        "name": "Visa Inc",
+        "asset_type": "stock",
+        "rwa_rank": 21,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 439.48469409917425,
+            "tokenized_market_cap": 2806389.129753364,
+            "tokenized_volume_24h": 200.3900197,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 439.48469409917425,
+        "tokenized_market_cap": 2806389.129753364,
+        "tokenized_volume_24h": 200.3900197,
+        "last_updated": "2026-12-04T07:30:12.615Z",
+        "tokens": [
+          {
+            "crypto_id": 37046,
+            "symbol": "VX",
+            "name": "Visa tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 440.1690331534879,
+            "market_cap": 436362.59911928227,
+            "volume_24h": 167.6058524
+          },
+          {
+            "crypto_id": 38040,
+            "symbol": "Von",
+            "name": "Visa Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 435.98607754200293,
+            "market_cap": 2370026.530635672,
+            "volume_24h": 32.784167296545554
+          },
+          {
+            "crypto_id": 40014,
+            "symbol": "V",
+            "name": "Visa Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 431.974067011688,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 41734,
+            "symbol": "wVx",
+            "name": "Wrapped Visa Tokenized Stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 434.991364996146,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 42765,
+            "symbol": "Vc",
+            "name": "Visa Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "V",
+            "market_url": "https://www.binance.com/en/stocks/EQ_V"
+          }
+        ]
+      },
+      {
+        "rwa_id": 19,
+        "slug": "johnson-johnson",
+        "symbol": "JNJ",
+        "name": "Johnson & Johnson",
+        "asset_type": "stock",
+        "rwa_rank": 23,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 267.89783072733064,
+            "tokenized_market_cap": 622212.0527636079,
+            "tokenized_volume_24h": 66588.26416123,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 267.89783072733064,
+        "tokenized_market_cap": 622212.0527636079,
+        "tokenized_volume_24h": 66588.26416123,
+        "last_updated": "2026-12-04T07:30:12.622Z",
+        "tokens": [
+          {
+            "crypto_id": 37030,
+            "symbol": "JNJX",
+            "name": "Johnson & Johnson tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 267.358258792048,
+            "market_cap": 582464.0800165595,
+            "volume_24h": 60258.635631958576
+          },
+          {
+            "crypto_id": 39231,
+            "symbol": "JNJon",
+            "name": "Johnson & Johnson Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 269.86019729640066,
+            "market_cap": 32077.552792475675,
+            "volume_24h": 47.65280763768666
+          },
+          {
+            "crypto_id": 40820,
+            "symbol": "JNJ",
+            "name": "Johnson & Johnson (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 266.7084484776063,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 37203,
+            "symbol": "WJNJX",
+            "name": "Wrapped Johnson & Johnson Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 273.060854829221,
+            "market_cap": 7670.91293814581,
+            "volume_24h": 6281.975721628505
+          },
+          {
+            "crypto_id": 42916,
+            "symbol": "JNJc",
+            "name": "Johnson & Johnson Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "JNJ",
+            "market_url": "https://www.binance.com/en/stocks/EQ_JNJ"
+          }
+        ]
+      },
+      {
+        "rwa_id": 20,
+        "slug": "intel",
+        "symbol": "INTC",
+        "name": "Intel Corp",
+        "asset_type": "stock",
+        "rwa_rank": 38,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 59.591569078098296,
+            "tokenized_market_cap": 79949221.63448964,
+            "tokenized_volume_24h": 28248122.03501962,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 59.591569078098296,
+        "tokenized_market_cap": 79949221.63448964,
+        "tokenized_volume_24h": 28248122.03501962,
+        "last_updated": "2026-12-04T07:30:12.606Z",
+        "tokens": [
+          {
+            "crypto_id": 38035,
+            "symbol": "INTCon",
+            "name": "Intel Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 59.521334433455316,
+            "market_cap": 7332601.045529402,
+            "volume_24h": 1569242.0876814472
+          },
+          {
+            "crypto_id": 37028,
+            "symbol": "INTCX",
+            "name": "Intel tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 59.477838335609256,
+            "market_cap": 28978273.06737588,
+            "volume_24h": 3046106.8770021372
+          },
+          {
+            "crypto_id": 39472,
+            "symbol": "INTC",
+            "name": "Intel Corp (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 59.54555104781967,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40540,
+            "symbol": "INTCB",
+            "name": "Intel Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 59.48306379061875,
+            "market_cap": 37205217.18021333,
+            "volume_24h": 15974400.363784244
+          },
+          {
+            "crypto_id": 40618,
+            "symbol": "rINTC",
+            "name": "Intel Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 59.3741340520973,
+            "market_cap": 4777056.85666504,
+            "volume_24h": 534641.3397511033
+          },
+          {
+            "crypto_id": 40697,
+            "symbol": "INTC",
+            "name": "Intel Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 59.57498160412106,
+            "market_cap": 1532258.1071937112,
+            "volume_24h": 5748580.910244701
+          },
+          {
+            "crypto_id": 37202,
+            "symbol": "WINTCX",
+            "name": "Wrapped Intel Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": null,
+            "market_cap": 47996.39,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 42505,
+            "symbol": "INTCc",
+            "name": "Intel Corporation Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 61.41957311725281,
+            "market_cap": 139777.5588674682,
+            "volume_24h": 1375150.456555986
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "INTC",
+            "market_url": "https://www.binance.com/en/stocks/EQ_INTC"
+          }
+        ]
+      },
+      {
+        "rwa_id": 21,
+        "slug": "abbvie",
+        "symbol": "ABBV",
+        "name": "AbbVie Inc",
+        "asset_type": "stock",
+        "rwa_rank": 26,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 281.7967755394719,
+            "tokenized_market_cap": 346610.03779839474,
+            "tokenized_volume_24h": 92246.25424613,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 281.7967755394719,
+        "tokenized_market_cap": 346610.03779839474,
+        "tokenized_volume_24h": 92246.25424613,
+        "last_updated": "2026-12-04T07:30:12.627Z",
+        "tokens": [
+          {
+            "crypto_id": 37011,
+            "symbol": "ABBVX",
+            "name": "AbbVie tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 281.79334976142553,
+            "market_cap": 318916.68887463433,
+            "volume_24h": 92221.3040850497
+          },
+          {
+            "crypto_id": 39219,
+            "symbol": "ABBVon",
+            "name": "AbbVie Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 294.45920757470867,
+            "market_cap": 27693.348923448742,
+            "volume_24h": 24.950161078850467
+          },
+          {
+            "crypto_id": 37272,
+            "symbol": "WABBVX",
+            "name": "Wrapped AbbVie Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 42650,
+            "symbol": "ABBV",
+            "name": "AbbVie Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 288.050602299616,
+            "market_cap": 0,
+            "volume_24h": 0
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "ABBV",
+            "market_url": "https://www.binance.com/en/stocks/EQ_ABBV"
+          }
+        ]
+      },
+      {
+        "rwa_id": 22,
+        "slug": "applied-materials",
+        "symbol": "AMAT",
+        "name": "Applied Materials",
+        "asset_type": "stock",
+        "rwa_rank": 48,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 326.21804233321495,
+            "tokenized_market_cap": 2647558.198966513,
+            "tokenized_volume_24h": 3120339.39247729,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 326.21804233321495,
+        "tokenized_market_cap": 2647558.198966513,
+        "tokenized_volume_24h": 3120339.39247729,
+        "last_updated": "2026-12-04T07:30:12.641Z",
+        "tokens": [
+          {
+            "crypto_id": 39218,
+            "symbol": "AMATon",
+            "name": "Applied Materials Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 327.05981348929816,
+            "market_cap": 691103.640853815,
+            "volume_24h": 1533590.1266540347
+          },
+          {
+            "crypto_id": 40087,
+            "symbol": "AMAT",
+            "name": "Applied Materials Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 325.87872703390417,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40170,
+            "symbol": "AMATx",
+            "name": "Applied Materials, Inc. tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 328.28332926426884,
+            "market_cap": 438864.90696285886,
+            "volume_24h": 24474.3585800744
+          },
+          {
+            "crypto_id": 40639,
+            "symbol": "rAMAT",
+            "name": "Applied Materials Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 324.71571143608753,
+            "market_cap": 160859.23767045312,
+            "volume_24h": 3275.4374527022187
+          },
+          {
+            "crypto_id": 40752,
+            "symbol": "AMAT",
+            "name": "Applied Materials Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 344.687498550313,
+            "market_cap": 21736.503789686823,
+            "volume_24h": 17.337758604756093
+          },
+          {
+            "crypto_id": 40936,
+            "symbol": "AMATB",
+            "name": "Applied Materials Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 325.36050977565003,
+            "market_cap": 1334993.9096877328,
+            "volume_24h": 1558982.1320318943
+          },
+          {
+            "crypto_id": 41094,
+            "symbol": "wAMATx",
+            "name": "Wrapped Applied Materials, Inc. Tokenized Stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "AMAT",
+            "market_url": "https://www.binance.com/en/stocks/EQ_AMAT"
+          }
+        ]
+      },
+      {
+        "rwa_id": 23,
+        "slug": "bank-of-america",
+        "symbol": "BAC",
+        "name": "Bank of America Corp",
+        "asset_type": "stock",
+        "rwa_rank": 39,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 48.18141176565212,
+            "tokenized_market_cap": 265265.06553497387,
+            "tokenized_volume_24h": 517107.2201861,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 48.18141176565212,
+        "tokenized_market_cap": 265265.06553497387,
+        "tokenized_volume_24h": 517107.2201861,
+        "last_updated": "2026-12-04T07:30:12.652Z",
+        "tokens": [
+          {
+            "crypto_id": 37019,
+            "symbol": "BACX",
+            "name": "Bank of America tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 47.86179542245266,
+            "market_cap": 246448.15741637477,
+            "volume_24h": 1914.9838902473314
+          },
+          {
+            "crypto_id": 39252,
+            "symbol": "BACon",
+            "name": "Bank of America Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 48.18259978850101,
+            "market_cap": 18816.908118557545,
+            "volume_24h": 515192.236295848
+          },
+          {
+            "crypto_id": 37190,
+            "symbol": "WBACX",
+            "name": "Wrapped Bank of America Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 42619,
+            "symbol": "BAC",
+            "name": "Bank of America Corporation (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 47.28300216045972,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 42919,
+            "symbol": "BACc",
+            "name": "Bank of America Corporation Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "BAC",
+            "market_url": "https://www.binance.com/en/stocks/EQ_BAC"
+          }
+        ]
+      },
+      {
+        "rwa_id": 24,
+        "slug": "oracle",
+        "symbol": "ORCL",
+        "name": "Oracle Corp",
+        "asset_type": "stock",
+        "rwa_rank": 37,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 102.74699471472778,
+            "tokenized_market_cap": 17051835.94903689,
+            "tokenized_volume_24h": 12217494.43138429,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 102.74699471472778,
+        "tokenized_market_cap": 17051835.94903689,
+        "tokenized_volume_24h": 12217494.43138429,
+        "last_updated": "2026-12-04T07:30:12.649Z",
+        "tokens": [
+          {
+            "crypto_id": 38009,
+            "symbol": "ORCLon",
+            "name": "Oracle Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 103.88564183451646,
+            "market_cap": 3143909.28889428,
+            "volume_24h": 962739.2026241065
+          },
+          {
+            "crypto_id": 37059,
+            "symbol": "ORCLX",
+            "name": "Oracle tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 104.20067974386058,
+            "market_cap": 3929472.5229330594,
+            "volume_24h": 452677.93454218854
+          },
+          {
+            "crypto_id": 39482,
+            "symbol": "ORCL",
+            "name": "Oracle Corp (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 102.7815288327367,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40654,
+            "symbol": "rORCL",
+            "name": "Oracle Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 102.55441482817275,
+            "market_cap": 917336.7918910962,
+            "volume_24h": 224330.1059311745
+          },
+          {
+            "crypto_id": 40773,
+            "symbol": "ORCL",
+            "name": "Oracle Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 102.38202530851436,
+            "market_cap": 479734.724019456,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40882,
+            "symbol": "ORCLB",
+            "name": "Oracle Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 102.5531195477496,
+            "market_cap": 8272435.789264757,
+            "volume_24h": 6731797.654856552
+          },
+          {
+            "crypto_id": 37218,
+            "symbol": "WORCLX",
+            "name": "Wrapped Oracle Tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": null,
+            "market_cap": 1469.38,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 42469,
+            "symbol": "ORCLc",
+            "name": "Oracle Corporation Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 102.64138633745628,
+            "market_cap": 308928.25542833545,
+            "volume_24h": 3845949.533430273
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "ORCL",
+            "market_url": "https://www.binance.com/en/stocks/EQ_ORCL"
+          }
+        ]
+      },
+      {
+        "rwa_id": 25,
+        "slug": "amd",
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices Inc",
+        "asset_type": "stock",
+        "rwa_rank": 20,
+        "has_tokens": true,
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 460.7189078457579,
+            "tokenized_market_cap": 11142170.317660924,
+            "tokenized_volume_24h": 15697032.60681643,
+            "last_updated": "2026-12-04T07:29:02.000Z"
+          }
+        ],
+        "average_tokenized_price": 460.7189078457579,
+        "tokenized_market_cap": 11142170.317660924,
+        "tokenized_volume_24h": 15697032.60681643,
+        "last_updated": "2026-12-04T07:30:12.641Z",
+        "tokens": [
+          {
+            "crypto_id": 28632,
+            "symbol": "AMD.D",
+            "name": "AMD tokenized stock (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 38027,
+            "symbol": "AMDon",
+            "name": "AMD Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 461.2442851793174,
+            "market_cap": 2573088.060617135,
+            "volume_24h": 3551800.0715068486
+          },
+          {
+            "crypto_id": 39489,
+            "symbol": "AMD",
+            "name": "Advanced Micro Devices Inc (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 461.4058890093001,
+            "market_cap": 0,
+            "volume_24h": 0
+          },
+          {
+            "crypto_id": 40538,
+            "symbol": "AMDB",
+            "name": "Advanced Micro Devices Tokenized bStocks",
+            "issuer_id": "6a2aed5097c45356b1a5f710",
+            "issuer_name": "bStocks",
+            "price": 460.97874956600356,
+            "market_cap": 4133080.2072461243,
+            "volume_24h": 5929334.168363029
+          },
+          {
+            "crypto_id": 40601,
+            "symbol": "rAMD",
+            "name": "AMD Tokenized Stock (Reality)",
+            "issuer_id": "6a43600c282e7240b76c8bbb",
+            "issuer_name": "Reality",
+            "price": 459.90742981500955,
+            "market_cap": 1791371.463835468,
+            "volume_24h": 248410.81542657185
+          },
+          {
+            "crypto_id": 40687,
+            "symbol": "AMD",
+            "name": "AMD Tokenized Stock (Robinhood)",
+            "issuer_id": "6a465832fbe3004b1a0ea2dd",
+            "issuer_name": "Robinhood",
+            "price": 460.5695854934587,
+            "market_cap": 2123080.3550668336,
+            "volume_24h": 812369.4937549256
+          },
+          {
+            "crypto_id": 41115,
+            "symbol": "wAMDx",
+            "name": "Wrapped AMD Tokenized Stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 461.6783738059785,
+            "market_cap": 0,
+            "volume_24h": 794.2041121664522
+          },
+          {
+            "crypto_id": 42473,
+            "symbol": "AMDc",
+            "name": "Advanced Micro Devices, Inc. Tokenized Stock (Coinbase)",
+            "issuer_id": "6a72fe7072996604d45c6733",
+            "issuer_name": "Coinbase",
+            "price": 460.11253649089525,
+            "market_cap": 521545.28313356265,
+            "volume_24h": 4911336.835312599
+          },
+          {
+            "crypto_id": 42659,
+            "symbol": "AMD",
+            "name": "Advanced Micro Devices tokenized stock (Backpack)",
+            "issuer_id": "6a2d54b697c45356b1a634f4",
+            "issuer_name": "Backpack",
+            "price": 460.26762033657207,
+            "market_cap": 0,
+            "volume_24h": 242987.0183402779
+          }
+        ],
+        "tradfi_markets": [
+          {
+            "exchange": {
+              "slug": "binance",
+              "name": "Binance",
+              "exchange_id": 270
+            },
+            "ticker": "AMD",
+            "market_url": "https://www.binance.com/en/stocks/EQ_AMD"
+          }
+        ]
+      }
+    ]
+  }
+}

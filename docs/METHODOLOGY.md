@@ -28,6 +28,13 @@ Filled in by R-3.5 and R-3.6. `STRUCTURAL` marks asset types where cross-wrapper
 expected by design (government securities, real estate). `OUTSIDE_SESSION` and
 `UNKNOWN_SESSION` apply to stocks and ETFs only.
 
+## Staleness and closed markets
+
+The asset-level `last_updated` stops moving when the underlying market closes, so an old
+timestamp during a closed session is expected, not stale. A wrapper is flagged `STALE` only
+when it is older than the freshness window while its market is otherwise open (or when the
+asset has no session concept, such as a commodity).
+
 ## Limitations
 
 - USD only; no conversion.

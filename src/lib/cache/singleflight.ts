@@ -4,10 +4,23 @@
  * Concurrent requests for the same key share one in-flight promise. On
  * serverless this is per instance; treat it as an optimisation, never as
  * correctness (a cache miss must still be handled).
- *
- * TODO(R-4.1): implement with a module-level Map and cleanup in `finally`.
  */
 
-export function singleflight<T>(_key: string, _run: () => Promise<T>): Promise<T> {
-  throw new Error("TODO(R-4.1): singleflight is not implemented yet");
+const inFlight = new Map<string, Promise<unknown>>();
+
+export function singleflight<T>(key: string, run: () => Promise<T>): Promise<T> {
+  const existing = inFlight.get(key);
+  if (existing) return existing as Promise<T>;
+
+  const promise = run().finally(() => {
+    inFlight.delete(key);
+  });
+
+  inFlight.set(key, promise);
+  return promise;
+}
+
+/** Test helper: forget all in-flight entries. */
+export function resetSingleflight(): void {
+  inFlight.clear();
 }

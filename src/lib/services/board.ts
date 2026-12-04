@@ -1,16 +1,98 @@
 /**
  * Board service (R-4.4, FR-1).
  *
- * Orchestration only: load the universe (map + info), fetch quotes in batches,
- * hand each asset to the domain, exclude single-wrapper assets, return rows with
- * freshness. On upstream failure it must fall back to cache, then snapshot, and
- * never throw to the page.
- *
- * TODO(R-4.4): implement over cache + endpoints + domain.
+ * Live, then in-memory last-good, then the committed snapshot. Never throws to
+ * the page for an upstream failure; `freshness.source` says what was served.
  */
 
+import { DISPERSION_CONFIG } from "@/lib/config";
+import { getLastGood, setLastGood } from "@/lib/cache/lastgood";
+import { readSnapshot } from "@/lib/cache/snapshot";
+import { singleflight } from "@/lib/cache/singleflight";
+import { describeError } from "@/lib/cmc/errors";
+import { getRwaInfo, getRwaMap, getRwaQuotesLatest } from "@/lib/cmc/endpoints";
+import { toRwaAsset, toWrapperTokens } from "@/lib/cmc/mappers";
+import { computeDispersion, totalMarketCapUsd } from "@/lib/domain/dispersion";
 import type { BoardRow, ServiceResult } from "@/lib/domain/types";
+import { buildFreshness } from "@/lib/services/freshness";
 
+const LAST_GOOD_KEY = "board";
+
+interface LastGoodBoard {
+  rows: BoardRow[];
+  fetchedAt: string;
+}
+
+/** Board rows for every asset with two or more wrappers, largest tokenized market cap first. */
 export async function getBoard(): Promise<ServiceResult<BoardRow[]>> {
-  throw new Error("TODO(R-4.4): getBoard is not implemented yet");
+  const now = new Date().toISOString();
+
+  try {
+    const rows = await singleflight(LAST_GOOD_KEY, loadBoardFromCmc);
+    setLastGood<LastGoodBoard>(LAST_GOOD_KEY, { rows, fetchedAt: now });
+    return { data: rows, freshness: buildFreshness({ source: "live", asOf: now, now }) };
+  } catch (error) {
+    console.warn(`[board] CMC unavailable: ${describeError(error)}`);
+  }
+
+  const cached = getLastGood<LastGoodBoard>(LAST_GOOD_KEY);
+  if (cached) {
+    return {
+      data: cached.rows,
+      freshness: buildFreshness({ source: "cache", asOf: cached.fetchedAt, now }),
+    };
+  }
+
+  const snapshot = await readSnapshot();
+  return {
+    data: snapshot.board,
+    freshness: buildFreshness({
+      source: "snapshot",
+      asOf: snapshot.builtAt,
+      now,
+      sample: snapshot.sample,
+    }),
+  };
+}
+
+async function loadBoardFromCmc(): Promise<BoardRow[]> {
+  const fetchedAt = new Date().toISOString();
+
+  const map = await getRwaMap();
+  const tracked = map.data.rwa_assets.filter((item) => item.has_tokens !== false);
+  const ids = tracked.map((item) => item.rwa_id);
+
+  if (ids.length === 0) return [];
+
+  const [info, quotes] = await Promise.all([getRwaInfo(ids), getRwaQuotesLatest(ids)]);
+  const mapById = new Map(tracked.map((item) => [item.rwa_id, item]));
+  const infoById = new Map(info.data.rwa_assets.map((item) => [item.rwa_id, item]));
+
+  const rows: BoardRow[] = [];
+
+  for (const quote of quotes.data.rwa_assets) {
+    const mapItem = mapById.get(quote.rwa_id);
+    if (!mapItem) continue;
+
+    const asset = toRwaAsset(mapItem, infoById.get(quote.rwa_id) ?? null);
+    if (!asset) continue;
+
+    const { tokens, dropped } = toWrapperTokens(quote);
+    if (dropped > 0) {
+      console.warn(`[board] quarantined ${dropped} token(s) for rwa_id ${asset.rwaId}`);
+    }
+    // Single-wrapper assets are not a dispersion story; they belong to issuer views only.
+    if (tokens.length < 2) continue;
+
+    const asOf = quote.last_updated ?? fetchedAt;
+
+    rows.push({
+      asset,
+      snapshot: computeDispersion({ asset, tokens, asOf, fetchedAt }, DISPERSION_CONFIG),
+      wrapperCount: tokens.length,
+      totalTokenizedMarketCapUsd: totalMarketCapUsd(tokens),
+    });
+  }
+
+  return rows.sort((a, b) => b.totalTokenizedMarketCapUsd - a.totalTokenizedMarketCapUsd);
 }

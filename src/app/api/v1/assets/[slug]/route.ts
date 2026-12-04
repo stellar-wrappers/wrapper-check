@@ -1,8 +1,20 @@
 /**
  * GET /api/v1/assets/[slug] (FR-8, R-6.1).
- * Thin: validate, call `getAssetBySlug()`, serialise. No logic here.
+ * Thin: call the service, serialise. No logic here.
  */
 
-export async function GET(_request: Request, _context: { params: Promise<{ slug: string }> }) {
-  return Response.json({ error: "not_implemented", task: "R-6.1" }, { status: 501 });
+import { getAssetBySlug } from "@/lib/services/asset";
+
+export async function GET(_request: Request, context: { params: Promise<{ slug: string }> }) {
+  const { slug } = await context.params;
+  const result = await getAssetBySlug(slug);
+
+  if (!result) {
+    return Response.json({ error: "not_found", slug }, { status: 404 });
+  }
+
+  return Response.json(
+    { freshness: result.freshness, ...result.data },
+    { headers: { "cache-control": "public, max-age=60, s-maxage=300" } },
+  );
 }

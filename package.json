@@ -16,12 +16,13 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "capture:fixtures": "tsx scripts/capture-fixtures.ts",
-    "capture:evidence": "tsx scripts/capture-evidence.ts",
-    "build:snapshot": "tsx scripts/build-snapshot.ts",
-    "kill-test": "tsx scripts/kill-test.ts",
-    "contract-check": "tsx scripts/contract-check.ts",
-    "alert-check": "tsx scripts/alert-check.ts"
+    "seed:sample": "tsx scripts/sample-snapshot.ts",
+    "capture:fixtures": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/capture-fixtures.ts",
+    "capture:evidence": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/capture-evidence.ts",
+    "build:snapshot": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/build-snapshot.ts",
+    "kill-test": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/kill-test.ts",
+    "contract-check": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/contract-check.ts",
+    "alert-check": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/alert-check.ts"
   },
   "dependencies": {
     "next": "16.5.0",
