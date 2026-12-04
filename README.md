@@ -10,11 +10,12 @@ wrappers**, not arbitrage and not a premium to the underlying asset.
 Built for the **Build with CMC: API Hackathon Round 2**, track: **Real World Assets**.
 Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
 
-> Status: **working locally on live CMC data.** Board, asset detail (with a 90-day per-token
-> divergence chart), issuer pages, methodology, evidence and the read-only JSON API render from
-> `/v5/real-world-assets/*` plus `/v3/cryptocurrency/quotes/historical`. A committed snapshot
-> (80 assets) is the fallback when CMC is down or the key is missing, and `pnpm seed:sample`
-> refuses to overwrite real data. Not deployed yet. Remaining work: [`ROADMAP.md`](ROADMAP.md).
+> Status: **live at [wrapper-check.vercel.app](https://wrapper-check.vercel.app)** on live CMC data.
+> Board, asset detail (with a 90-day per-token divergence chart), issuer pages, methodology,
+> evidence and the read-only JSON API render from `/v5/real-world-assets/*` plus
+> `/v3/cryptocurrency/quotes/historical`. A committed snapshot (80 assets) is the fallback when CMC
+> is down or the key is missing, and `pnpm seed:sample` refuses to overwrite real data. Remaining
+> work: [`ROADMAP.md`](ROADMAP.md).
 
 ## Run locally
 
@@ -41,6 +42,20 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
 
 Other scripts: `pnpm test:e2e`, `pnpm contract-check`, `pnpm capture:evidence`.
+
+## Deploy
+
+The site runs on Vercel as a normal Next.js app (GitHub Pages is not an option: the board is
+server-rendered and calls CMC with a server-only key).
+
+```bash
+npx vercel link --project wrapper-check
+npx vercel env add CMC_PRO_API_KEY production   # paste the key when prompted
+npx vercel deploy --prod
+```
+
+The key is stored as a Vercel secret and never reaches the browser bundle. Without it the app
+still builds and serves the committed snapshot, labelled `Snapshot fallback`.
 
 API budget on the hackathon Startup key: 450,000 credits/month, 600 requests/minute. A full
 board refresh is 2 credits (map is free); see ARCHITECTURE section 8.

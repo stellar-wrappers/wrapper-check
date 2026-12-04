@@ -33,7 +33,7 @@ The repo is 100% ready when ALL of these are true:
 | 5 | UI | 12 / 13 | In progress (R-5.5 aggregate chart open) |
 | 6 | Own JSON API (P1) | 1 / 1 | Done |
 | 7 | Testing and CI | 8 / 8 | Done |
-| 8 | Deployment and resilience | 1 / 6 | In progress (R-8.1 in progress) |
+| 8 | Deployment and resilience | 2 / 6 | In progress (R-8.2, R-8.3, R-8.5, R-8.7 open) |
 | 9 | Alerts (P2) | 0 / 3 | Not started |
 | 10 | Docs and hackathon submission | 3 / 9 | In progress |
 | 11 | Post-submission | 0 / 4 | Not started |
@@ -176,7 +176,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 ## Phase 8: Deployment and resilience
 
-- [~] **R-8.1 (P0)** Deploy to Vercel; set `CMC_PRO_API_KEY` in project env; confirm key absent from client bundle and build logs
+- [x] **R-8.1 (P0)** Deploy to Vercel; set `CMC_PRO_API_KEY` in project env; confirm key absent from client bundle and build logs
+  - Live: https://wrapper-check.vercel.app (Vercel project `wrapper-check`, key stored as a production Secret, confirmed absent from served HTML)
   - Hosting decision: GitHub Pages is ruled out (server components, API routes, server-only CMC key); a Freebuff Sites upload deployed but answered 502 at runtime, so production was unpublished. Vercel is the target.
 - [ ] **R-8.2 (P0)** Verify deployed app with CMC key removed (forced snapshot) and with a deliberately bad key
 - [ ] **R-8.3 (P0)** **Basic-tier rehearsal:** emulate Basic limits (low TTL budget, short history lookback) and confirm no blank pages. Required because event access ends 9 Dec 23:59 UTC and judging runs after
@@ -275,6 +276,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-04 | Deployed live to Vercel at https://wrapper-check.vercel.app: linked project `wrapper-check`, stored `CMC_PRO_API_KEY` as a production Secret (piped from `.env.local`, never printed), production build ready in 1m. Verified live data on all six pages plus the JSON API, correct 404, and no key in served HTML | R-8.1 | ~4 |
 | 2026-12-04 | CI on the first push was green (lint, typecheck, test, build plus gitleaks). Added the OpenSSF Scorecard workflow and both badges to the README. Tried a Freebuff Sites deployment: upload and publish succeeded but the Worker returned 502, so production was unpublished; hosting moved to Vercel. Sites preparation added `@opennextjs/cloudflare` and `wrangler` as devDependencies (deploy tooling only, no runtime dependency) | R-7.7, R-7.8, R-8.1 | 0 |
 | 2026-12-04 | Mobile pass: replaced all four tables with stacked cards below `lg` (0 overflow at 390px on every route), fixed the half-width stat card and hid the desktop-only sort hint. Technical: upstream-failure matrix test, ESLint import boundaries for the domain layer, working `contract-check` (fixtures + `--live`), route loading/error/404 states with correct 404 statuses, cross-chain dedupe policy, underlying-venues panel, OG metadata, and a 4-test Playwright smoke suite. Snapshot rebuilt with venues (80 assets) | R-2.8, R-3.9, R-4.8, R-5.9 to R-5.13, R-7.4, R-7.6 | ~2 |
 | 2026-12-04 | Guarded the sample seed against overwriting real data (extracted `isRealSnapshotFile`, tested), wired the 90-day per-token divergence chart from v3 history into asset pages (capped at 4 wrappers, per-token failure tolerated), and shipped a neo-brutalist redesign across every page and component | R-4.9, R-5.4, R-5.12 | ~8 |
