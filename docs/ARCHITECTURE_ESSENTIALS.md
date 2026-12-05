@@ -4,7 +4,7 @@
 >
 > Outline only. Details: `ARCHITECTURE.md`. Scope: `PRD.md`. Layout: `project_structure.md`.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-05
 
 ## What it is
 - Web app comparing tokenized wrappers of the same RWA (e.g. NVDAX vs NVDAon, PAXG vs XAUt) using CMC Pro API. Track: Real World Assets.
@@ -31,10 +31,10 @@ Last updated: 2026-12-03
 - USD only. No database. No accounts.
 - Must keep working after 9 Dec 2026 (Basic tier).
 
-## Endpoints used
-- `/v5/real-world-assets/`: `map` (0 credits), `info`, `assets/list`, `quotes/latest` (core), `quotes/historical`, `issuers/list`, `issuers`
-- `/v3/cryptocurrency/quotes/historical` by `crypto_id` (per-token history; verify)
-- Key info utility (read limits)
+## Endpoints used by the app
+- `/v5/real-world-assets/`: `map` (0 credits), `info`, `quotes/latest` (core)
+- `/v3/cryptocurrency/quotes/historical` by `crypto_id` (per-token history)
+- Typed wrappers for `assets/list`, aggregate `quotes/historical`, issuer list/detail and key info exist for scripts and contract checks, but no page calls them
 
 ## Core metrics
 - Liquid token: price > 0 and 24h volume >= `MIN_VOLUME_USD`
@@ -46,7 +46,7 @@ Last updated: 2026-12-03
 
 ## Caching
 - Revalidate: map/info/issuers 1 h; quotes 5 min; historical 6 h
-- Single-flight upstream calls; retries only on 429 and 5xx, max 2
+- Single-flight upstream calls; retries only on 5xx/transport, max 2; a 429 degrades immediately
 - Divergence history: per-token crypto history on one UTC grid; never mix with RWA grid
 
 ## Key decisions (see ARCHITECTURE.md section 12)

@@ -1,9 +1,11 @@
 /**
  * The only code that calls CMC (R-2.2, R-2.3).
  *
- * Auth header, timeout, retry (429/5xx only, at most 2 attempts, jittered
- * backoff) and error normalisation. The key is read from env at call time and
- * never appears in an error message, a log line, or a thrown URL.
+ * Auth header, timeout, retry (5xx and transport failures only, at most 2
+ * attempts, jittered backoff) and error normalisation. A 429 is surfaced
+ * immediately so the service can degrade instead of sleeping past a serverless
+ * timeout. The key is read from env at call time and never appears in an error
+ * message, a log line, or a thrown URL.
  */
 
 import "server-only";
@@ -47,8 +49,7 @@ export async function cmcGet(options: RequestOptions): Promise<unknown> {
 
   for (let attempt = 0; attempt < RETRY.maxAttempts; attempt += 1) {
     if (attempt > 0) {
-      // A 429 means the minute bucket is full: wait it out, do not hammer.
-      await sleep(lastError?.kind === "rate_limit" ? RETRY.rateLimitWaitMs : backoffMs(attempt - 1));
+      await sleep(backoffMs(attempt - 1));
     }
 
     try {
@@ -58,13 +59,16 @@ export async function cmcGet(options: RequestOptions): Promise<unknown> {
           "X-CMC_PRO_API_KEY": env.CMC_API_KEY,
         },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        // Never forward the key to another origin if CMC returns a redirect.
+        redirect: "error",
         // Explicit so a build without a key never caches an empty response.
         next: { revalidate: options.revalidateSeconds },
       });
 
       if (!response.ok) {
         const error = classifyHttpStatus(response.status, await readErrorCode(response));
-        if (error.kind === "rate_limit" || error.kind === "server") {
+        // Retry only upstream server failures; 429 must degrade immediately.
+        if (error.kind === "server") {
           lastError = error;
           continue;
         }

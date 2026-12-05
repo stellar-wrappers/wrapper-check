@@ -6,6 +6,9 @@ import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
 import { formatBps, formatUsdCompact } from "@/lib/format";
 import { getBoard } from "@/lib/services/board";
 
+// Keep the landing proof numbers fresh; it is the page that says "live right now".
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Wrapper Check — dispersion across tokenized RWA wrappers",
   description:

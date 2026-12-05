@@ -33,21 +33,6 @@ export const ENDPOINTS_USED: EndpointUsed[] = [
     credits: "1 per 250 assets",
   },
   {
-    endpoint: "GET /v5/real-world-assets/issuers/list",
-    purpose: "Issuer list with token counts (issuer explorer)",
-    credits: "1",
-  },
-  {
-    endpoint: "GET /v5/real-world-assets/issuers",
-    purpose: "One issuer with its linked tokens",
-    credits: "1",
-  },
-  {
-    endpoint: "GET /v5/real-world-assets/quotes/historical",
-    purpose: "Aggregate price history for the asset-level chart",
-    credits: "1 per 100 points",
-  },
-  {
     endpoint: "GET /v3/cryptocurrency/quotes/historical",
     purpose: "Per-token history by crypto_id, for the divergence series",
     credits: "per plan",

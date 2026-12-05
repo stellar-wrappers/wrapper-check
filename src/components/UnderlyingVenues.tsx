@@ -26,7 +26,7 @@ export function UnderlyingVenues({ venues }: { venues: VenueLink[] }) {
           key={`${venue.name ?? "venue"}-${venue.ticker ?? index}`}
           className="border-[2px] border-ink bg-white px-2 py-1 shadow-[2px_2px_0_#111]"
         >
-          {venue.url ? (
+          {venue.url?.startsWith("https://") ? (
             <a
               href={venue.url}
               rel="noreferrer noopener"

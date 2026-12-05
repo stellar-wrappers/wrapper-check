@@ -22,10 +22,10 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 180_000,
     env: {
-      // Empty key + closed port: every upstream call fails fast and the app must
-      // fall back to the committed snapshot.
-      CMC_PRO_API_KEY: "",
-      CMC_API_BASE_URL: "http://127.0.0.1:9",
+      // Non-empty dummy key + closed port: getEnv passes, the fetch fails, and
+      // the app must fall back to the committed snapshot.
+      CMC_PRO_API_KEY: "test-key-not-a-real-secret",
+      CMC_API_BASE_URL: "https://127.0.0.1:9",
       CACHE_TTL_MULTIPLIER: "1",
     },
   },

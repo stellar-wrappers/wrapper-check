@@ -9,7 +9,7 @@ import { DISPERSION_CONFIG } from "@/lib/config";
 import { getLastGood, setLastGood } from "@/lib/cache/lastgood";
 import { readSnapshot } from "@/lib/cache/snapshot";
 import { singleflight } from "@/lib/cache/singleflight";
-import { describeError } from "@/lib/cmc/errors";
+import { CmcError, describeError } from "@/lib/cmc/errors";
 import { getRwaInfo, getRwaMap, getRwaQuotesLatest } from "@/lib/cmc/endpoints";
 import { toRwaAsset, toUnderlyingVenues, toWrapperTokens } from "@/lib/cmc/mappers";
 import { computeDispersion, totalMarketCapUsd } from "@/lib/domain/dispersion";
@@ -29,6 +29,11 @@ export async function getBoard(): Promise<ServiceResult<BoardRow[]>> {
 
   try {
     const rows = await singleflight(LAST_GOOD_KEY, loadBoardFromCmc);
+    // A valid-but-empty response is not a usable board. Degrade instead of
+    // overwriting last-good with an empty array that would blank later requests.
+    if (rows.length === 0) {
+      throw new CmcError("bad_payload", "CMC returned an empty board");
+    }
     setLastGood<LastGoodBoard>(LAST_GOOD_KEY, { rows, fetchedAt: now });
     return { data: rows, freshness: buildFreshness({ source: "live", asOf: now, now }) };
   } catch (error) {

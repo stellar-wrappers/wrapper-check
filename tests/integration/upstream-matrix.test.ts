@@ -44,9 +44,9 @@ describe("upstream failure matrix (R-4.8)", () => {
     expect(result.freshness.asOf).toEqual(expect.any(String));
   });
 
-  it("degrades when a 200 response carries no usable data", async () => {
-    // A schema-shaped response with no assets is usable-but-empty; the service
-    // must still return a board (empty is fine) rather than throwing.
+  it("degrades rather than serving an empty live board", async () => {
+    // A schema-shaped response with no assets must not overwrite last-good with
+    // an empty array; it should fall through to the committed snapshot.
     vi.mocked(getRwaMap).mockResolvedValue({ status: {}, data: { rwa_assets: [] } } as never);
     vi.mocked(getRwaInfo).mockResolvedValue({ status: {}, data: { rwa_assets: [] } } as never);
     vi.mocked(getRwaQuotesLatest).mockResolvedValue({
@@ -56,8 +56,8 @@ describe("upstream failure matrix (R-4.8)", () => {
 
     const result = await getBoard();
 
-    expect(result.freshness.source).toBe("live");
-    expect(result.data).toEqual([]);
+    expect(result.freshness.source).toBe("snapshot");
+    expect(result.data.length).toBeGreaterThan(0);
   });
 
   it("never leaks upstream detail into the served result", async () => {

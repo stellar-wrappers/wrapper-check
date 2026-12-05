@@ -68,7 +68,7 @@ describe("getBoard", () => {
     expect(result.freshness.sample).toBeUndefined();
   });
 
-  it("excludes single-wrapper assets from the board", async () => {
+  it("degrades rather than showing an empty board when every asset has one wrapper", async () => {
     vi.mocked(getRwaMap).mockResolvedValue(mapResponse);
     vi.mocked(getRwaInfo).mockResolvedValue(infoResponse);
     vi.mocked(getRwaQuotesLatest).mockResolvedValue({
@@ -84,7 +84,8 @@ describe("getBoard", () => {
     });
 
     const result = await getBoard();
-    expect(result.data).toEqual([]);
+    expect(result.freshness.source).toBe("snapshot");
+    expect(result.data.length).toBeGreaterThan(0);
   });
 
   it("serves the committed snapshot when CMC fails and nothing is cached", async () => {

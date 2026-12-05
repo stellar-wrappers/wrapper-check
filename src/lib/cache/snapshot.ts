@@ -4,43 +4,127 @@
  * Reads `fixtures/snapshot/board.json` (written by `scripts/build-snapshot.ts`,
  * or by `scripts/sample-snapshot.ts` for the committed sample). This is the
  * floor: with CMC unreachable the app must still render, labelled as snapshot.
+ *
+ * The path uses literal segments so Turbopack only traces the snapshot folder
+ * instead of the whole project (see the build warning fixed on 2026-12-05).
  */
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { SNAPSHOT_PATH } from "@/lib/config";
-import type { BoardRow, DispersionSnapshot } from "@/lib/domain/types";
+import { z } from "zod";
 
-export interface SnapshotFile {
-  builtAt: string;
+import { SNAPSHOT_PATH } from "@/lib/config";
+
+const flagSchema = z.enum([
+  "OUTSIDE_SESSION",
+  "LOW_LIQUIDITY",
+  "SUSPECT_PRICE",
+  "STRUCTURAL",
+  "SINGLE_WRAPPER",
+  "STALE",
+  "UNKNOWN_SESSION",
+]);
+
+const tokenSchema = z.object({
+  cryptoId: z.number(),
+  symbol: z.string(),
+  name: z.string(),
+  issuerId: z.string().nullable(),
+  issuerName: z.string().nullable(),
+  priceUsd: z.number().nullable(),
+  marketCapUsd: z.number().nullable(),
+  volume24hUsd: z.number().nullable(),
+});
+
+const wrapperMetricsSchema = z.object({
+  token: tokenSchema,
+  deviationBps: z.number().nullable(),
+  turnover: z.number().nullable(),
+  included: z.boolean(),
+  flags: z.array(flagSchema),
+});
+
+const dispersionSnapshotSchema = z.object({
+  rwaId: z.number(),
+  asOf: z.string(),
+  fetchedAt: z.string(),
+  referencePriceUsd: z.number().nullable(),
+  spreadBps: z.number().nullable(),
+  wrappers: z.array(wrapperMetricsSchema),
+  assetFlags: z.array(flagSchema),
+});
+
+const assetSchema = z.object({
+  rwaId: z.number(),
+  slug: z.string(),
+  symbol: z.string(),
+  name: z.string(),
+  assetType: z.enum([
+    "stock",
+    "commodity",
+    "currency",
+    "government_security",
+    "etf",
+    "real_estate",
+  ]),
+  rank: z.number().nullable(),
+  primaryExchange: z.string().nullable(),
+});
+
+const venueSchema = z.object({
+  name: z.string().nullable(),
+  ticker: z.string().nullable(),
+  url: z.string().nullable(),
+});
+
+const boardRowSchema = z.object({
+  asset: assetSchema,
+  snapshot: dispersionSnapshotSchema,
+  wrapperCount: z.number().int().nonnegative(),
+  totalTokenizedMarketCapUsd: z.number(),
+  venues: z.array(venueSchema).optional(),
+});
+
+const snapshotFileSchema = z.object({
+  builtAt: z.string(),
   /** True when this is hand-built sample data rather than a recorded CMC response. */
-  sample?: boolean;
-  board: BoardRow[];
-  assets: Record<string, DispersionSnapshot>;
-}
+  sample: z.boolean().optional(),
+  board: z.array(boardRowSchema),
+  assets: z.record(z.string(), dispersionSnapshotSchema),
+});
+
+export type SnapshotFile = z.infer<typeof snapshotFileSchema>;
 
 let cached: SnapshotFile | null = null;
 
-function isValid(value: unknown): value is SnapshotFile {
-  if (typeof value !== "object" || value === null) return false;
-  const candidate = value as Partial<SnapshotFile>;
-  return typeof candidate.builtAt === "string" && Array.isArray(candidate.board);
-}
-
-/** Load the committed snapshot. Throws only if the file is missing or malformed. */
+/** Load and validate the committed snapshot. Throws if it is missing or malformed. */
 export async function readSnapshot(): Promise<SnapshotFile> {
   if (cached) return cached;
 
-  const file = path.join(process.cwd(), SNAPSHOT_PATH);
+  const file = path.join(process.cwd(), "fixtures", "snapshot", "board.json");
   const raw = await readFile(file, "utf8");
-  const parsed = JSON.parse(raw) as unknown;
 
-  if (!isValid(parsed)) {
-    throw new Error(`Snapshot at ${SNAPSHOT_PATH} is missing required fields`);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error(`Snapshot at ${SNAPSHOT_PATH} is not valid JSON`);
   }
 
-  cached = parsed;
+  const result = snapshotFileSchema.safeParse(parsed);
+  if (!result.success) {
+    const fields = result.error.issues
+      .slice(0, 5)
+      .map((issue) => issue.path.join("."))
+      .filter(Boolean)
+      .join(", ");
+    throw new Error(
+      `Snapshot at ${SNAPSHOT_PATH} is invalid${fields ? ` (${fields})` : ""}`,
+    );
+  }
+
+  cached = result.data;
   return cached;
 }
 

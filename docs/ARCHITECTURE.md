@@ -181,7 +181,7 @@ Per-token history comes from `/v3/cryptocurrency/quotes/historical` using each t
 Rules:
 - Server-only fetching. Single-flight: concurrent requests for the same key share one upstream call.
 - On upstream error, 403 plan-limit, or 429: serve last-good from memory; if none, serve the committed snapshot in `fixtures/snapshot/`. Set `freshness.source` accordingly. Never throw to the UI for upstream failure.
-- Retries: at most 2, exponential backoff with jitter, only on 429 and 5xx. No retry on 4xx.
+- Retries: at most 2, exponential backoff with jitter, only on 5xx and transport failures. A 429 degrades immediately so a request cannot sleep past the serverless limit. No retry on 4xx.
 - After 9 Dec (Basic tier): raise TTLs via env (`CACHE_TTL_MULTIPLIER`), and refresh the committed snapshot before submission.
 - Memory caching on serverless is per instance and not durable. Treat it as a best-effort optimisation, never as correctness.
 

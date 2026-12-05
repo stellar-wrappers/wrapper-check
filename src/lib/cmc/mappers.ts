@@ -81,7 +81,10 @@ export function toUnderlyingVenues(quote: RwaQuoteItem): UnderlyingVenue[] {
     const key = `${name ?? ""}|${ticker ?? ""}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    venues.push({ name, ticker, url: market.market_url ?? null });
+    // CMC controls this URL; only allow HTTPS so an upstream change cannot
+    // turn a venue link into a data: or javascript: payload.
+    const url = market.market_url?.startsWith("https://") ? market.market_url : null;
+    venues.push({ name, ticker, url });
   }
 
   return venues;

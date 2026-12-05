@@ -73,6 +73,30 @@ describe("toUnderlyingVenues", () => {
     expect(venues).toHaveLength(1);
   });
 
+  it("drops non-HTTPS market urls", () => {
+    const venues = toUnderlyingVenues(
+      quote({
+        tradfi_markets: [
+          {
+            exchange: { slug: "bad", name: "Bad", exchange_id: 1 },
+            ticker: "NVDA",
+            market_url: "javascript:alert(1)",
+          },
+          {
+            exchange: { slug: "plain", name: "Plain", exchange_id: 2 },
+            ticker: "NVDA",
+            market_url: "http://example.test/nvda",
+          },
+        ],
+      }),
+    );
+
+    expect(venues).toEqual([
+      { name: "Bad", ticker: "NVDA", url: null },
+      { name: "Plain", ticker: "NVDA", url: null },
+    ]);
+  });
+
   it("returns an empty list when CMC lists no venue", () => {
     expect(toUnderlyingVenues(quote())).toEqual([]);
   });

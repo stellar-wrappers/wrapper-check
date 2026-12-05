@@ -81,6 +81,8 @@ over to `/board`, which is the data view.
 - Domain logic in `src/lib/domain` is pure: no `fetch`, no env, no `Date.now()`.
 - Key on `rwaId`; `issuerId` is a hex string.
 - Upstream failure degrades to cache, then to the committed snapshot. The UI shows freshness.
+- Public API and asset routes have a per-instance rate floor in `src/proxy.ts`; add a Vercel WAF
+  rule for a system-wide limit.
 
 ## Endpoints used
 
@@ -88,12 +90,12 @@ over to `/board`, which is the data view.
 |---|---|
 | `GET /v5/real-world-assets/map` | Universe of RWA ids (0 credits) |
 | `GET /v5/real-world-assets/info` | Metadata, primary exchange |
-| `GET /v5/real-world-assets/assets/list` | Ranked list with tokenized aggregates |
 | `GET /v5/real-world-assets/quotes/latest` | Core call: aggregate quote plus `tokens[]` (params: `rwa_id`) |
-| `GET /v5/real-world-assets/quotes/historical` | Aggregate history chart |
-| `GET /v5/real-world-assets/issuers/list` | Issuer list |
-| `GET /v5/real-world-assets/issuers` | One issuer with linked tokens |
 | `GET /v3/cryptocurrency/quotes/historical` | Per-token history by `crypto_id` |
+
+The app calls only those four endpoints. Additional typed wrappers (`assets/list`, aggregate
+`quotes/historical`, issuer list/detail, key info) exist for fixtures and contract checks, but no
+page calls them.
 
 ## Layout
 

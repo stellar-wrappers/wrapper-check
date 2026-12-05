@@ -3,7 +3,7 @@
 > ## This file MUST be updated on every contribution
 > Any change to code, config, dependencies, tests, or docs must, in the same change: (1) tick or untick the affected task IDs, (2) add newly discovered work as new tasks, (3) record decisions, blockers, and verified or broken assumptions, (4) add a line to the Changelog, (5) bump "Last updated" and the progress table. A change that does not touch this file is incomplete. This rule is repeated in `AGENTS.md`, `CLAUDE.md`, `PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE_ESSENTIALS.md`, and `project_structure.md`.
 
-Last updated: 2026-12-04 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
+Last updated: 2026-12-05 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
 
 Legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked, `[-]` cut. Priority: **P0** must ship, **P1** should ship, **P2** cut first. Every task has an ID (`R-phase.n`) used in commit messages.
 
@@ -25,7 +25,7 @@ The repo is 100% ready when ALL of these are true:
 
 | Phase | Name | Done / total (all priorities) | Status |
 |---|---|---|---|
-| 0 | Planning docs and bootstrap | 12 / 13 | In progress (R-0.9 DoraHacks registration) |
+| 0 | Planning docs and bootstrap | 13 / 13 | Done |
 | 1 | Verification and kill test | 7 / 8 | Done (R-1.8 cut: plan refuses market-pairs) |
 | 2 | CMC client and schemas | 8 / 8 | Done |
 | 3 | Domain logic | 9 / 9 | Done |
@@ -37,6 +37,7 @@ The repo is 100% ready when ALL of these are true:
 | 9 | Alerts (P2) | 0 / 3 | Cut |
 | 10 | Docs and hackathon submission | 6 / 9 | In progress (video, X post, BUIDL form are user actions) |
 | 11 | Post-submission | 0 / 4 | Not started |
+| 12 | Launch review remediation | 1 / 2 | Code fixes done; submission assets in progress |
 
 Update this table whenever task statuses change.
 
@@ -55,8 +56,8 @@ Update this table whenever task statuses change.
   - Confirmed public: https://github.com/wagmiiii/wrapper-check
   - Local repo, MIT license and `.gitignore` exist; public visibility and the first push are unverified from this host
   - Accept: repo public; first commit contains docs only
-- [ ] **R-0.9 (P0)** Register on DoraHacks with the email on the CMC API account; confirm Startup tier is active
-  - Accept: API key shows upgraded plan (check via key info utility, see R-1.2)
+- [x] **R-0.9 (P0)** Register on DoraHacks with the email on the CMC API account; confirm Startup tier is active
+  - User confirmed DoraHacks registration on 2026-12-05. Startup limits were already verified in R-1.2 (450k credits/month, 600 req/min).
 - [x] **R-0.10 (P0)** Bootstrap Next.js (App Router, TS strict), Tailwind, ESLint, Vitest, pnpm; pin versions
   - Next 16.5.0, React 19.3.1, TS 5.9.3, Tailwind 4.3.5, Zod 4.6.7, Vitest 5.1.2, Playwright 1.65.2; exact versions in `package.json`, `pnpm-lock.yaml` committed
   - Accept: `pnpm dev`, `pnpm build`, `pnpm test` run on an empty app (lint, typecheck, test, build all green on 2026-12-04)
@@ -96,8 +97,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
   - Accept: every fixture parses; per-token `safeParse` with quarantine of bad tokens (logged count)
 - [x] **R-2.2 (P0)** `client.ts`: base request, auth header, timeout, redaction of key in errors and logs
   - Accept: unit test proves the key never appears in thrown errors or logs
-- [x] **R-2.3 (P0)** Retry policy: max 2, exponential backoff with jitter, only 429 and 5xx
-  - Accept: tests for 429, 500, 400 (no retry), timeout
+- [x] **R-2.3 (P0)** Retry policy: max 2, exponential backoff with jitter, only 5xx and transport failures; 429 degrades immediately
+  - Accept: tests for 429 (no retry), 500, 400 (no retry), timeout
 - [x] **R-2.4 (P0)** Error normalisation: plan-limit 403 (code 1014 range), rate limit, invalid key, network
   - Accept: typed errors; services can distinguish "degrade" from "fatal"
 - [x] **R-2.5 (P0)** `endpoints.ts`: typed wrappers for map, info, assets/list, quotes/latest (batching 250 ids), historical, issuers list/detail, crypto historical, key info
@@ -230,6 +231,11 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [ ] **R-11.3** Revisit cut items (alerts, own API, issuer pages) and the "Will not do" list
 - [ ] **R-11.4** Publish lessons learned and API feedback follow-ups
 
+## Phase 12: Launch review remediation
+
+- [x] **R-12.1 (P0)** Fixed the ranked code/security findings in `docs/reviews/2026-12-05-launch-review.md`: landing 5-minute revalidation, empty-env handling, HTTPS-only CMC base URL, `redirect: "error"`, 429 no-retry, empty-board fallback, API/asset rate floor, external URL allowlist, snapshot Zod validation and scoped tracing, security headers/CSP, CI SHA pinning and least privilege, pre-commit output, e2e network-failure fidelity, accurate evidence endpoints, and Dependabot
+- [~] **R-12.2 (P0)** Complete the submission packet: demo video/recording and script, X post copy, BUIDL field-by-field copy, and the exact user actions for posting and submitting
+
 ---
 
 ## 3. Cut order (if behind)
@@ -293,6 +299,8 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-05 | Fixed the launch review findings: landing 5-minute revalidation, empty-env handling, HTTPS-only CMC base URL with redirect rejection, 429 no-retry, empty-board fallback, API/asset rate floor in `src/proxy.ts`, external URL allowlist, snapshot Zod validation and scoped tracing, security headers/CSP, CI SHA pinning and least privilege, pre-commit output, e2e network-failure fidelity, accurate `/evidence` endpoints, and Dependabot. Verified lint, typecheck, 106 tests, production build, and 6 Playwright tests | R-12.1 | 0 |
+| 2026-12-05 | Added a read-only pre-launch review at `docs/reviews/2026-12-05-launch-review.md`. The build confirmed `/` is statically rendered despite its "live right now" copy, an empty `CMC_API_KEY` disables a valid `CMC_PRO_API_KEY`, and Turbopack warns that the snapshot path traces the whole project into server output. 17 ranked findings; no code fixes applied. Production dependency audit is clean | R-12.1 | 0 |
 | 2026-12-04 | Split marketing from product: new landing page at `/` (hero, live proof numbers, example spreads, destinations, method, scope) and the board moved to `/board`, with nav, sort links, breadcrumbs, 404 and error CTAs repointed. Landing skeleton scoped to a `(landing)` route group (keeps 404 statuses honest). Lint ignores extended for `.open-next/`, `.wrangler/` and `freebuff-sites-build/`. Verified: lint 0 errors, typecheck, 100 unit tests, production build, and 6 Playwright smoke tests all green; no overflow at 390px/1280px | R-5.14 | ~1 |
 | 2026-12-04 | Resilience and submission readiness: forced-snapshot and bad-key deployments both degrade cleanly (8 routes, no blank page), Basic-tier TTL rehearsal passed, 160-request load burst returned 100% 200 at 0 extra credits, pre-commit secret guard added and tested, snapshot refreshed (80 assets), full-history secret scan clean, ARCHITECTURE section 11 closed out. R-5.5 and Phase 9 cut with reasons | R-0.8, R-0.12, R-5.5, R-8.2 to R-8.7, R-9.1 to R-9.3, R-10.1, R-10.8, R-10.9 | ~6 |
 | 2026-12-04 | Deployed live to Vercel at https://wrapper-check.vercel.app: linked project `wrapper-check`, stored `CMC_PRO_API_KEY` as a production Secret (piped from `.env.local`, never printed), production build ready in 1m. Verified live data on all six pages plus the JSON API, correct 404, and no key in served HTML | R-8.1 | ~4 |

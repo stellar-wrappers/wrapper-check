@@ -7,12 +7,26 @@
 import "server-only";
 import { z } from "zod";
 
+/** Treat an empty variable as unset, not as an invalid value. */
+const emptyToUndefined = (value: unknown) => (value === "" ? undefined : value);
+
 /** CMC_PRO_API_KEY is the documented name; CMC_API_KEY stays supported. */
+const optionalKey = z.preprocess(emptyToUndefined, z.string().min(1).optional());
+
 const rawEnvSchema = z.object({
-  CMC_PRO_API_KEY: z.string().min(1).optional(),
-  CMC_API_KEY: z.string().min(1).optional(),
-  CMC_API_BASE_URL: z.string().min(1).default("https://pro-api.coinmarketcap.com"),
-  CACHE_TTL_MULTIPLIER: z.coerce.number().positive().default(1),
+  CMC_PRO_API_KEY: optionalKey,
+  CMC_API_KEY: optionalKey,
+  CMC_API_BASE_URL: z
+    .string()
+    .url()
+    .refine((value) => value.startsWith("https://"), {
+      message: "CMC_API_BASE_URL must use https://",
+    })
+    .default("https://pro-api.coinmarketcap.com"),
+  CACHE_TTL_MULTIPLIER: z.preprocess(
+    emptyToUndefined,
+    z.coerce.number().positive().default(1),
+  ),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 });
 

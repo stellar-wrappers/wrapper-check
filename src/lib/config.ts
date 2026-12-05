@@ -40,13 +40,11 @@ export const REVALIDATE = {
 /** Maximum ids per quotes request (docs: 250). */
 export const QUOTES_BATCH_SIZE = 250;
 
-/** Retry policy for 429 and 5xx only. `maxAttempts` counts total attempts. */
+/** Retry policy for 5xx and transport errors only. `maxAttempts` counts total attempts. */
 export const RETRY = {
   maxAttempts: 2,
   baseDelayMs: 250,
   jitterMs: 250,
-  /** CMC asks clients to wait a minute after a 429. */
-  rateLimitWaitMs: 60_000,
 } as const;
 
 /** Per-request timeout. */

@@ -29,6 +29,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  delete process.env.CMC_API_KEY;
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -48,23 +49,34 @@ describe("getRwaMap", () => {
     const [url, init] = fetchMock.mock.calls[0] as [URL, RequestInit];
     expect(String(url)).toContain("/v5/real-world-assets/map");
     expect((init.headers as Record<string, string>)["X-CMC_PRO_API_KEY"]).toBe(KEY);
+    expect(init.redirect).toBe("error");
   });
 
-  it("waits 60 seconds and retries once on 429", async () => {
-    vi.useFakeTimers();
+  it("does not retry a 429 and surfaces rate_limit immediately", async () => {
     const fetchMock = vi
       .fn()
-      .mockResolvedValueOnce(jsonResponse({ status: { error_code: "1008" } }, 429))
-      .mockResolvedValueOnce(jsonResponse(emptyMap));
+      .mockResolvedValue(jsonResponse({ status: { error_code: "1008" } }, 429));
     vi.stubGlobal("fetch", fetchMock);
 
-    const promise = getRwaMap();
-    await vi.advanceTimersByTimeAsync(59_000);
+    await expect(getRwaMap()).rejects.toMatchObject({ kind: "rate_limit" });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 
-    await vi.advanceTimersByTimeAsync(1_500);
-    await expect(promise).resolves.toMatchObject({ data: { rwa_assets: [] } });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+  it("ignores an empty CMC_API_KEY when CMC_PRO_API_KEY is set", async () => {
+    process.env.CMC_API_KEY = "";
+    resetEnvCache();
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(emptyMap));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(getRwaMap()).resolves.toMatchObject({ data: { rwa_assets: [] } });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects a non-HTTPS CMC_API_BASE_URL", async () => {
+    process.env.CMC_API_BASE_URL = "http://example.test";
+    resetEnvCache();
+
+    await expect(getRwaMap()).rejects.toThrow(/Invalid environment/);
   });
 
   it("does not retry a 400", async () => {

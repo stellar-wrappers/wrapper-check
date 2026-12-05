@@ -7,6 +7,9 @@ import { getAssetBySlug } from "@/lib/services/asset";
 
 export async function GET(_request: Request, context: { params: Promise<{ slug: string }> }) {
   const { slug } = await context.params;
+  if (!/^[a-z0-9_-]{1,80}$/i.test(slug)) {
+    return Response.json({ error: "not_found" }, { status: 404 });
+  }
   const result = await getAssetBySlug(slug);
 
   if (!result) {

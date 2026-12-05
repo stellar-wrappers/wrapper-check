@@ -2,7 +2,7 @@
 
 > **Living-doc rule:** Any contribution MUST update `ROADMAP.md` in the same change (tick items, add discovered work, bump "Last updated"). If you add, move, or delete a file or folder listed here, update this file too.
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ## Tree
 
@@ -31,6 +31,8 @@ wrapper-check/
 │   ├── HACKATHON.md               # Captured hackathon brief: tracks, rubric, dates, rules, required submissions
 │   ├── METHODOLOGY.md             # Public explanation of metrics and limits (mirrors /methodology)
 │   ├── API_FEEDBACK.md            # Where the CMC API helped or got in the way (hackathon requirement)
+│   ├── SUBMISSION.md              # Hackathon packet: video script, X copy, BUIDL fields
+│   ├── reviews/                   # Launch reviews and remediation notes
 │   └── evidence/                  # Redacted real request/response captures with timestamps
 │
 ├── fixtures/
@@ -47,6 +49,7 @@ wrapper-check/
 │   └── alert-check.ts             # P2: poll and notify (run by GitHub Actions)
 │
 ├── src/
+│   ├── proxy.ts                   # Rate-limit floor for /api/* and /assets/* (Next 16 proxy)
 │   ├── app/
 │   │   ├── layout.tsx
 │   │   ├── error.tsx              # Route error boundary (R-5.9)
@@ -94,6 +97,8 @@ wrapper-check/
 │       │   ├── sessions.ts        # US equity session and holiday logic
 │       │   ├── issuers.ts         # shares, counts
 │       │   └── history.ts         # divergence series on a common grid
+│       ├── security/
+│       │   └── rate-limit.ts      # Per-instance request window used by src/proxy.ts
 │       ├── services/              # Orchestration; returns { data, freshness }
 │       │   ├── board.ts
 │       │   ├── asset.ts
@@ -113,9 +118,11 @@ wrapper-check/
 │   └── e2e/                       # Playwright smoke suite (CMC unreachable, 390px overflow, 404s)
 │
 └── .github/
+    ├── dependabot.yml             # Weekly npm and GitHub Actions updates
     └── workflows/
         ├── ci.yml                 # lint, typecheck, test, build, secret scan
-        └── alerts.yml             # P2 cron for alert-check
+        ├── scorecard.yml          # OpenSSF Scorecard, weekly and on main
+        └── alerts.yml             # P2 cron for alert-check (manual only)
 ```
 
 ## Placement rules
