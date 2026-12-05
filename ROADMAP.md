@@ -241,6 +241,34 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [~] **R-12.2 (P0)** Complete the submission packet: demo video/recording and script, X post copy, BUIDL field-by-field copy, and the exact user actions for posting and submitting
   - Packet and captioned video are done; the X post and BUIDL submission remain user actions because they require the user's accounts.
 
+## Follow-up candidates (not started, ranked 2026-12-05)
+
+None of these is part of the current submission. Value is judged against the product's core job:
+make wrapper dispersion trustworthy and useful.
+
+1. **Post-9 Dec Basic-tier canary** (critical, low effort): run the deployed app against the Basic
+   key after event access reverts, refresh the snapshot, and confirm history lookback and page
+   fallbacks. This protects the judging window more than any new feature.
+2. **Cross-wrapper spread history** (high, medium): turn the existing per-token series into one
+   aligned spread series per asset, so the board's core metric has a time dimension.
+3. **Watchlist and threshold alerts** (high, high): let a user follow one asset and notify on a
+   spread move. Strong retention hook, but it needs accounts/storage and changes PRD scope.
+4. **Underlying reference benchmark** (high, blocked): compare wrappers to the underlying, the
+   question the RWA track implies. CMC exposes no underlying price and D10 forbids a second source,
+   so this needs an explicit product decision before code.
+5. **Liquidity and staleness quality layer** (medium-high, medium): strengthen the flags with
+   turnover, venue concentration and inferred stale-wrapper checks; no per-token timestamp exists.
+6. **Shareable research output** (medium, low-medium): CSV/JSON export, stable permalinks and OG
+   cards for a selected asset or spread.
+7. **Public API contract** (medium, medium): OpenAPI schema, documented quotas and an example client
+   for `/api/v1`; useful to developers, but not needed by the current UI.
+8. **Cache and credit observability** (medium, low): expose cache hit rate and per-route upstream
+   calls, and alert when the snapshot is serving for too long.
+9. **Issuer/wrapper detail** (medium, medium): chain, contract and issuance/redemption links per
+   wrapper, building on the existing issuer pages.
+10. **Accessibility and mobile polish** (low-medium, low): keyboard review, focus states, reduced
+    motion and denser mobile tables.
+
 ---
 
 ## 3. Cut order (if behind)
@@ -304,7 +332,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
-| 2026-12-05 | Final submission consistency pass: removed the stale commit hash, corrected the board refresh cost to 2 credits (`info` + `quotes/latest`), fixed both X variants to fit 280 weighted characters with real URLs, verified every packet link (DoraHacks returns 200 with a browser UA), confirmed the video at 77.2s / 1280×720 / 9.2 MiB, and added the ElevenLabs narration script plus `pnpm voiceover` generator. The MP3 is pending a key | R-10.5, R-12.2 | 0 |
+| 2026-12-05 | Final submission consistency pass: removed the stale commit hash, corrected the board refresh cost to 2 credits (`info` + `quotes/latest`), fixed both X variants to fit 280 weighted characters with real URLs, verified every packet link (DoraHacks returns 200 with a browser UA), confirmed the video at 77.2s / 1280×720 / 9.2 MiB, added the ElevenLabs narration script plus `pnpm voiceover` generator, and recorded ten ranked, unstarted follow-up candidates. The MP3 is pending a key | R-10.5, R-12.2 | 0 |
 | 2026-12-05 | Recorded a captioned 77.2s demo at `docs/submission/wrapper-check-demo.webm` (live landing, board, GOLD detail, evidence, method, plus a key-removed snapshot run), added `docs/SUBMISSION.md` with video script, X copy and BUIDL fields, deployed `d32ffa9` to production, and verified live data, statuses, CSP/security headers and the 404. X posting and BUIDL submission are the only remaining user actions | R-10.5, R-10.6, R-10.7, R-12.2 | 0 |
 | 2026-12-05 | Fixed the launch review findings: landing 5-minute revalidation, empty-env handling, HTTPS-only CMC base URL with redirect rejection, 429 no-retry, empty-board fallback, API/asset rate floor in `src/proxy.ts`, external URL allowlist, snapshot Zod validation and scoped tracing, security headers/CSP, CI SHA pinning and least privilege, pre-commit output, e2e network-failure fidelity, accurate `/evidence` endpoints, and Dependabot. Verified lint, typecheck, 106 tests, production build, and 6 Playwright tests | R-12.1 | 0 |
 | 2026-12-05 | Added a read-only pre-launch review at `docs/reviews/2026-12-05-launch-review.md`. The build confirmed `/` is statically rendered despite its "live right now" copy, an empty `CMC_API_KEY` disables a valid `CMC_PRO_API_KEY`, and Turbopack warns that the snapshot path traces the whole project into server output. 17 ranked findings; no code fixes applied. Production dependency audit is clean | R-12.1 | 0 |
