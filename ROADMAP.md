@@ -216,9 +216,12 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-10.2 (P0)** `docs/METHODOLOGY.md` (formulas, thresholds, flags, limitations)
 - [x] **R-10.3 (P0)** `docs/API_FEEDBACK.md`: concrete notes (candidate items already known: no underlying-asset price although the RWA track names comparison against the underlying; per-token history needs a second endpoint family; docs example timestamps inconsistent; the Tracks tab recommends `market-pairs` while the docs gate it to Growth+; confirm each against reality before publishing)
 - [x] **R-10.4 (P0)** `docs/evidence/`: timestamped redacted request/response for each endpoint used
-- [ ] **R-10.5 (P0)** Screen recording (about 90 seconds): board, asset detail, evidence page, degraded mode
-- [ ] **R-10.6 (P0)** X post: DoraHacks link, demo video, `#BuildwithCMC`, positive about CMC API; save post URL
-- [ ] **R-10.7 (P0)** DoraHacks BUIDL submission: repo URL, demo URL, video, endpoints list, API note, track = Real World Assets, X post URL
+- [~] **R-10.5 (P0)** Screen recording (about 90 seconds): board, asset detail, evidence page, degraded mode
+  - Recorded a captioned 77.2s, 1280×720 silent walkthrough at `docs/submission/wrapper-check-demo.webm`; it covers landing, board, GOLD, venues, history, evidence, method, and the same build with the key removed serving the snapshot. Upload to DoraHacks/YouTube remains a user action.
+- [~] **R-10.6 (P0)** X post: DoraHacks link, demo video, `#BuildwithCMC`, positive about CMC API; save post URL
+  - Final and pre-BUIDL copy is in `docs/SUBMISSION.md`; posting needs the user's X account.
+- [~] **R-10.7 (P0)** DoraHacks BUIDL submission: repo URL, demo URL, video, endpoints list, API note, track = Real World Assets, X post URL
+  - Field-by-field copy and the circular-link order are in `docs/SUBMISSION.md`; submission needs the user's DoraHacks session.
 - [x] **R-10.8 (P0)** Final secret scan of full git history; confirm repo is public
   - Full-history scan for the live key returns nothing; no fixture holds a key assignment; CI gitleaks green
 - [x] **R-10.9 (P0)** Final pass on this ROADMAP and ARCHITECTURE.md section 11: every assumption confirmed or broken
@@ -235,6 +238,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 - [x] **R-12.1 (P0)** Fixed the ranked code/security findings in `docs/reviews/2026-12-05-launch-review.md`: landing 5-minute revalidation, empty-env handling, HTTPS-only CMC base URL, `redirect: "error"`, 429 no-retry, empty-board fallback, API/asset rate floor, external URL allowlist, snapshot Zod validation and scoped tracing, security headers/CSP, CI SHA pinning and least privilege, pre-commit output, e2e network-failure fidelity, accurate evidence endpoints, and Dependabot
 - [~] **R-12.2 (P0)** Complete the submission packet: demo video/recording and script, X post copy, BUIDL field-by-field copy, and the exact user actions for posting and submitting
+  - Packet and captioned video are done; the X post and BUIDL submission remain user actions because they require the user's accounts.
 
 ---
 
@@ -299,6 +303,7 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-05 | Recorded a captioned 77.2s demo at `docs/submission/wrapper-check-demo.webm` (live landing, board, GOLD detail, evidence, method, plus a key-removed snapshot run), added `docs/SUBMISSION.md` with video script, X copy and BUIDL fields, deployed `d32ffa9` to production, and verified live data, statuses, CSP/security headers and the 404. X posting and BUIDL submission are the only remaining user actions | R-10.5, R-10.6, R-10.7, R-12.2 | 0 |
 | 2026-12-05 | Fixed the launch review findings: landing 5-minute revalidation, empty-env handling, HTTPS-only CMC base URL with redirect rejection, 429 no-retry, empty-board fallback, API/asset rate floor in `src/proxy.ts`, external URL allowlist, snapshot Zod validation and scoped tracing, security headers/CSP, CI SHA pinning and least privilege, pre-commit output, e2e network-failure fidelity, accurate `/evidence` endpoints, and Dependabot. Verified lint, typecheck, 106 tests, production build, and 6 Playwright tests | R-12.1 | 0 |
 | 2026-12-05 | Added a read-only pre-launch review at `docs/reviews/2026-12-05-launch-review.md`. The build confirmed `/` is statically rendered despite its "live right now" copy, an empty `CMC_API_KEY` disables a valid `CMC_PRO_API_KEY`, and Turbopack warns that the snapshot path traces the whole project into server output. 17 ranked findings; no code fixes applied. Production dependency audit is clean | R-12.1 | 0 |
 | 2026-12-04 | Split marketing from product: new landing page at `/` (hero, live proof numbers, example spreads, destinations, method, scope) and the board moved to `/board`, with nav, sort links, breadcrumbs, 404 and error CTAs repointed. Landing skeleton scoped to a `(landing)` route group (keeps 404 statuses honest). Lint ignores extended for `.open-next/`, `.wrangler/` and `freebuff-sites-build/`. Verified: lint 0 errors, typecheck, 100 unit tests, production build, and 6 Playwright smoke tests all green; no overflow at 390px/1280px | R-5.14 | ~1 |

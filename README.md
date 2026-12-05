@@ -17,6 +17,10 @@ Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
 > `/v3/cryptocurrency/quotes/historical`. A committed snapshot (80 assets) is the fallback when CMC
 > is down or the key is missing, and `pnpm seed:sample` refuses to overwrite real data. Remaining
 > work: [`ROADMAP.md`](ROADMAP.md).
+>
+> Demo recording: [`docs/submission/wrapper-check-demo.webm`](docs/submission/wrapper-check-demo.webm)
+> (77.2s, 1280×720, captioned, silent). Submission packet:
+> [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## Run locally
 
@@ -102,7 +106,8 @@ page calls them.
 See [`docs/project_structure.md`](docs/project_structure.md). Docs index:
 [`docs/PRD.md`](docs/PRD.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
 [`docs/ARCHITECTURE_ESSENTIALS.md`](docs/ARCHITECTURE_ESSENTIALS.md),
-[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), [`docs/API_FEEDBACK.md`](docs/API_FEEDBACK.md).
+[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), [`docs/API_FEEDBACK.md`](docs/API_FEEDBACK.md),
+[`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## Disclaimer
 

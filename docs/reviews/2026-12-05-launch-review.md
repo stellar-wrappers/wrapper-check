@@ -4,6 +4,12 @@
 **Review type:** read-only senior-engineer review. No code fixes applied in this change.  
 **Scope:** Next.js app, public read-only site, CMC Pro API, Vercel deployment.
 
+**Remediation status (2026-12-05):** Findings 1–15 and 17 are fixed in `d32ffa9`, deployed to
+production and checked live. Finding 16 is partly closed: DoraHacks registration is confirmed, the
+video and submission packet are ready, and the Basic-tier rehearsal was already done in R-8.3. The
+only remaining items are the user-account actions: post on X and submit the DoraHacks BUIDL. See
+`docs/SUBMISSION.md`.
+
 ## What was checked
 
 - Ran `npx --yes pnpm@9.15.0 run build` with `CMC_API_KEY=''` to exercise the no-key path.

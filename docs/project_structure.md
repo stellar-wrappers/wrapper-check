@@ -32,6 +32,7 @@ wrapper-check/
 │   ├── METHODOLOGY.md             # Public explanation of metrics and limits (mirrors /methodology)
 │   ├── API_FEEDBACK.md            # Where the CMC API helped or got in the way (hackathon requirement)
 │   ├── SUBMISSION.md              # Hackathon packet: video script, X copy, BUIDL fields
+│   ├── submission/                # Demo recording used in the submission
 │   ├── reviews/                   # Launch reviews and remediation notes
 │   └── evidence/                  # Redacted real request/response captures with timestamps
 │
