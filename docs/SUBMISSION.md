@@ -4,14 +4,15 @@ Last updated: 2026-12-05
 Deadline: **2026-12-09 23:59 UTC** (DoraHacks may display 2026-12-10 00:00)
 DoraHacks: <https://dorahacks.io/hackathon/coinmarketcap-api-202611/detail>
 Track: **Real World Assets**
-Status: code and assets ready; the X post and BUIDL form still need the user's account.
+Status: code, video and packet ready; the ElevenLabs MP3 and the X/BUIDL account actions are still pending.
 
 | Item | State |
 |---|---|
 | DoraHacks registration | Done — you confirmed it on 2026-12-05 |
-| Public repository | <https://github.com/wagmiiii/wrapper-check> (pushed `d32ffa9`) |
+| Public repository | <https://github.com/wagmiiii/wrapper-check> (latest `main`) |
 | Live demo | <https://wrapper-check.vercel.app> on live CMC data |
-| Demo recording | `docs/submission/wrapper-check-demo.webm` — 77.2s, 1280×720, silent, captioned |
+| Demo recording | `docs/submission/wrapper-check-demo.webm` — 77.2s, 1280×720, 9.2 MiB, silent, captioned |
+| Voiceover | ElevenLabs narration script and `pnpm voiceover` generator ready; MP3 pending `ELEVENLABS_API_KEY` |
 | X post | Copy ready below; **needs your X account** |
 | BUIDL form | Fields ready below; **needs your DoraHacks session** |
 
@@ -46,7 +47,12 @@ DoraHacks asks for an X post, and the X post should link the BUIDL. Use one of t
 ## Demo video
 
 File: `docs/submission/wrapper-check-demo.webm` (9.2 MiB, 77.2s, 1280×720, no audio).
-It is captioned, so it works muted. The walkthrough is live production, not a local mock.
+It is captioned, so it works muted. The walkthrough is live production until the final degraded-mode shot, which runs the same build locally with the key removed.
+
+For the ElevenLabs voiceover, add `ELEVENLABS_API_KEY` to `.env.local` (never commit it) and run
+`pnpm voiceover`. The script reads `docs/submission/voiceover.txt` and writes
+`docs/submission/wrapper-check-voiceover.mp3`. Mux or record that narration over the video before
+uploading; a silent captioned cut is still acceptable if the key is unavailable.
 
 | Time | What is on screen |
 |---|---|
@@ -59,38 +65,40 @@ It is captioned, so it works muted. The walkthrough is live production, not a lo
 | 0:50–1:07 | Method: formulas, thresholds, exclusions |
 | 1:07–1:17 | Degraded mode: same build with the key removed, serving the snapshot |
 
-If you add a voiceover, use this script:
+The ElevenLabs narration text is in `docs/submission/voiceover.txt`:
 
 > Wrapper Check compares the tokenized wrappers of the same real-world asset. CMC's RWA API groups
 > PAXG, XAUt and the rest under gold, and NVDAX, NVDAon and the rest under Nvidia. The board reads
 > every wrapper, filters thin or suspect prices, and measures the spread in basis points. Open an
 > asset to see each wrapper's deviation, the venues CMC lists, and 90 days of divergence. The site
 > labels every number as live, cached, or the committed snapshot, so the demo still works when CMC
-> is unavailable. The browser never holds the API key. That is Wrapper Check.
+> is unavailable. The browser never holds the API key.
 >
 > Last shot: the same build with the CMC key removed. It serves the committed snapshot and labels
 > the source, instead of going blank.
+>
+> That is Wrapper Check.
 
 ## X post copy
 
-Final version, after the BUIDL URL exists (fits a standard post; URLs count as 23 characters each):
+Final version, after the BUIDL URL exists (274 weighted characters with both URLs real, so it fits a standard 280-character post):
 
 ```text
-Wrapper Check: every tokenized wrapper of one RWA, side by side, with the spread in bps. GOLD: 7. NVDA: 9.
+Wrapper Check: every tokenized wrapper of one RWA, with the spread in bps. GOLD: 7. NVDA: 9.
 
-@CoinMarketCap #BuildwithCMC (RWA) — the CMC RWA API made a whole-universe board possible.
+@CoinMarketCap #BuildwithCMC (RWA) — CMC's RWA API made a whole-universe board possible.
 
 Live: https://wrapper-check.vercel.app
 Demo: [VIDEO_URL]
 BUIDL: [BUIDL_URL]
 ```
 
-If you need an X URL before the BUIDL exists:
+If you need an X URL before the BUIDL exists (278 weighted characters with a real video URL):
 
 ```text
-Wrapper Check: every tokenized wrapper of one RWA, side by side, with the spread in bps. GOLD: 7. NVDA: 9.
+Wrapper Check: every tokenized wrapper of one RWA, with the spread in bps. GOLD: 7. NVDA: 9.
 
-@CoinMarketCap #BuildwithCMC (RWA) — the CMC RWA API made a whole-universe board possible.
+@CoinMarketCap #BuildwithCMC (RWA) — CMC's RWA API made a whole-universe board possible.
 
 Live: https://wrapper-check.vercel.app
 Demo: [VIDEO_URL]
@@ -157,7 +165,7 @@ GET /v5/real-world-assets/quotes/latest
 GET /v3/cryptocurrency/quotes/historical
 ```
 
-Only those four are called by the app. `map` is free; a full board refresh is 2 credits.
+Only those four are called by the app. `map` is free; a full board refresh is 2 credits (`info` plus `quotes/latest`).
 
 ### What the CMC API made possible
 
@@ -165,8 +173,8 @@ Only those four are called by the app. `map` is free; a full board refresh is 2 
 One RWA namespace covers the universe (map), per-asset metadata (info), and the token-level
 breakdown inside quotes/latest. That is enough to compare wrappers from different issuers without
 scraping issuer sites. The token-level crypto_id then links each wrapper to the v3 history endpoint,
-so one provider covers both the comparison and the 90-day series. map is free and quotes batch 250
-ids per credit, so a whole-universe board costs 1 credit per refresh.
+so one provider covers both the comparison and the 90-day series. map is free; `info` and
+`quotes/latest` each batch 250 ids per credit, so a full board refresh costs 2 credits.
 ```
 
 ### Where the API got in the way

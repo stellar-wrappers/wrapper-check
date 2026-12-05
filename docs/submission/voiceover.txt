@@ -1,0 +1,15 @@
+Wrapper Check compares the tokenized wrappers of the same real-world asset.
+
+CMC's RWA API groups PAXG, XAUt and the rest under gold, and NVDAX, NVDAon and the rest under Nvidia.
+
+The board reads every wrapper, filters thin or suspect prices, and measures the spread in basis points.
+
+Open an asset to see each wrapper's deviation, the venues CMC lists, and 90 days of divergence.
+
+The site labels every number as live, cached, or the committed snapshot, so the demo still works when CMC is unavailable.
+
+The browser never holds the API key.
+
+Last shot: the same build with the CMC key removed. It serves the committed snapshot and labels the source, instead of going blank.
+
+That is Wrapper Check.

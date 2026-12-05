@@ -11,8 +11,8 @@ hackathon Startup key. Raw captures: `docs/evidence/2026-12-04-rwa-quotes-latest
   compared without scraping issuer sites or hand-joining symbols.
 - The token-level `crypto_id` links each wrapper to the v3 crypto endpoints, which is how we get
   per-token history without a second provider.
-- `map` is free, and quotes batch 250 ids per credit, so a whole-universe board costs 1 credit
-  per refresh.
+- `map` is free; `info` and `quotes/latest` each batch 250 ids per credit, so a full board refresh
+  costs 2 credits.
 
 ## Got in the way
 

@@ -46,7 +46,8 @@ pnpm seed:sample        # no-key sample snapshot; refuses if a real one is commi
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
 
-Other scripts: `pnpm test:e2e`, `pnpm contract-check`, `pnpm capture:evidence`.
+Other scripts: `pnpm test:e2e`, `pnpm contract-check`, `pnpm capture:evidence`, and
+`pnpm voiceover` (ElevenLabs narration; set `ELEVENLABS_API_KEY` in `.env.local`).
 
 ## Deploy
 

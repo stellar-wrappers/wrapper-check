@@ -32,7 +32,7 @@ wrapper-check/
 │   ├── METHODOLOGY.md             # Public explanation of metrics and limits (mirrors /methodology)
 │   ├── API_FEEDBACK.md            # Where the CMC API helped or got in the way (hackathon requirement)
 │   ├── SUBMISSION.md              # Hackathon packet: video script, X copy, BUIDL fields
-│   ├── submission/                # Demo recording used in the submission
+│   ├── submission/                # Demo recording, narration script and ElevenLabs MP3
 │   ├── reviews/                   # Launch reviews and remediation notes
 │   └── evidence/                  # Redacted real request/response captures with timestamps
 │
@@ -43,7 +43,8 @@ wrapper-check/
 ├── scripts/
 │   ├── capture-fixtures.ts        # Fetch real responses, redact, write to fixtures/cmc
 │   ├── capture-evidence.ts        # Write docs/evidence entries
-│   ├── build-snapshot.ts          # Build fixtures/snapshot from live data
+│   ├── generate-voiceover.ts      # ElevenLabs narration for the demo (needs ELEVENLABS_API_KEY)
+│   ├── build-snapshot.ts           # Build fixtures/snapshot from live data
 │   ├── sample-snapshot.ts         # No-key sample snapshot, labelled in the UI
 │   ├── kill-test.ts               # Count assets with 2+ liquid wrappers (day-1 viability check)
 │   ├── contract-check.ts          # Diff live shapes vs Zod schemas (manual, costs credits)
