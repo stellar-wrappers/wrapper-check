@@ -78,6 +78,10 @@ export function computeDispersion(
     const suspect = usableToken && isSuspect(token);
     const counts = usableToken && liquid && !suspect;
     const price = token.priceUsd as number;
+    const turnover =
+      token.marketCapUsd !== null && token.marketCapUsd > 0 && token.volume24hUsd !== null
+        ? token.volume24hUsd / token.marketCapUsd
+        : null;
 
     return {
       token,
@@ -85,12 +89,14 @@ export function computeDispersion(
         counts && referencePriceUsd !== null && referencePriceUsd > 0
           ? (price / referencePriceUsd - 1) * 10_000
           : null,
-      turnover:
-        token.marketCapUsd !== null && token.marketCapUsd > 0 && token.volume24hUsd !== null
-          ? token.volume24hUsd / token.marketCapUsd
-          : null,
+      turnover,
       included: counts,
-      flags: mergeFlags(tokenFlags({ suspect, liquid }), structural, stale, session),
+      flags: mergeFlags(
+        tokenFlags({ suspect, liquid, turnover }),
+        structural,
+        stale,
+        session,
+      ),
     };
   });
 

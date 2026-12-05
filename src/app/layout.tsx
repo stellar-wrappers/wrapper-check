@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 
 const NAV = [
   { href: "/board", label: "Board" },
+  { href: "/watchlist", label: "Watchlist" },
   { href: "/issuers", label: "Issuers" },
   { href: "/methodology", label: "Method" },
   { href: "/evidence", label: "Evidence" },
@@ -32,6 +33,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="min-h-screen bg-paper text-ink">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:border-3 focus:border-ink focus:bg-acid focus:px-3 focus:py-2 focus:text-xs focus:font-black focus:uppercase"
+        >
+          Skip to content
+        </a>
         <header className="border-b-[4px] border-ink bg-paper">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-4">
             <Link
@@ -57,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        <main className="mx-auto max-w-6xl px-4 py-10">{children}</main>
+        <main id="main" className="mx-auto max-w-6xl px-4 py-10">{children}</main>
 
         <footer className="mt-10 border-t-[4px] border-ink bg-paper">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs">

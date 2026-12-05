@@ -8,6 +8,7 @@ import { FlagBadge } from "@/components/FlagBadge";
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
 import { StatCard } from "@/components/StatCard";
 import { UnderlyingVenues } from "@/components/UnderlyingVenues";
+import { WatchToggle } from "@/components/WatchToggle";
 import { WrapperTable } from "@/components/WrapperTable";
 import { formatBps, formatUsdCompact, formatUsdPrice } from "@/lib/format";
 import { getAssetBySlug, getAssetDivergence } from "@/lib/services/asset";
@@ -63,7 +64,10 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
             ))}
           </div>
         </div>
-        <FreshnessBadge freshness={result.freshness} />
+        <div className="flex flex-wrap items-center gap-2">
+          <WatchToggle slug={asset.slug} symbol={asset.symbol} />
+          <FreshnessBadge freshness={result.freshness} />
+        </div>
       </div>
 
       <SampleDataNotice freshness={result.freshness} />

@@ -7,6 +7,7 @@
  */
 
 import { creditReport } from "@/lib/cmc/credits";
+import { getMetrics } from "@/lib/cache/metrics";
 import type { Freshness } from "@/lib/domain/types";
 import { getBoard } from "@/lib/services/board";
 
@@ -46,6 +47,7 @@ export interface EvidenceView {
   freshness: Freshness;
   assetsShown: number;
   wrappersShown: number;
+  metrics: ReturnType<typeof getMetrics>;
 }
 
 export async function getEvidence(): Promise<EvidenceView> {
@@ -57,5 +59,6 @@ export async function getEvidence(): Promise<EvidenceView> {
     freshness: board.freshness,
     assetsShown: board.data.length,
     wrappersShown: board.data.reduce((sum, row) => sum + row.wrapperCount, 0),
+    metrics: getMetrics(),
   };
 }

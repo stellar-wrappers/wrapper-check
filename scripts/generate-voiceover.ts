@@ -11,7 +11,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const API = "https://api.elevenlabs.io/v1/text-to-speech";
-const DEFAULT_VOICE_ID = "21m00Tcm4TlvDq8ikWAM"; // Rachel
+const DEFAULT_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"; // George (warm storyteller)
 const MODEL_ID = process.env.ELEVENLABS_MODEL_ID ?? "eleven_multilingual_v2";
 const SCRIPT_PATH = "docs/submission/voiceover.txt";
 const OUT_PATH = "docs/submission/wrapper-check-voiceover.mp3";

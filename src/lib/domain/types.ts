@@ -57,7 +57,9 @@ export type Flag =
   | "STRUCTURAL"
   | "SINGLE_WRAPPER"
   | "STALE"
-  | "UNKNOWN_SESSION";
+  | "UNKNOWN_SESSION"
+  | "LOW_TURNOVER"
+  | "CONCENTRATED_VENUE";
 
 /** A wrapper plus the metrics computed for it. */
 export interface WrapperMetrics {

@@ -28,6 +28,16 @@ const LABELS: Record<Flag, { text: string; hint: string; tone: string }> = {
     tone: "bg-white",
   },
   STALE: { text: "stale", hint: "Older than the freshness window during an open session.", tone: "bg-hot" },
+  LOW_TURNOVER: {
+    text: "low turnover",
+    hint: "Wrapper trades little relative to its market cap; its price is a weak signal.",
+    tone: "bg-amber",
+  },
+  CONCENTRATED_VENUE: {
+    text: "concentrated venue",
+    hint: "Most listed underlying venues are on one exchange.",
+    tone: "bg-sky",
+  },
 };
 
 export function FlagBadge({ flag }: { flag: Flag }) {

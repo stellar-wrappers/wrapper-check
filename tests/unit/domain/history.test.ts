@@ -58,3 +58,21 @@ describe("divergenceSeries", () => {
     expect(divergenceSeries([])).toEqual([]);
   });
 });
+
+import { spreadSeries } from "@/lib/domain/history";
+
+describe("spreadSeries", () => {
+  it("keeps only days with a finite spread", () => {
+    const points = divergenceSeries([
+      { cryptoId: 1, points: [{ t: "2026-12-01T00:00:00.000Z", priceUsd: 100 }] },
+      { cryptoId: 2, points: [{ t: "2026-12-01T00:00:00.000Z", priceUsd: 101 }] },
+    ]);
+    const samples = spreadSeries(points);
+    expect(samples).toHaveLength(1);
+    expect(samples[0].spreadBps).toBeCloseTo(100, 6);
+  });
+
+  it("returns [] for empty input", () => {
+    expect(spreadSeries([])).toEqual([]);
+  });
+});

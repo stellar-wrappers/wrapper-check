@@ -38,11 +38,29 @@ export function coverageFlags(tokens: WrapperToken[], includedCount: number): Fl
 }
 
 /** Per-token liquidity and outlier flags. */
-export function tokenFlags(input: { suspect: boolean; liquid: boolean }): Flag[] {
+export function tokenFlags(input: {
+  suspect: boolean;
+  liquid: boolean;
+  turnover?: number | null;
+}): Flag[] {
   const flags: Flag[] = [];
   if (!input.liquid) flags.push("LOW_LIQUIDITY");
   if (input.suspect) flags.push("SUSPECT_PRICE");
+  // A wrapper that barely trades relative to its cap is a low-quality price source.
+  if (input.turnover !== undefined && input.turnover !== null && input.turnover < 0.005) {
+    flags.push("LOW_TURNOVER");
+  }
   return flags;
+}
+
+/** Asset-level flag when the underlying venues are concentrated in one exchange. */
+export function venueConcentrationFlags(venueNames: readonly (string | null)[]): Flag[] {
+  const names = venueNames.filter((name): name is string => Boolean(name));
+  if (names.length < 2) return [];
+  const counts = new Map<string, number>();
+  for (const name of names) counts.set(name, (counts.get(name) ?? 0) + 1);
+  const max = Math.max(...counts.values());
+  return max / names.length >= 0.75 ? ["CONCENTRATED_VENUE"] : [];
 }
 
 /** Unique flags, in a stable display order. */
@@ -50,6 +68,8 @@ export function mergeFlags(...groups: Flag[][]): Flag[] {
   const order: Flag[] = [
     "SUSPECT_PRICE",
     "LOW_LIQUIDITY",
+    "LOW_TURNOVER",
+    "CONCENTRATED_VENUE",
     "STRUCTURAL",
     "SINGLE_WRAPPER",
     "OUTSIDE_SESSION",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { BoardTable, type BoardSort } from "@/components/BoardTable";
+import { ExportBoard } from "@/components/ExportBoard";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
 import { StatCard } from "@/components/StatCard";
@@ -134,6 +135,10 @@ export default async function BoardPage({
         </p>
       </form>
 
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="nb-kicker text-neutral-600">{rows.length} rows</p>
+        <ExportBoard rows={rows} />
+      </div>
       <BoardTable rows={rows} sort={sort} assetType={assetType} />
       <DisclaimerBanner />
     </section>

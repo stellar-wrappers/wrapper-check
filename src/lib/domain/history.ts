@@ -27,6 +27,24 @@ function utcDay(iso: string): string {
  * A day is only emitted when at least two tokens report a price that day, so a
  * one-token day never produces a misleading zero spread.
  */
+/** One (t, spreadBps) sample for days where a spread could be computed. */
+export interface SpreadSample {
+  t: string;
+  spreadBps: number;
+}
+
+/**
+ * Collapse a divergence series into the days that actually carry a spread, so the
+ * board's core metric has a clean time series (follow-up #2).
+ */
+export function spreadSeries(points: DivergencePoint[]): SpreadSample[] {
+  return points
+    .filter((point): point is DivergencePoint & { spreadBps: number } =>
+      point.spreadBps !== null && Number.isFinite(point.spreadBps),
+    )
+    .map((point) => ({ t: point.t, spreadBps: point.spreadBps }));
+}
+
 export function divergenceSeries(series: TokenSeries[]): DivergencePoint[] {
   const byDay = new Map<string, Map<number, number>>();
 

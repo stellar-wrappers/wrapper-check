@@ -7,12 +7,14 @@
 
 import { DISPERSION_CONFIG } from "@/lib/config";
 import { getLastGood, setLastGood } from "@/lib/cache/lastgood";
+import { recordBoardSource } from "@/lib/cache/metrics";
 import { readSnapshot } from "@/lib/cache/snapshot";
 import { singleflight } from "@/lib/cache/singleflight";
 import { CmcError, describeError } from "@/lib/cmc/errors";
 import { getRwaInfo, getRwaMap, getRwaQuotesLatest } from "@/lib/cmc/endpoints";
 import { toRwaAsset, toUnderlyingVenues, toWrapperTokens } from "@/lib/cmc/mappers";
 import { computeDispersion, totalMarketCapUsd } from "@/lib/domain/dispersion";
+import { mergeFlags, venueConcentrationFlags } from "@/lib/domain/flags";
 import type { BoardRow, ServiceResult } from "@/lib/domain/types";
 import { buildFreshness } from "@/lib/services/freshness";
 
@@ -28,13 +30,15 @@ export async function getBoard(): Promise<ServiceResult<BoardRow[]>> {
   const now = new Date().toISOString();
 
   try {
-    const rows = await singleflight(LAST_GOOD_KEY, loadBoardFromCmc);
+    const rawRows = await singleflight(LAST_GOOD_KEY, loadBoardFromCmc);
+    const rows = enrichVenueFlags(rawRows);
     // A valid-but-empty response is not a usable board. Degrade instead of
     // overwriting last-good with an empty array that would blank later requests.
     if (rows.length === 0) {
       throw new CmcError("bad_payload", "CMC returned an empty board");
     }
     setLastGood<LastGoodBoard>(LAST_GOOD_KEY, { rows, fetchedAt: now });
+    recordBoardSource("live");
     return { data: rows, freshness: buildFreshness({ source: "live", asOf: now, now }) };
   } catch (error) {
     console.warn(`[board] CMC unavailable: ${describeError(error)}`);
@@ -42,15 +46,17 @@ export async function getBoard(): Promise<ServiceResult<BoardRow[]>> {
 
   const cached = getLastGood<LastGoodBoard>(LAST_GOOD_KEY);
   if (cached) {
+    recordBoardSource("cache");
     return {
-      data: cached.rows,
+      data: enrichVenueFlags(cached.rows),
       freshness: buildFreshness({ source: "cache", asOf: cached.fetchedAt, now }),
     };
   }
 
   const snapshot = await readSnapshot();
+  recordBoardSource("snapshot");
   return {
-    data: snapshot.board,
+    data: enrichVenueFlags(snapshot.board),
     freshness: buildFreshness({
       source: "snapshot",
       asOf: snapshot.builtAt,
@@ -58,6 +64,21 @@ export async function getBoard(): Promise<ServiceResult<BoardRow[]>> {
       sample: snapshot.sample,
     }),
   };
+}
+
+/** Add the venue-concentration quality flag to each row's asset flags. */
+function enrichVenueFlags(rows: BoardRow[]): BoardRow[] {
+  return rows.map((row) => {
+    const extra = venueConcentrationFlags((row.venues ?? []).map((venue) => venue.name));
+    if (extra.length === 0) return row;
+    return {
+      ...row,
+      snapshot: {
+        ...row.snapshot,
+        assetFlags: mergeFlags(row.snapshot.assetFlags, extra),
+      },
+    };
+  });
 }
 
 async function loadBoardFromCmc(): Promise<BoardRow[]> {

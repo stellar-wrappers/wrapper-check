@@ -119,6 +119,24 @@ export default async function EvidencePage() {
       </div>
 
       <div className="space-y-3">
+        <h2 className="text-2xl">Cache and data-source (per instance)</h2>
+        <div className="border-[3px] border-ink bg-white p-4 shadow-[8px_8px_0_#111]">
+          <ul className="flex flex-wrap gap-3 text-xs font-bold">
+            <li>live: {evidence.metrics.boardLive}</li>
+            <li>cache: {evidence.metrics.boardCache}</li>
+            <li>snapshot: {evidence.metrics.boardSnapshot}</li>
+            <li>upstream calls: {evidence.metrics.upstreamCalls}</li>
+            {evidence.metrics.lastSnapshotServeAt ? (
+              <li>last snapshot serve: {formatUtc(evidence.metrics.lastSnapshotServeAt)}</li>
+            ) : null}
+          </ul>
+          <p className="mt-2 text-xs text-neutral-600">
+            Per-instance counters; see <code className="font-mono">/api/v1/metrics</code>.
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-3">
         <h2 className="text-2xl">What a real call looks like</h2>
         <p className="max-w-3xl text-sm">
           The key is read from the server environment and sent as a request header. It never
