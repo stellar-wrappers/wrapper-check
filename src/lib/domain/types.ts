@@ -149,4 +149,6 @@ export interface DispersionConfig {
   /** Fraction, e.g. 0.1 for 10%. */
   suspectThreshold: number;
   staleAfterSeconds: number;
+  /** Wrapper turnover below this is flagged LOW_TURNOVER. */
+  lowTurnoverThreshold: number;
 }

@@ -5,7 +5,7 @@
  * the page for an upstream failure; `freshness.source` says what was served.
  */
 
-import { DISPERSION_CONFIG } from "@/lib/config";
+import { DISPERSION_CONFIG, VENUE_CONCENTRATION_THRESHOLD } from "@/lib/config";
 import { getLastGood, setLastGood } from "@/lib/cache/lastgood";
 import { recordBoardSource } from "@/lib/cache/metrics";
 import { readSnapshot } from "@/lib/cache/snapshot";
@@ -69,7 +69,10 @@ export async function getBoard(): Promise<ServiceResult<BoardRow[]>> {
 /** Add the venue-concentration quality flag to each row's asset flags. */
 function enrichVenueFlags(rows: BoardRow[]): BoardRow[] {
   return rows.map((row) => {
-    const extra = venueConcentrationFlags((row.venues ?? []).map((venue) => venue.name));
+    const extra = venueConcentrationFlags(
+      (row.venues ?? []).map((venue) => venue.name),
+      VENUE_CONCENTRATION_THRESHOLD,
+    );
     if (extra.length === 0) return row;
     return {
       ...row,

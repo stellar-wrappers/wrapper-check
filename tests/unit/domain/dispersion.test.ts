@@ -7,6 +7,7 @@ const config: DispersionConfig = {
   minVolumeUsd: 10_000,
   suspectThreshold: 0.1,
   staleAfterSeconds: 900,
+  lowTurnoverThreshold: 0.005,
 };
 
 const asOf = "2026-12-04T15:00:00.000Z";

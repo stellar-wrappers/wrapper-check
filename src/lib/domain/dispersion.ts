@@ -92,7 +92,7 @@ export function computeDispersion(
       turnover,
       included: counts,
       flags: mergeFlags(
-        tokenFlags({ suspect, liquid, turnover }),
+        tokenFlags({ suspect, liquid, turnover }, config),
         structural,
         stale,
         session,

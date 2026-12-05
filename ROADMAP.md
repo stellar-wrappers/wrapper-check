@@ -248,8 +248,9 @@ make wrapper dispersion trustworthy and useful.
 
 1. **Post-9 Dec Basic-tier canary** (critical, low effort): prepared via `scripts/canary.ts` and
    `.github/workflows/canary.yml`; execution waits on the 9 Dec reversion.
-2. **Cross-wrapper spread history** (high, medium): done — `spreadSeries()` helper in
-   `src/lib/domain/history.ts` plus tests; the asset chart already plots it.
+2. **Cross-wrapper spread history** (high, medium): partial — the asset chart plots the
+   divergence series directly; the redundant `spreadSeries()` helper was removed as dead code
+   (it had no production caller).
 3. **Watchlist and threshold alerts** (high, high): partial — client-side watchlist at `/watchlist`
    with localStorage and per-asset toggle; no accounts or push delivery.
 4. **Underlying reference benchmark** (high, blocked): blocked — no underlying price in CMC and
@@ -330,6 +331,7 @@ make wrapper dispersion trustworthy and useful.
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
 | 2026-12-05 | Carried out the follow-ups: generated the ElevenLabs voiceover MP3 (fixed quoted env values and an invalid voice id), added liquidity/turnover and venue-concentration flags, a spread-history helper, CSV/JSON board export, a client-side watchlist, an OpenAPI endpoint, per-instance cache metrics, a Basic-tier canary script/workflow, reduced-motion and a skip link. Marked the blocked underlying-benchmark item as blocked. | R-11.3 | 0 |
+| 2026-12-05 | Reviewed the follow-up commit with fresh eyes and simplified: removed dead code (`spreadSeries`, `recordUpstreamCall`, `upstreamCalls` metric), removed the pointless busy state in `ExportBoard`, typed the watchlist API response, moved the `LOW_TURNOVER` and `CONCENTRATED_VENUE` thresholds into config, fixed the canary's non-existent `/assets` route, and pinned the canary workflow actions. Lint, typecheck, 106 tests, build all green. | R-11.3 | 0 |
 | 2026-12-05 | Final submission consistency pass: removed the stale commit hash, corrected the board refresh cost to 2 credits (`info` + `quotes/latest`), fixed both X variants to fit 280 weighted characters with real URLs, verified every packet link (DoraHacks returns 200 with a browser UA), confirmed the video at 77.2s / 1280×720 / 9.2 MiB, added the ElevenLabs narration script plus `pnpm voiceover` generator, and recorded ten ranked, unstarted follow-up candidates. The MP3 is pending a key | R-10.5, R-12.2 | 0 |
 | 2026-12-05 | Recorded a captioned 77.2s demo at `docs/submission/wrapper-check-demo.webm` (live landing, board, GOLD detail, evidence, method, plus a key-removed snapshot run), added `docs/SUBMISSION.md` with video script, X copy and BUIDL fields, deployed `d32ffa9` to production, and verified live data, statuses, CSP/security headers and the 404. X posting and BUIDL submission are the only remaining user actions | R-10.5, R-10.6, R-10.7, R-12.2 | 0 |
 | 2026-12-05 | Fixed the launch review findings: landing 5-minute revalidation, empty-env handling, HTTPS-only CMC base URL with redirect rejection, 429 no-retry, empty-board fallback, API/asset rate floor in `src/proxy.ts`, external URL allowlist, snapshot Zod validation and scoped tracing, security headers/CSP, CI SHA pinning and least privilege, pre-commit output, e2e network-failure fidelity, accurate `/evidence` endpoints, and Dependabot. Verified lint, typecheck, 106 tests, production build, and 6 Playwright tests | R-12.1 | 0 |

@@ -5,13 +5,17 @@ import Link from "next/link";
 
 import { WatchToggle } from "@/components/WatchToggle";
 
-
 export const dynamic = "force-dynamic";
 
 interface Entry {
   slug: string;
   symbol: string;
   thresholdBps: number;
+}
+
+interface BoardApiRow {
+  slug: string;
+  spreadBps: number | null;
 }
 
 export default function WatchlistPage() {
@@ -33,10 +37,11 @@ export default function WatchlistPage() {
     async function load() {
       const res = await fetch("/api/v1/board", { cache: "no-store" });
       if (!res.ok) return;
-      const data = (await res.json()) as { assets?: Array<Record<string, unknown>> };
-      const list = (data.assets ?? []) as Array<Record<string, unknown>>;
+      const data = (await res.json()) as { assets?: BoardApiRow[] };
       const map: Record<string, number | null> = {};
-      for (const row of list) map[String(row.slug)] = (row.spreadBps as number | null) ?? null;
+      for (const row of data.assets ?? []) {
+        map[row.slug] = row.spreadBps;
+      }
       if (!cancelled) setSpreads(map);
     }
     load();

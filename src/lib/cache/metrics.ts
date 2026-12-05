@@ -9,7 +9,6 @@ export interface CacheMetrics {
   boardLive: number;
   boardCache: number;
   boardSnapshot: number;
-  upstreamCalls: number;
   lastSnapshotServeAt: string | null;
 }
 
@@ -17,7 +16,6 @@ const metrics: CacheMetrics = {
   boardLive: 0,
   boardCache: 0,
   boardSnapshot: 0,
-  upstreamCalls: 0,
   lastSnapshotServeAt: null,
 };
 
@@ -30,10 +28,6 @@ export function recordBoardSource(source: "live" | "cache" | "snapshot"): void {
   }
 }
 
-export function recordUpstreamCall(count = 1): void {
-  metrics.upstreamCalls += count;
-}
-
 export function getMetrics(): CacheMetrics {
   return { ...metrics };
 }
@@ -42,6 +36,5 @@ export function resetMetrics(): void {
   metrics.boardLive = 0;
   metrics.boardCache = 0;
   metrics.boardSnapshot = 0;
-  metrics.upstreamCalls = 0;
   metrics.lastSnapshotServeAt = null;
 }

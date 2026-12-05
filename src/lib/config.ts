@@ -19,6 +19,12 @@ export const STALE_AFTER_SECONDS = 900;
 /** Fewer included wrappers than this means no reference price and no spread. */
 export const MIN_INCLUDED_WRAPPERS = 2;
 
+/** Wrapper turnover below this (24h volume / market cap) is flagged LOW_TURNOVER. */
+export const LOW_TURNOVER_THRESHOLD = 0.005;
+
+/** Share of listed underlying venues on one exchange that counts as CONCENTRATED_VENUE. */
+export const VENUE_CONCENTRATION_THRESHOLD = 0.75;
+
 /** Exchanges we can reason about for US session hours. Anything else is UNKNOWN_SESSION. */
 export const US_EXCHANGES: readonly string[] = [
   "NASDAQ",
@@ -62,6 +68,7 @@ export const DISPERSION_CONFIG: DispersionConfig = {
   minVolumeUsd: MIN_VOLUME_USD,
   suspectThreshold: SUSPECT_THRESHOLD,
   staleAfterSeconds: STALE_AFTER_SECONDS,
+  lowTurnoverThreshold: LOW_TURNOVER_THRESHOLD,
 };
 
 /** Board sort keys exposed in the URL. */

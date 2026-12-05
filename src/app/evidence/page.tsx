@@ -125,7 +125,6 @@ export default async function EvidencePage() {
             <li>live: {evidence.metrics.boardLive}</li>
             <li>cache: {evidence.metrics.boardCache}</li>
             <li>snapshot: {evidence.metrics.boardSnapshot}</li>
-            <li>upstream calls: {evidence.metrics.upstreamCalls}</li>
             {evidence.metrics.lastSnapshotServeAt ? (
               <li>last snapshot serve: {formatUtc(evidence.metrics.lastSnapshotServeAt)}</li>
             ) : null}
