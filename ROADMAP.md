@@ -344,6 +344,7 @@ make wrapper dispersion trustworthy and useful.
 ## 6. Changelog (newest first)
 
 | Date | Change | Tasks | Credits used |
+| 2026-12-07 | Stellar Drips Wave prep: added `src/lib/stellar/client.ts` (read-only Horizon client, server-only, redacted errors, retry) and `src/lib/stellar/links.ts` (explorer deep links) plus unit tests; landed Stellar asset-identity library (Soroban SEP-41/57, retry, batch, links) and venue-context library. | H1, T2 | 0 |
 |---|---|---|---|
 | 2026-12-07 | Submitted the DoraHacks BUIDL (<https://dorahacks.io/build/53624>) with the demo video and X post URLs; added Demo video / X post / BUIDL links to the site footer so the live site links to all three. | R-10.7 | 0 |
 | 2026-12-07 | Replaced the `[VIDEO_URL]` and `[X_POST_URL]` placeholders in `docs/SUBMISSION.md` with the live YouTube demo (<https://www.youtube.com/watch?v=c4iQbC8Q-Hk>) and X post (<https://x.com/wag_mii/status/2130005383288910232>); kept `[BUIDL_URL]` until the BUIDL is submitted. Mirrored both links in README and ROADMAP (R-10.5, R-10.6). | R-10.5, R-10.6 | 0 |
