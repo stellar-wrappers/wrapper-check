@@ -12,17 +12,17 @@ Status: code, narrated video and packet ready; the X post and the BUIDL submissi
 | Public repository | <https://github.com/wagmiiii/wrapper-check> (latest `main`) |
 | Live demo | <https://wrapper-check.vercel.app> on live CMC data |
 | Demo recording (silent) | `docs/submission/wrapper-check-demo.webm` — 77.2s, 1280×720, 9.2 MiB, silent, captioned |
-| Demo recording (narrated) | `docs/submission/wrapper-check-demo-narrated.webm` — 77.2s, 1280×720, 10.2 MiB, VP9 + Opus. **Upload this one.** |
+| Demo video (**upload this**) | `docs/submission/wrapper-check-demo.mp4` — 77.2s, 1280×720, 2.6 MiB, H.264 High@4.0 + AAC stereo, faststart |
+| Demo recording (WebM archive) | `docs/submission/wrapper-check-demo-narrated.webm` — same cut as VP9 + Opus, 10.2 MiB |
 | Voiceover | Eight per-shot clips in `docs/submission/voiceover/`, assembled as `wrapper-check-voiceover-timed.mp3` (77.2s). ElevenLabs, voice George |
 | X post | Copy ready below; **needs your X account** |
 | BUIDL form | Fields ready below; **needs your DoraHacks session** |
 
 ## What I need from you
 
-1. **Upload the demo video.** The file is in the repo at
-   `docs/submission/wrapper-check-demo-narrated.webm`. Upload it to YouTube as **Unlisted** (or
-   Public) and keep the link. DoraHacks can use that link even if it only accepts URLs. If it
-   accepts a direct upload, upload the WebM there too.
+1. **Upload the demo video.** The file is `docs/submission/wrapper-check-demo.mp4` — MP4 so it works
+   anywhere (DoraHacks does not take WebM). Upload it to YouTube as **Unlisted** (or Public) and keep
+   the link; if the BUIDL form takes a direct upload, use the same MP4.
 2. **Post on X.** Use the copy below, attach the video or put the video link in the post, and keep
    the post URL. Do not post the version with `[BUIDL_URL]` until that URL exists.
 3. **Submit the BUIDL.** Use the field copy below, pick **Real World Assets**, paste the X post URL,
@@ -69,8 +69,25 @@ placements:
 | degraded | 7.8s | 1:07 | 1:07–1:17 |
 
 Every clip finishes inside its own window, so narration covers the whole 77s with a beat of silence
-between sections. Changing a section means editing its `text` in the JSON and re-running the
-generator plus the mux; keep each section under its window length.
+between sections. Changing a section means editing its `text` in the JSON, re-running the generator,
+re-applying the level match below, and re-running the mux; keep each section under its window length.
+
+**Levels and joins:** each clip is normalised with two-pass `loudnorm` to −16 LUFS with a −1.5 dBTP
+ceiling, then given a 40 ms fade-out so a join cannot pop. Before mastering the clips spanned
+−22.5 to −23.8 dB mean; afterwards −16.5 to −17.1 (0.6 dB apart). Use `linear=true` so the duration
+is unchanged.
+
+```bash
+for f in voiceover/*.mp3; do
+  dur=$("$FF/ffprobe" -v error -show_entries format=duration -of default=nw=1:nk=1 "$f")
+  echo "$FF/ffmpeg -i \"$f\" -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -f null -"
+  # feed measured_I / measured_TP / measured_LRA / measured_thresh / offset back in:
+  st=$(awk "BEGIN{printf \"%.3f\", $dur-0.04}")
+  "$FF/ffmpeg" -y -i "$f" -af \
+    "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=…:measured_TP=…:measured_LRA=…:measured_thresh=…:offset=…:linear=true,afade=t=out:st=$st:d=0.04" \
+    -ar 44100 -ac 1 -c:a libmp3lame -b:a 128k "$f.norm.mp3" && mv "$f.norm.mp3" "$f"
+done
+```
 
 **Requirements for the mux (no sudo, no system install):** a static ffmpeg build.
 
@@ -103,8 +120,15 @@ with `[0:a]`…`[7:a]` and `-map "[a]" -c:a libmp3lame -b:a 128k -ar 44100 -ac 1
 Do not use `-shortest` with `apad` here: with stream copy it never terminates. The explicit
 `-t 77.24` is what bounds the file.
 
-`pnpm voiceover` still produces the older single-read MP3 (`wrapper-check-voiceover.mp3`, 49.8s);
-the demo uses the sectioned path above.
+`pnpm voiceover` still renders a single continuous read of `voiceover.txt` if you ever want one; the
+demo uses the sectioned path above. The MP4 is the same cut encoded for upload:
+
+```bash
+"$FF/ffmpeg" -y -i wrapper-check-demo.webm $INPUTS -filter_complex "$FILTER" \
+  -map 0:v:0 -map "[a]" -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
+  -profile:v high -level 4.0 -r 25 -c:a aac -b:a 128k -ar 48000 -ac 2 \
+  -movflags +faststart -t 77.24 wrapper-check-demo.mp4
+```
 
 | Time | What is on screen |
 |---|---|
