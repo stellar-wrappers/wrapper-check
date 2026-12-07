@@ -9,14 +9,20 @@ import { getBoard } from "@/lib/services/board";
 
 export async function getIssuers(): Promise<ServiceResult<IssuerScore[]>> {
   const board = await getBoard();
-  const scores = scoreIssuers(
-    board.data.map((row) => ({
-      asset: row.asset,
-      tokens: row.snapshot.wrappers.map((wrapper) => wrapper.token),
-    })),
-  );
+  const scores = scoreIssuers(issuerInputs(board.data));
 
   return { data: scores, freshness: board.freshness };
+}
+
+/** Board rows to issuer inputs, carrying which wrappers are flagged. */
+function issuerInputs(rows: Awaited<ReturnType<typeof getBoard>>["data"]) {
+  return rows.map((row) => ({
+    asset: row.asset,
+    tokens: row.snapshot.wrappers.map((wrapper) => wrapper.token),
+    flaggedCryptoIds: row.snapshot.wrappers
+      .filter((wrapper) => wrapper.flags.length > 0)
+      .map((wrapper) => wrapper.token.cryptoId),
+  }));
 }
 
 /** One issuer plus the assets it wraps, derived from the same board dataset. */
@@ -24,12 +30,7 @@ export async function getIssuer(
   issuerId: string,
 ): Promise<ServiceResult<IssuerView> | null> {
   const board = await getBoard();
-  const scores = scoreIssuers(
-    board.data.map((row) => ({
-      asset: row.asset,
-      tokens: row.snapshot.wrappers.map((wrapper) => wrapper.token),
-    })),
-  );
+  const scores = scoreIssuers(issuerInputs(board.data));
   const score = scores.find((entry) => entry.issuerId === issuerId);
   if (!score) return null;
 

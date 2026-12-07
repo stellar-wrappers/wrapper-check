@@ -9,6 +9,17 @@
 import { computeSpreadBps } from "@/lib/domain/dispersion";
 import type { DivergencePoint } from "@/lib/domain/types";
 
+/**
+ * Days whose spread was at or above a threshold. Persistence is what separates a
+ * signal from a single instant: a 50 bps gap that held for 20 of 30 days is a
+ * different observation from one that appeared this morning.
+ */
+export function daysAboveSpread(points: DivergencePoint[], thresholdBps: number): number {
+  return points.filter(
+    (point) => point.spreadBps !== null && point.spreadBps >= thresholdBps,
+  ).length;
+}
+
 export interface TokenSeries {
   cryptoId: number;
   /** Sparse, ascending. Missing days are absent, not zero. */

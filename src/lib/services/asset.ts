@@ -11,11 +11,12 @@ import {
   DIVERGENCE_CACHE_SECONDS,
   DIVERGENCE_WINDOW_DAYS,
   MAX_DIVERGENCE_TOKENS,
+  PERSISTENCE_THRESHOLDS,
 } from "@/lib/config";
 import { getLastGood, lastGoodAgeSeconds, setLastGood } from "@/lib/cache/lastgood";
 import { singleflight } from "@/lib/cache/singleflight";
 import { cryptoHistoryPoints, getCryptoHistorical } from "@/lib/cmc/endpoints";
-import { divergenceSeries, type TokenSeries } from "@/lib/domain/history";
+import { daysAboveSpread, divergenceSeries, type TokenSeries } from "@/lib/domain/history";
 import type {
   DispersionSnapshot,
   DivergencePoint,
@@ -40,6 +41,8 @@ export interface DivergenceView {
   skipped: string[];
   from: string;
   to: string;
+  /** How often the spread held above each threshold over the window. */
+  persistence: { days: number; above: { thresholdBps: number; days: number }[] };
 }
 
 /** Look up one asset by slug (or numeric rwa_id) from the board dataset. */
@@ -147,5 +150,12 @@ async function loadDivergence(asset: AssetView): Promise<DivergenceView | null> 
     skipped: skipped.sort(),
     from: timeStart,
     to: timeEnd,
+    persistence: {
+      days: points.length,
+      above: PERSISTENCE_THRESHOLDS.map((thresholdBps) => ({
+        thresholdBps,
+        days: daysAboveSpread(points, thresholdBps),
+      })),
+    },
   };
 }

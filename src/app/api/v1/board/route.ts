@@ -19,6 +19,9 @@ export async function GET() {
         assetType: row.asset.assetType,
         wrapperCount: row.wrapperCount,
         totalTokenizedMarketCapUsd: row.totalTokenizedMarketCapUsd,
+        // Per-asset provenance: each asset is updated by CMC independently, so a
+        // single top-level asOf would overstate the freshness of some rows.
+        asOf: row.snapshot.asOf,
         referencePriceUsd: row.snapshot.referencePriceUsd,
         spreadBps: row.snapshot.spreadBps,
         flags: row.snapshot.assetFlags,

@@ -16,7 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       security-events: write # upload the SARIF results
-      id-token: write # publish results for the public badge
       contents: read
       actions: read
 
@@ -31,7 +30,10 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: true
+          # Publishing to the public Scorecard endpoint failed on every run with
+          # "error connecting to results-receiver", turning main red. The SARIF
+          # upload below still records the result; see the badge in README.
+          publish_results: false
 
       - name: Upload SARIF artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

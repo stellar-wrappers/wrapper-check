@@ -90,6 +90,12 @@ export default async function IssuersPage() {
                       {formatRatio(issuer.shareOfTotalMarketCap)}
                     </dd>
                   </div>
+                  <div>
+                    <dt className="nb-label text-[9px]">flagged</dt>
+                    <dd className="font-mono text-sm">
+                      {issuer.flaggedTokenCount}/{issuer.tokenCount}
+                    </dd>
+                  </div>
                 </dl>
               </li>
             ))}
@@ -105,6 +111,7 @@ export default async function IssuersPage() {
                 <th scope="col">Assets</th>
                 <th scope="col">Tokenized mcap</th>
                 <th scope="col">Share</th>
+                <th scope="col">Flagged</th>
               </tr>
             </thead>
             <tbody>
@@ -123,6 +130,9 @@ export default async function IssuersPage() {
                   <td className="num">{issuer.assetsCovered}</td>
                   <td className="num">{formatUsdCompact(issuer.totalTokenizedMarketCapUsd)}</td>
                   <td className="num font-bold">{formatRatio(issuer.shareOfTotalMarketCap)}</td>
+                  <td className="num">
+                    {issuer.flaggedTokenCount}/{issuer.tokenCount}
+                  </td>
                 </tr>
               ))}
               </tbody>

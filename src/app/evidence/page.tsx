@@ -101,8 +101,26 @@ export default async function EvidencePage() {
           <p className="text-sm">
             <span className="font-mono text-lg font-bold">{evidence.credits.total}</span> credits
             across {evidence.credits.requests} upstream request(s) in this process. Per-instance
-            counters; the authoritative usage lives in the CMC account.
+            counters, reset on cold start.
           </p>
+          {evidence.usage ? (
+            <p className="mt-2 text-sm">
+              Account this month:{" "}
+              <span className="font-mono font-bold">
+                {evidence.usage.creditsUsedThisMonth ?? "?"}
+              </span>
+              {evidence.usage.planCreditLimitMonthly !== null
+                ? ` of ${evidence.usage.planCreditLimitMonthly}`
+                : ""}{" "}
+              credits used
+              {evidence.usage.resetsAt ? `, resetting ${formatUtc(evidence.usage.resetsAt)}` : ""}.
+              Read once an hour from <code className="font-mono">/v1/key/info</code>.
+            </p>
+          ) : (
+            <p className="mt-2 text-sm text-neutral-600">
+              Account usage unavailable: no key configured, or the plan endpoint did not answer.
+            </p>
+          )}
           {Object.keys(evidence.credits.byOperation).length > 0 ? (
             <ul className="mt-3 flex flex-wrap gap-2">
               {Object.entries(evidence.credits.byOperation).map(([operation, credits]) => (

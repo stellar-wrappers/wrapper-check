@@ -135,6 +135,13 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
               points={divergence.data.points}
               tokens={divergence.data.tokens}
             />
+            <p className="border-2 border-ink bg-white px-2 py-1 text-xs font-bold">
+              Persistence over {divergence.data.persistence.days} days:{" "}
+              {divergence.data.persistence.above
+                .map((entry) => `≥${entry.thresholdBps} bps on ${entry.days} days`)
+                .join(" · ")}
+              . A spread that held is a different observation from one that appeared today.
+            </p>
             {divergence.data.skipped.length > 0 ? (
               <p className="border-2 border-ink bg-paper px-2 py-1 text-xs font-bold">
                 Not charted (history unavailable or too sparse):{" "}

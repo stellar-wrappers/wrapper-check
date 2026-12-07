@@ -46,7 +46,14 @@ export function proxy(request: NextRequest) {
   if (!key) return NextResponse.next();
 
   const result = checkRateLimit(`${bucket}:${key}`, limit, WINDOW_MS);
-  if (result.allowed) return NextResponse.next();
+  if (result.allowed) {
+    const response = NextResponse.next();
+    // Tell clients where they stand instead of letting them discover it at 429.
+    response.headers.set("ratelimit-limit", String(limit));
+    response.headers.set("ratelimit-remaining", String(result.remaining));
+    response.headers.set("ratelimit-reset", String(result.retryAfterSeconds));
+    return response;
+  }
 
   return new NextResponse(
     isApi ? JSON.stringify({ error: "rate_limited" }) : "Too many requests",

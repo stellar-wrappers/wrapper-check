@@ -1,7 +1,7 @@
 # wrapper-check
 
 [![CI](https://github.com/wagmiiii/wrapper-check/actions/workflows/ci.yml/badge.svg)](https://github.com/wagmiiii/wrapper-check/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/wagmiiii/wrapper-check/badge)](https://scorecard.dev/viewer/?uri=github.com/wagmiiii/wrapper-check)
+[![Scorecard](https://github.com/wagmiiii/wrapper-check/actions/workflows/scorecard.yml/badge.svg)](https://github.com/wagmiiii/wrapper-check/actions/workflows/scorecard.yml)
 
 Wrapper Check compares the tokenized **wrappers** of the same real-world asset — NVDAX vs
 NVDAon, PAXG vs XAUt — using CoinMarketCap Pro API data. It reports **dispersion between
@@ -18,8 +18,8 @@ Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
 > is down or the key is missing, and `pnpm seed:sample` refuses to overwrite real data. Remaining
 > work: [`ROADMAP.md`](ROADMAP.md).
 >
-> Demo recording: [`docs/submission/wrapper-check-demo.webm`](docs/submission/wrapper-check-demo.webm)
-> (77.2s, 1280×720, captioned, silent). Submission packet:
+> Demo video: [`docs/submission/wrapper-check-demo.mp4`](docs/submission/wrapper-check-demo.mp4)
+> (77.2s, 1280×720, narrated, captioned). Submission packet:
 > [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## Run locally
@@ -63,6 +63,28 @@ npx vercel deploy --prod
 The key is stored as a Vercel secret and never reaches the browser bundle. Without it the app
 still builds and serves the committed snapshot, labelled `Snapshot fallback`.
 
+**Pushes to `main` deploy automatically.** The Vercel project is connected to this GitHub repo, so
+a merge is the deploy; there is no manual step. `.github/workflows/canary.yml` probes production
+every six hours and fails when the deployed commit is behind `main`
+(`/api/v1/version`), when the board is empty, or when a public route 404s.
+
+Production environment variables:
+
+| Name | Value | Why |
+|---|---|---|
+| `CMC_PRO_API_KEY` | CMC Pro key | Server-only; never in the client bundle |
+| `CACHE_TTL_MULTIPLIER` | `12` after 2026-12-09 | Stretches every upstream TTL once the key reverts to Basic, so judge traffic cannot exhaust credits |
+
+```bash
+npx vercel env add CACHE_TTL_MULTIPLIER production   # 12
+npx vercel deploy --prod
+```
+
+After 9 Dec 2026 the hackathon key reverts to Basic. Without `CACHE_TTL_MULTIPLIER` the board
+re-requests quotes every five minutes; with it, roughly every hour. The fallback chain is unchanged,
+and the Basic plan's real limits stay unverified (ARCHITECTURE section 11, A7), so the safe setting
+is the one that spends least.
+
 API budget on the hackathon Startup key: 450,000 credits/month, 600 requests/minute. A full
 board refresh is 2 credits (map is free); see ARCHITECTURE section 8.
 
@@ -77,8 +99,10 @@ over to `/board`, which is the data view.
 | `/board` | Dispersion board (FR-1): sortable, filterable, mobile card list |
 | `/assets/[slug]` | One asset: wrapper comparison, venues, 90-day divergence chart |
 | `/issuers`, `/issuers/[id]` | Issuer rollups (FR-6) |
+| `/watchlist` | Browser-only watchlist with threshold alerts (no account, no server state) |
 | `/methodology`, `/evidence` | Formulas and thresholds; endpoints, credits and freshness |
 | `/api/v1/board`, `/api/v1/assets/[slug]` | Read-only JSON API (FR-8) |
+| `/api/v1/thresholds`, `/api/v1/version` | Machine-readable thresholds; the deployed commit |
 
 ## Rules the code follows
 

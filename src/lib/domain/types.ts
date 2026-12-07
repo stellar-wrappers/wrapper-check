@@ -91,6 +91,8 @@ export interface IssuerScore {
   issuerId: string;
   name: string;
   tokenCount: number;
+  /** Wrappers from this issuer carrying at least one quality flag. */
+  flaggedTokenCount: number;
   totalTokenizedMarketCapUsd: number;
   /** 0..1 */
   shareOfTotalMarketCap: number;

@@ -2,22 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 
+/** Absolute base so shared links resolve the card image instead of a relative path. */
+const SITE_URL = "https://wrapper-check.vercel.app";
+const SOCIAL_DESCRIPTION =
+  "One real-world asset, several tokenized wrappers. Compare prices and measure the spread.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Wrapper Check", template: "%s" },
   description:
     "Compare the tokenized wrappers of the same real-world asset using CoinMarketCap API data.",
   openGraph: {
     title: "Wrapper Check",
-    description:
-      "One real-world asset, several tokenized wrappers. Compare prices and measure the spread.",
+    description: SOCIAL_DESCRIPTION,
     type: "website",
     siteName: "Wrapper Check",
+    images: [
+      { url: "/og.png", width: 1200, height: 630, alt: "Wrapper Check: one asset, many wrappers, one spread" },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Wrapper Check",
-    description:
-      "One real-world asset, several tokenized wrappers. Compare prices and measure the spread.",
+    description: SOCIAL_DESCRIPTION,
+    images: ["/og.png"],
   },
 };
 

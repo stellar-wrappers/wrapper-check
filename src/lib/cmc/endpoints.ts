@@ -206,3 +206,11 @@ export function cryptoHistoryPoints(
 export async function getKeyInfo(): Promise<KeyInfoResponse> {
   return getParsed("/v1/key/info", {}, keyInfoResponseSchema, "key_info", 0);
 }
+
+/**
+ * Plan and usage for `/evidence`, cached for an hour so a page view costs at
+ * most one credit per hour per cache window instead of one per request.
+ */
+export async function getKeyInfoCached(): Promise<KeyInfoResponse> {
+  return getParsed("/v1/key/info", {}, keyInfoResponseSchema, "key_info", 60 * 60);
+}

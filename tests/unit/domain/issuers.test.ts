@@ -70,4 +70,28 @@ describe("scoreIssuers", () => {
     const scores = scoreIssuers([{ asset: asset(1), tokens: [token("aaa", null, 1)] }]);
     expect(scores[0].shareOfTotalMarketCap).toBe(0);
   });
+
+  it("counts flagged wrappers per issuer without changing the totals", () => {
+    const scores = scoreIssuers([
+      {
+        asset: asset(1),
+        tokens: [token("aaa", 100, 1), token("aaa", 100, 2), token("bbb", 100, 3)],
+        flaggedCryptoIds: [2, 3],
+      },
+    ]);
+
+    expect(scores.find((entry) => entry.issuerId === "aaa")).toMatchObject({
+      tokenCount: 2,
+      flaggedTokenCount: 1,
+    });
+    expect(scores.find((entry) => entry.issuerId === "bbb")).toMatchObject({
+      tokenCount: 1,
+      flaggedTokenCount: 1,
+    });
+  });
+
+  it("reports zero flagged wrappers when nothing is flagged", () => {
+    const scores = scoreIssuers([{ asset: asset(1), tokens: [token("aaa", 100, 1)] }]);
+    expect(scores[0].flaggedTokenCount).toBe(0);
+  });
 });

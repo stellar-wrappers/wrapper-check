@@ -26,7 +26,7 @@ const spec = {
   openapi: "3.1.0",
   info: {
     title: "Wrapper Check API",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Read-only JSON API over the Wrapper Check dispersion board. Data sourced from CoinMarketCap.",
   },
@@ -37,8 +37,9 @@ const spec = {
     "/api/v1/board": {
       get: {
         summary: "Dispersion board rows",
+        description: "Every asset with two or more wrappers, largest tokenized market cap first.",
         responses: {
-          "200": { description: "Board rows with freshness" },
+          "200": { description: "Board rows with freshness and a per-asset asOf" },
           "429": rateLimited,
         },
       },
@@ -59,6 +60,19 @@ const spec = {
           },
           "429": rateLimited,
         },
+      },
+    },
+    "/api/v1/thresholds": {
+      get: {
+        summary: "The thresholds behind every flag",
+        responses: { "200": { description: "Eligibility, quality and history thresholds" } },
+      },
+    },
+    "/api/v1/version": {
+      get: {
+        summary: "The deployed commit",
+        description: "Used by the canary to detect a deployment that is behind main.",
+        responses: { "200": { description: "Commit SHA, ref and environment" } },
       },
     },
   },

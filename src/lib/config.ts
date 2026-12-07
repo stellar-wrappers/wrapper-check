@@ -31,6 +31,9 @@ export const LAST_GOOD_MAX_AGE_SECONDS = 6 * 60 * 60;
 /** How long an assembled divergence series is reused per asset slug. */
 export const DIVERGENCE_CACHE_SECONDS = 6 * 60 * 60;
 
+/** Spread thresholds shown as persistence on an asset page (days held above). */
+export const PERSISTENCE_THRESHOLDS: readonly number[] = [25, 50];
+
 /** Exchanges we can reason about for US session hours. Anything else is UNKNOWN_SESSION. */
 export const US_EXCHANGES: readonly string[] = [
   "NASDAQ",

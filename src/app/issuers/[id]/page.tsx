@@ -55,6 +55,11 @@ export default async function IssuerPage({ params }: { params: Promise<{ id: str
           value={formatUsdCompact(score.totalTokenizedMarketCapUsd)}
         />
         <StatCard label="Share of shown market" value={formatRatio(score.shareOfTotalMarketCap)} />
+        <StatCard
+          label="Flagged wrappers"
+          value={`${score.flaggedTokenCount} / ${score.tokenCount}`}
+          note="thin, suspect, stale or concentrated"
+        />
       </div>
 
       <div className="space-y-3">

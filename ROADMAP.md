@@ -37,7 +37,7 @@ The repo is 100% ready when ALL of these are true:
 | 9 | Alerts (P2) | 0 / 3 | Cut |
 | 10 | Docs and hackathon submission | 6 / 9 | In progress (video is recorded and narrated; X post and BUIDL form are user actions) |
 | 11 | Post-submission | 0 / 4 | Not started |
-| 12 | Launch review remediation | 2 / 3 | Code fixes and audit fixes done; submission assets in progress |
+| 12 | Launch review remediation | 3 / 4 | Code fixes, audit fixes and post-audit gaps done; submission assets in progress |
 
 Update this table whenever task statuses change.
 
@@ -250,6 +250,11 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
   - Decision: F-7 is a partial fix. A per-request nonce requires dynamic rendering, which would undo the CDN caching that keeps CMC credits down (F-3, F-4, F-15). With no HTML-injection sink in the app, hardening the policy and keeping `'unsafe-inline'` is the lower-risk trade. Revisit if a nonce-compatible Next release allows it on ISR routes.
   - Decision: F-6 resolved by deletion rather than gating. The counters remain on `/evidence`; a public, uncacheable endpoint that advertises degradation was not worth a token scheme.
 
+- [x] **R-12.4 (P0)** Closed the post-audit gaps found on 2026-12-07: `/api/v1/version` plus a canary that fails on a deployment behind `main`, an empty board, a missing route or a missing CSP; `/api/v1/thresholds`; per-asset `asOf` in the board API; spread persistence on asset pages; issuer flagged-wrapper counts; real account credit usage on `/evidence` from a cached `/v1/key/info`; browser notifications for the watchlist; `RateLimit-*` headers; a stale-fallback warning past 48h; an OG card at `public/og.png`; a Scorecard workflow that no longer depends on the external results receiver; README documentation of `CACHE_TTL_MULTIPLIER` and Git-integration deploys.
+  - Snapshot refreshed from live data: 80 assets, 78 with venues, `builtAt` 2026-12-07, and it now carries `LOW_TURNOVER` — the flag the pre-F-1 schema would have rejected, which confirms the fallback fix was load-bearing.
+  - Decision: persistence is computed on the asset page from history already fetched, not baked into the snapshot. Baking it would have meant one v3 call per token for 453 wrappers before judging; the lazy path costs nothing.
+  - Decision: Scorecard now uploads SARIF but does not publish to the external results receiver, which failed on every run with "error connecting". The README badge is the workflow status instead, so it always reflects reality.
+
 ## Follow-up candidates (status updated 2026-12-05)
 
 None of these is part of the current submission. Value is judged against the product's core job:
@@ -339,6 +344,7 @@ make wrapper dispersion trustworthy and useful.
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-07 | Closed the post-audit gaps: deploy-drift detection (`/api/v1/version` + semantic canary), `/api/v1/thresholds`, per-asset `asOf`, spread persistence, issuer flagged counts, account credit usage, watchlist notifications, rate-limit headers, stale-fallback warning, OG card, green Scorecard, README operations docs, and a refreshed snapshot. On the deploy side, Vercel was never connected to Git — production was four commits behind — so the project was linked and `CACHE_TTL_MULTIPLIER=12` set for production. | R-12.4 | ~3 |
 | 2026-12-07 | Level-matched the eight voiceover clips with two-pass `loudnorm` to −16 LUFS / −1.5 dBTP (spread went from 1.3 dB by mean to 0.6 dB, durations unchanged via `linear=true`) and added a 40 ms fade-out per clip so the joins cannot pop. Re-muxed the WebM and encoded `wrapper-check-demo.mp4` (H.264 High@4.0, 1280×720, 25 fps, AAC 48 kHz stereo, `+faststart`, 2.6 MiB, 77.24s, `moov` before `mdat`). Removed the stale single-read MP3. | R-10.5 | 0 |
 | 2026-12-07 | Re-timed the voiceover to run the full 77s: rewrote the narration as eight per-shot sections sized to their windows, added `scripts/generate-voiceover-sections.ts` and `pnpm voiceover:sections`, generated the clips, and placed each at its shot start with `adelay` + `amix`. The muxed `wrapper-check-demo-narrated.webm` now carries narration across the whole runtime (77.248s) with an audio-only assembly at `wrapper-check-voiceover-timed.mp3`. Verified per-section loudness: speech at 1/7/26/43/52/70s, silence in the gaps and tail. | R-10.5 | 0 |
 | 2026-12-07 | Pushed `11cd8f1` (the 18 audit fixes) to `main`. Muxed the ElevenLabs MP3 over the silent demo with a static ffmpeg 7.0.2 build (no system install): `wrapper-check-demo-narrated.webm`, 77.248s, VP9 copied untouched, Opus mono. The single read was 49.8s against 77.2s of picture, which the per-shot regeneration above later fixed. | R-10.5 | 0 |

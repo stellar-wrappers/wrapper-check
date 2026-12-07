@@ -19,6 +19,9 @@ export function FreshnessBadge({ freshness }: { freshness: Freshness }) {
       <div className="space-y-0.5 px-2 py-1.5 font-mono text-[10px] leading-tight">
         <p>as of {formatUtc(freshness.asOf)}</p>
         <p className="text-neutral-600">{formatAge(freshness.ageSeconds)}</p>
+        {freshness.source === "snapshot" && freshness.ageSeconds > 48 * 60 * 60 ? (
+          <p className="font-bold text-hot">stale fallback, not current market data</p>
+        ) : null}
       </div>
     </div>
   );

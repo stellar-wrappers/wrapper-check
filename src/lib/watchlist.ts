@@ -11,6 +11,9 @@ import { z } from "zod";
 
 export const WATCHLIST_KEY = "wrapper-check:watchlist";
 export const MAX_WATCHLIST_ENTRIES = 100;
+export const NOTIFIED_KEY = "wrapper-check:notified";
+/** One notification per asset per six hours, so a hovering spread cannot spam. */
+export const NOTIFY_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
 const watchEntrySchema = z.object({
   slug: z.string().regex(/^[a-z0-9_-]{1,80}$/i),
@@ -39,6 +42,31 @@ export function readWatchlist(): WatchEntry[] {
     return parseWatchlist(JSON.parse(localStorage.getItem(WATCHLIST_KEY) ?? "[]"));
   } catch {
     return [];
+  }
+}
+
+/** Last-notified timestamps, keyed by slug. Unvalidated entries are dropped. */
+export function readNotified(): Record<string, number> {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(NOTIFIED_KEY) ?? "{}");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+
+    const out: Record<string, number> = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === "number" && Number.isFinite(value)) out[key] = value;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/** Persist the notification timestamps; storage failures are not fatal. */
+export function writeNotified(map: Record<string, number>): void {
+  try {
+    localStorage.setItem(NOTIFIED_KEY, JSON.stringify(map));
+  } catch {
+    // Storage disabled or full: alerts are a convenience, not app state.
   }
 }
 
