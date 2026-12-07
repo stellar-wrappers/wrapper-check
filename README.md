@@ -17,6 +17,10 @@ Maintained under the `stellar-wrappers` organization. Primary data source is the
 > is down or the key is missing, and `pnpm seed:sample` refuses to overwrite real data. Remaining
 > work: [`ROADMAP.md`](ROADMAP.md).
 
+## Usage
+
+Visit `/` for the landing page and `/board` for the dispersion board. Asset detail, issuers, methodology and evidence are linked from the nav.
+
 ## Run locally
 
 ```bash
