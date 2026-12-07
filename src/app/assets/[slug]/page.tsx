@@ -13,6 +13,8 @@ import { WrapperTable } from "@/components/WrapperTable";
 import { formatBps, formatUsdCompact, formatUsdPrice } from "@/lib/format";
 import { SOCIAL_IMAGES } from "@/lib/metadata";
 import { getAssetBySlug, getAssetDivergence } from "@/lib/services/asset";
+import { getStellarIdentityForWrappers } from "@/lib/services/stellar";
+import { StellarIdentity } from "@/components/StellarIdentity";
 
 export async function generateMetadata({
   params,
@@ -40,11 +42,16 @@ export async function generateMetadata({
 
 export default async function AssetPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [result, divergence] = await Promise.all([getAssetBySlug(slug), getAssetDivergence(slug)]);
+  const result = await getAssetBySlug(slug);
   if (!result) notFound();
 
   const { asset, snapshot, wrapperCount, totalTokenizedMarketCapUsd, venues } = result.data;
   const included = snapshot.wrappers.filter((wrapper) => wrapper.included);
+
+  const [divergence, stellar] = await Promise.all([
+    getAssetDivergence(slug),
+    getStellarIdentityForWrappers(snapshot.wrappers),
+  ]);
 
   return (
     <section className="space-y-8">
@@ -165,6 +172,8 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
           </p>
         )}
       </div>
+
+      <StellarIdentity entries={stellar} />
 
       <DisclaimerBanner />
     </section>
