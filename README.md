@@ -1,5 +1,7 @@
 # wrapper-check
 
+> Stellar copy — maintained under the `stellar-wrappers` organization. Compares tokenized wrappers of the same real-world asset using CoinMarketCap Pro API data, enriched with Stellar asset identity and venue context.
+
 [![CI](https://github.com/wagmiiii/wrapper-check/actions/workflows/ci.yml/badge.svg)](https://github.com/wagmiiii/wrapper-check/actions/workflows/ci.yml)
 [![Scorecard](https://github.com/wagmiiii/wrapper-check/actions/workflows/scorecard.yml/badge.svg)](https://github.com/wagmiiii/wrapper-check/actions/workflows/scorecard.yml)
 
@@ -10,7 +12,7 @@ wrappers**, not arbitrage and not a premium to the underlying asset.
 Built for the **Build with CMC: API Hackathon Round 2**, track: **Real World Assets**.
 Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
 
-> Status: **live at [wrapper-check.vercel.app](https://wrapper-check.vercel.app)** on live CMC data.
+> Status: Stellar-focused fork of Wrapper Check. Primary data source remains the CoinMarketCap Pro API; Stellar enrichment (asset identity, venue context) is additive and degrade-graceful.
 > A landing page at `/` introduces the idea and hands over to the board at `/board`. Board, asset
 > detail (with a 90-day per-token divergence chart), issuer pages, methodology, evidence and the
 > read-only JSON API render from `/v5/real-world-assets/*` plus
