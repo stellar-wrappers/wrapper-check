@@ -2,29 +2,20 @@
 
 > Stellar copy — maintained under the `stellar-wrappers` organization. Compares tokenized wrappers of the same real-world asset using CoinMarketCap Pro API data, enriched with Stellar asset identity and venue context.
 
-[![CI](https://github.com/wagmiiii/wrapper-check/actions/workflows/ci.yml/badge.svg)](https://github.com/wagmiiii/wrapper-check/actions/workflows/ci.yml)
-[![Scorecard](https://github.com/wagmiiii/wrapper-check/actions/workflows/scorecard.yml/badge.svg)](https://github.com/wagmiiii/wrapper-check/actions/workflows/scorecard.yml)
+[![CI](https://github.com/stellar-wrappers/wrapper-check/actions/workflows/ci.yml/badge.svg)](https://github.com/stellar-wrappers/wrapper-check/actions/workflows/ci.yml)
 
 Wrapper Check compares the tokenized **wrappers** of the same real-world asset — NVDAX vs
 NVDAon, PAXG vs XAUt — using CoinMarketCap Pro API data. It reports **dispersion between
 wrappers**, not arbitrage and not a premium to the underlying asset.
 
-Built for the **Build with CMC: API Hackathon Round 2**, track: **Real World Assets**.
-Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
+Maintained under the `stellar-wrappers` organization. Primary data source is the CoinMarketCap Pro API; Stellar enrichment (asset identity, venue context) is additive and degrade-graceful.
 
-> Status: Stellar-focused fork of Wrapper Check. Primary data source remains the CoinMarketCap Pro API; Stellar enrichment (asset identity, venue context) is additive and degrade-graceful.
 > A landing page at `/` introduces the idea and hands over to the board at `/board`. Board, asset
 > detail (with a 90-day per-token divergence chart), issuer pages, methodology, evidence and the
 > read-only JSON API render from `/v5/real-world-assets/*` plus
 > `/v3/cryptocurrency/quotes/historical`. A committed snapshot (80 assets) is the fallback when CMC
 > is down or the key is missing, and `pnpm seed:sample` refuses to overwrite real data. Remaining
 > work: [`ROADMAP.md`](ROADMAP.md).
->
-> Demo video: [`docs/submission/wrapper-check-demo.mp4`](docs/submission/wrapper-check-demo.mp4)
-> (77.2s, 1280×720, narrated, captioned). YouTube (Unlisted):
-> <https://www.youtube.com/watch?v=c4iQbC8Q-Hk>. X post:
-> <https://x.com/wag_mii/status/2130005383288910232>. Submission packet:
-> [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## Run locally
 
@@ -90,13 +81,7 @@ npx vercel env add CACHE_TTL_MULTIPLIER production   # 12
 npx vercel deploy --prod
 ```
 
-After 9 Dec 2026 the hackathon key reverts to Basic. Without `CACHE_TTL_MULTIPLIER` the board
-re-requests quotes every five minutes; with it, roughly every hour. The fallback chain is unchanged,
-and the Basic plan's real limits stay unverified (ARCHITECTURE section 11, A7), so the safe setting
-is the one that spends least.
-
-API budget on the hackathon Startup key: 450,000 credits/month, 600 requests/minute. A full
-board refresh is 2 credits (map is free); see ARCHITECTURE section 8.
+A full board refresh is 2 credits (map is free); see ARCHITECTURE section 8.
 
 ## Routes
 
@@ -141,8 +126,7 @@ page calls them.
 See [`docs/project_structure.md`](docs/project_structure.md). Docs index:
 [`docs/PRD.md`](docs/PRD.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
 [`docs/ARCHITECTURE_ESSENTIALS.md`](docs/ARCHITECTURE_ESSENTIALS.md),
-[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), [`docs/API_FEEDBACK.md`](docs/API_FEEDBACK.md),
-[`docs/SUBMISSION.md`](docs/SUBMISSION.md).
+[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), [`docs/API_FEEDBACK.md`](docs/API_FEEDBACK.md).
 
 ## Disclaimer
 

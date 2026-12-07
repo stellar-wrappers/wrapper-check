@@ -21,3 +21,8 @@ test-results/
 /.open-next/
 /.wrangler/
 .vercel
+
+# Stellar / wasm
+target/
+*.wasm
+build/

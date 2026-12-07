@@ -28,7 +28,7 @@ wrapper-check/
 │   ├── ARCHITECTURE.md            # Full design, data models, metrics, assumptions
 │   ├── ARCHITECTURE_ESSENTIALS.md # Outline of critical decisions (agents read this first)
 │   ├── project_structure.md       # This file
-│   ├── HACKATHON.md               # Captured hackathon brief: tracks, rubric, dates, rules, required submissions
+
 │   ├── METHODOLOGY.md             # Public explanation of metrics and limits (mirrors /methodology)
 │   ├── API_FEEDBACK.md            # Where the CMC API helped or got in the way (hackathon requirement)
 │   ├── SUBMISSION.md              # Hackathon packet: video script, X copy, BUIDL fields
