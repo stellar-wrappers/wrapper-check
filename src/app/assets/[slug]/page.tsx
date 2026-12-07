@@ -11,6 +11,7 @@ import { UnderlyingVenues } from "@/components/UnderlyingVenues";
 import { WatchToggle } from "@/components/WatchToggle";
 import { WrapperTable } from "@/components/WrapperTable";
 import { formatBps, formatUsdCompact, formatUsdPrice } from "@/lib/format";
+import { SOCIAL_IMAGES } from "@/lib/metadata";
 import { getAssetBySlug, getAssetDivergence } from "@/lib/services/asset";
 
 export async function generateMetadata({
@@ -31,8 +32,9 @@ export async function generateMetadata({
       description,
       type: "article",
       siteName: "Wrapper Check",
+      images: SOCIAL_IMAGES,
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   };
 }
 

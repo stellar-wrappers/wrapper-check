@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { FreshnessBadge, SampleDataNotice } from "@/components/FreshnessBadge";
 import { formatBps, formatUsdCompact } from "@/lib/format";
+import { SOCIAL_IMAGES } from "@/lib/metadata";
 import { getBoard } from "@/lib/services/board";
 
 // Keep the landing proof numbers fresh; it is the page that says "live right now".
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
       "A live board of real-world assets with two or more tokenized wrappers, and the dispersion between them.",
     type: "website",
     siteName: "Wrapper Check",
+    images: SOCIAL_IMAGES,
   },
 };
 
