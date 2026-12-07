@@ -1,0 +1,58 @@
+[
+  {
+    "id": "landing",
+    "shot": "Landing: one asset, many wrappers, one spread",
+    "start": 0,
+    "end": 6,
+    "text": "One real-world asset, several tokenized wrappers, and the spread between them."
+  },
+  {
+    "id": "proof",
+    "shot": "Live proof numbers",
+    "start": 6,
+    "end": 12,
+    "text": "Right now: eighty assets, four hundred and fifty-three wrappers, one widest spread."
+  },
+  {
+    "id": "board",
+    "shot": "Board sorted by spread, flags visible",
+    "start": 12,
+    "end": 22,
+    "text": "Sorted by spread, every wrapper stays visible. Thin volume and suspect prices are flagged and kept out of the reference price."
+  },
+  {
+    "id": "gold",
+    "shot": "GOLD: seven wrappers, reference price, deviations, venues",
+    "start": 22,
+    "end": 32,
+    "text": "Open gold: seven wrappers, one volume-weighted reference price, and each wrapper's deviation in basis points, with the venues CMC lists."
+  },
+  {
+    "id": "history",
+    "shot": "90-day divergence history",
+    "start": 32,
+    "end": 42,
+    "text": "Ninety days of per-token divergence on one daily grid. Gaps stay gaps: the chart never fills a missing day with an invented price."
+  },
+  {
+    "id": "evidence",
+    "shot": "Evidence: endpoints, credits, freshness",
+    "start": 42,
+    "end": 50,
+    "text": "Every number says where it came from: live, cached, or snapshot. The browser never holds the API key."
+  },
+  {
+    "id": "method",
+    "shot": "Method: formulas, thresholds, exclusions",
+    "start": 50,
+    "end": 67,
+    "text": "The method page writes every rule down: the reference price, the spread in basis points, the liquidity floor, the suspect-price threshold, session handling, and what gets excluded. No black box, and no number without its formula."
+  },
+  {
+    "id": "degraded",
+    "shot": "Degraded mode: key removed, snapshot served",
+    "start": 67,
+    "end": 77,
+    "text": "Key removed: the same build serves the committed snapshot and labels the source instead of going blank. That is Wrapper Check."
+  }
+]

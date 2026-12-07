@@ -24,6 +24,7 @@
     "contract-check": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/contract-check.ts",
     "alert-check": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/alert-check.ts",
     "voiceover": "tsx --env-file=.env.local scripts/generate-voiceover.ts",
+    "voiceover:sections": "tsx --env-file=.env.local scripts/generate-voiceover-sections.ts",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {

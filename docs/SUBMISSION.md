@@ -12,17 +12,17 @@ Status: code, narrated video and packet ready; the X post and the BUIDL submissi
 | Public repository | <https://github.com/wagmiiii/wrapper-check> (latest `main`) |
 | Live demo | <https://wrapper-check.vercel.app> on live CMC data |
 | Demo recording (silent) | `docs/submission/wrapper-check-demo.webm` — 77.2s, 1280×720, 9.2 MiB, silent, captioned |
-| Demo recording (narrated) | `docs/submission/wrapper-check-demo-narrated.webm` — 77.2s, 1280×720, 10.0 MiB, VP9 + Opus. **Upload this one.** |
-| Voiceover | `docs/submission/wrapper-check-voiceover.mp3` — 49.8s, ElevenLabs (voice George) |
+| Demo recording (narrated) | `docs/submission/wrapper-check-demo-narrated.webm` — 77.2s, 1280×720, 10.2 MiB, VP9 + Opus. **Upload this one.** |
+| Voiceover | Eight per-shot clips in `docs/submission/voiceover/`, assembled as `wrapper-check-voiceover-timed.mp3` (77.2s). ElevenLabs, voice George |
 | X post | Copy ready below; **needs your X account** |
 | BUIDL form | Fields ready below; **needs your DoraHacks session** |
 
 ## What I need from you
 
 1. **Upload the demo video.** The file is in the repo at
-   `docs/submission/wrapper-check-demo.webm`. Upload it to YouTube as **Unlisted** (or Public) and
-   keep the link. DoraHacks can use that link even if it only accepts URLs. If it accepts a direct
-   upload, upload the WebM there too.
+   `docs/submission/wrapper-check-demo-narrated.webm`. Upload it to YouTube as **Unlisted** (or
+   Public) and keep the link. DoraHacks can use that link even if it only accepts URLs. If it
+   accepts a direct upload, upload the WebM there too.
 2. **Post on X.** Use the copy below, attach the video or put the video link in the post, and keep
    the post URL. Do not post the version with `[BUIDL_URL]` until that URL exists.
 3. **Submit the BUIDL.** Use the field copy below, pick **Real World Assets**, paste the X post URL,
@@ -52,11 +52,25 @@ The silent captioned cut `wrapper-check-demo.webm` is kept as the fallback if au
 The picture is live production until the final degraded-mode shot, which runs the same build locally
 with the key removed.
 
-**Narration timing:** the ElevenLabs read is 49.8s against 77.2s of picture, so the narration ends
-around 0:50 and the method and degraded-mode sections (0:50 to 1:17) play with captions only. That
-is honest but not tight. Two ways to close the gap if you want it tighter: slow the read with
-`rubberband=tempo=0.644` (ffmpeg, pitch-preserving, but a 36% stretch is audible), or re-record the
-walkthrough to the 50s narration. Both need a re-mux; nothing else in the repo changes.
+**Narration is generated per shot, not as one read.** `docs/submission/voiceover-sections.json`
+maps each paragraph to its shot window; `pnpm voiceover:sections` generates one clip per section into
+`docs/submission/voiceover/`, and the mux places each clip at its start time. Measured lengths and
+placements:
+
+| Clip | Length | Placed at | Shot window |
+|---|---|---|---|
+| landing | 4.7s | 0:00 | 0:00–0:06 |
+| proof | 5.4s | 0:06 | 0:06–0:12 |
+| board | 7.5s | 0:12 | 0:12–0:22 |
+| gold | 9.4s | 0:22 | 0:22–0:32 |
+| history | 8.7s | 0:32 | 0:32–0:42 |
+| evidence | 6.9s | 0:42 | 0:42–0:50 |
+| method | 14.1s | 0:50 | 0:50–1:07 |
+| degraded | 7.8s | 1:07 | 1:07–1:17 |
+
+Every clip finishes inside its own window, so narration covers the whole 77s with a beat of silence
+between sections. Changing a section means editing its `text` in the JSON and re-running the
+generator plus the mux; keep each section under its window length.
 
 **Requirements for the mux (no sudo, no system install):** a static ffmpeg build.
 
@@ -65,16 +79,32 @@ mkdir -p /tmp/ffmpeg-static-dl && cd /tmp/ffmpeg-static-dl
 curl -fsSL -o ffmpeg.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
 tar -xf ffmpeg.tar.xz && FF=$(ls -d /tmp/ffmpeg-static-dl/ffmpeg-*-static)
 cd -   # back to docs/submission
-"$FF/ffmpeg" -i wrapper-check-demo.webm -i wrapper-check-voiceover.mp3 \
-  -map 0:v:0 -map 1:a:0 -c:v copy -c:a libopus -b:a 96k -ac 1 -ar 48000 \
-  -af "apad=whole_dur=77.24" -t 77.24 wrapper-check-demo-narrated.webm
+
+INPUTS="-i voiceover/01-landing.mp3 -i voiceover/02-proof.mp3 -i voiceover/03-board.mp3 \
+ -i voiceover/04-gold.mp3 -i voiceover/05-history.mp3 -i voiceover/06-evidence.mp3 \
+ -i voiceover/07-method.mp3 -i voiceover/08-degraded.mp3"
+
+# Video is input 0, so the clips are 1..8 and each is delayed to its shot start (ms).
+FILTER='[1:a]adelay=1:all=1[a1];[2:a]adelay=6000:all=1[a2];[3:a]adelay=12000:all=1[a3];\
+[4:a]adelay=22000:all=1[a4];[5:a]adelay=32000:all=1[a5];[6:a]adelay=42000:all=1[a6];\
+[7:a]adelay=50000:all=1[a7];[8:a]adelay=67000:all=1[a8];\
+[a1][a2][a3][a4][a5][a6][a7][a8]amix=inputs=8:normalize=0:dropout_transition=0:duration=longest,\
+apad=whole_dur=77.24,atrim=0:77.24[a]'
+
+"$FF/ffmpeg" -y -i wrapper-check-demo.webm $INPUTS -filter_complex "$FILTER" \
+  -map 0:v:0 -map "[a]" -c:v copy -c:a libopus -b:a 96k -ar 48000 -ac 1 -t 77.24 \
+  wrapper-check-demo-narrated.webm
 ```
+
+For the audio-only file (input 0 is the first clip, so the indices shift down by one): same filter
+with `[0:a]`…`[7:a]` and `-map "[a]" -c:a libmp3lame -b:a 128k -ar 44100 -ac 1` into
+`wrapper-check-voiceover-timed.mp3`.
 
 Do not use `-shortest` with `apad` here: with stream copy it never terminates. The explicit
 `-t 77.24` is what bounds the file.
 
-To regenerate the narration itself, add `ELEVENLABS_API_KEY` to `.env.local` (never commit it) and
-run `pnpm voiceover`; it reads `docs/submission/voiceover.txt` and rewrites the MP3.
+`pnpm voiceover` still produces the older single-read MP3 (`wrapper-check-voiceover.mp3`, 49.8s);
+the demo uses the sectioned path above.
 
 | Time | What is on screen |
 |---|---|
