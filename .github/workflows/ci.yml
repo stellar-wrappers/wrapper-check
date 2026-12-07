@@ -34,15 +34,7 @@ jobs:
           # Build must succeed without a real key. Never add a secret here.
           CMC_API_KEY: ""
 
-  secret-scan:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@dcedce43c6f43de0b836d1fe38946645c9c638dc # v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+# Secret scanning: gitleaks-action now requires a license for organizations.
+# This repo relies on GitHub's built-in secret scanning (enabled for public repos)
+# plus the verify job above. Re-add a scanner here once a free/org-compatible
+# tool is chosen.
