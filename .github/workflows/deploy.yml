@@ -1,0 +1,85 @@
+name: Deploy
+
+# Production deploy on every push to main.
+#
+# The Vercel Git integration is the preferred path, but it needs the Vercel
+# GitHub app granted on the repository. Until that grant (or a classic token)
+# exists, this workflow logs a notice and skips, so main never goes red for a
+# missing secret.
+#
+# Enable it: create a classic token at https://vercel.com/account/tokens and
+# store it as the repository secret VERCEL_TOKEN. VERCEL_ORG_ID and
+# VERCEL_PROJECT_ID come from repository variables.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Check for a Vercel token
+        id: token
+        env:
+          TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Explain the skip
+        if: steps.token.outputs.present != 'true'
+        run: |
+          echo "VERCEL_TOKEN is not set, so nothing was deployed."
+          echo "Add a classic token from https://vercel.com/account/tokens as the repository secret VERCEL_TOKEN,"
+          echo "or connect Git in the Vercel dashboard (Project -> Settings -> Git)."
+
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        if: steps.token.outputs.present == 'true'
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.token.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        if: steps.token.outputs.present == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Pull production environment
+        if: steps.token.outputs.present == 'true'
+        run: npx --yes vercel@68.7.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build
+        if: steps.token.outputs.present == 'true'
+        run: npx --yes vercel@68.7.0 build --prod --token="$VERCEL_TOKEN"
+        env:
+          # Inlined at build time, so /api/v1/version can name the commit even
+          # when Vercel has no Git metadata for the deployment.
+          NEXT_PUBLIC_COMMIT_SHA: ${{ github.sha }}
+
+      - name: Deploy
+        if: steps.token.outputs.present == 'true'
+        run: npx --yes vercel@68.7.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"

@@ -11,7 +11,10 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const commit = process.env.VERCEL_GIT_COMMIT_SHA ?? "unknown";
+  // Vercel sets the first for Git/CLI deploys; the second is injected by the
+  // Deploy workflow so a build from CI still reports a commit.
+  const commit =
+    process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_COMMIT_SHA ?? "unknown";
 
   return NextResponse.json(
     {
