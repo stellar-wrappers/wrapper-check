@@ -93,9 +93,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p className="font-bold uppercase tracking-wide">
               Informational only · not financial advice
             </p>
-            <p className="font-mono text-neutral-600">
-              Built on CoinMarketCap API data · #BuildwithCMC
-            </p>
+            <nav aria-label="Submission links" className="flex flex-wrap gap-3 font-mono text-neutral-600">
+              <a
+                href="https://www.youtube.com/watch?v=c4iQbC8Q-Hk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[2px] underline-offset-4 hover:text-ink"
+              >
+                Demo video
+              </a>
+              <a
+                href="https://x.com/wag_mii/status/2130005383288910232"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[2px] underline-offset-4 hover:text-ink"
+              >
+                X post
+              </a>
+              <a
+                href="https://dorahacks.io/build/53624"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[2px] underline-offset-4 hover:text-ink"
+              >
+                BUIDL
+              </a>
+              <span>Built on CoinMarketCap API data · #BuildwithCMC</span>
+            </nav>
           </div>
         </footer>
       </body>

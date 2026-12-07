@@ -4,7 +4,7 @@ Last updated: 2026-12-07
 Deadline: **2026-12-09 23:59 UTC** (DoraHacks may display 2026-12-10 00:00)
 DoraHacks: <https://dorahacks.io/hackathon/coinmarketcap-api-202611/detail>
 Track: **Real World Assets**
-Status: code, narrated video and packet ready; the X post and the BUIDL submission are the remaining account actions.
+Status: submitted. Demo on YouTube (https://www.youtube.com/watch?v=c4iQbC8Q-Hk), X post (https://x.com/wag_mii/status/2130005383288910232), BUIDL (https://dorahacks.io/build/53624). Footer links on the live site point to all three.
 
 | Item | State |
 |---|---|
@@ -24,7 +24,7 @@ Status: code, narrated video and packet ready; the X post and the BUIDL submissi
    anywhere (DoraHacks does not take WebM). Upload it to YouTube as **Unlisted** (or Public) and keep
    the link; if the BUIDL form takes a direct upload, use the same MP4.
 2. **Post on X.** Use the copy below, attach the video or put the video link in the post, and keep
-   the post URL. Do not post the version with `[BUIDL_URL]` until that URL exists.
+   the post URL. Do not post the version with `https://dorahacks.io/build/53624` until that URL exists.
 3. **Submit the BUIDL.** Use the field copy below, pick **Real World Assets**, paste the X post URL,
    and submit. If DoraHacks lets you save a draft, do that first so you have a BUIDL URL before the
    final X post.
@@ -47,8 +47,8 @@ DoraHacks asks for an X post, and the X post should link the BUIDL. Use one of t
 
 ## Demo video
 
-Upload `docs/submission/wrapper-check-demo-narrated.webm` (10.0 MiB, 77.2s, 1280×720, VP9 + Opus).
-The silent captioned cut `wrapper-check-demo.webm` is kept as the fallback if audio is not wanted.
+Upload `docs/submission/wrapper-check-demo.mp4` (2.6 MiB, 77.2s, 1280×720, H.264 High@4.0 + AAC stereo, faststart). DoraHacks does not take WebM; use this MP4 for both YouTube and any direct upload.
+The narrated WebM cut `wrapper-check-demo-narrated.webm` (10.2 MiB) is kept as the archive, and the silent captioned cut `wrapper-check-demo.webm` (9.2 MiB) is the fallback if audio is not wanted.
 The picture is live production until the final degraded-mode shot, which runs the same build locally
 with the key removed.
 
@@ -165,8 +165,8 @@ Wrapper Check: every tokenized wrapper of one RWA, with the spread in bps. GOLD:
 @CoinMarketCap #BuildwithCMC (RWA) — CMC's RWA API made a whole-universe board possible.
 
 Live: https://wrapper-check.vercel.app
-Demo: [VIDEO_URL]
-BUIDL: [BUIDL_URL]
+Demo: https://www.youtube.com/watch?v=c4iQbC8Q-Hk
+BUIDL: https://dorahacks.io/build/53624
 ```
 
 If you need an X URL before the BUIDL exists (278 weighted characters with a real video URL):
@@ -177,14 +177,14 @@ Wrapper Check: every tokenized wrapper of one RWA, with the spread in bps. GOLD:
 @CoinMarketCap #BuildwithCMC (RWA) — CMC's RWA API made a whole-universe board possible.
 
 Live: https://wrapper-check.vercel.app
-Demo: [VIDEO_URL]
+Demo: https://www.youtube.com/watch?v=c4iQbC8Q-Hk
 Hackathon: https://dorahacks.io/hackathon/coinmarketcap-api-202611/detail
 ```
 
 Then reply to that post with:
 
 ```text
-BUIDL: [BUIDL_URL]
+BUIDL: https://dorahacks.io/build/53624
 ```
 
 ## BUIDL form copy
@@ -198,10 +198,42 @@ Use these values exactly unless the form has a different field name.
 | Track | `Real World Assets` |
 | GitHub | `https://github.com/wagmiiii/wrapper-check` |
 | Live demo | `https://wrapper-check.vercel.app` |
-| Demo video | `[VIDEO_URL]` |
-| X post | `[X_POST_URL]` |
+| Demo video | `https://www.youtube.com/watch?v=c4iQbC8Q-Hk` |
+| X post | `https://x.com/wag_mii/status/2130005383288910232` |
 | Team size | Solo (adjust if you are submitting as a team) |
 | Built with | `Next.js 16, TypeScript, Tailwind CSS, Vercel, CoinMarketCap Pro API` |
+| CoinMarketCap Message | Paste the combined text from the two sections below ("What the CMC API made possible" and "Where the API got in the way"). Ready-to-paste copy is in the subsection immediately after this table. |
+
+### CoinMarketCap Message (ready to paste)
+
+```text
+What the CMC API made possible:
+One namespace covers the whole RWA universe (map), per-asset metadata (info), and the token-level
+breakdown inside quotes/latest, so wrappers from different issuers can be compared without scraping
+issuer sites or hand-joining symbols. The token-level crypto_id links each wrapper to the v3 crypto
+endpoints, which is how we get per-token history without a second provider. map is free; info and
+quotes/latest each batch 250 ids per credit, so a full board refresh costs 2 credits.
+
+Where the API got in the way:
+- /v5/real-world-assets/market-pairs/list is recommended for the RWA track but returns HTTP 403
+  (error_code "1006", "plan doesn't support this endpoint") on the Startup key.
+- status.error_code is a string ("0") on v5 RWA responses but a number on /v1/key/info.
+- Query parameters are rwa_id / rwa_slug / symbol; sending id returns 4002.
+- RWA results are wrapped in data.rwa_assets[], while v3 keys data by crypto-id string.
+- info.about is an object, not the string the schema suggests.
+- No underlying-asset price is exposed, although the track frames a comparison to the underlying;
+  tradfi_markets gives venue links only.
+- Token records carry no per-token last_updated, so a stale single wrapper cannot be detected directly.
+- RWA aggregate history and v3 token history start their daily periods on different clocks.
+- Historical requests beyond the plan lookback return 403.
+
+What we would ask for:
+1. A plan table that matches the Tracks page: either allow market-pairs on Startup during the
+   event, or stop recommending it there.
+2. Consistent error_code typing (string vs number) across versions.
+3. A per-token last_updated so a stale wrapper can be flagged without asset-level inference.
+4. One result container convention for RWA and v3 endpoints.
+```
 
 ### Short description
 

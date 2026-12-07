@@ -19,7 +19,9 @@ Hackathon brief and rules captured in [`docs/HACKATHON.md`](docs/HACKATHON.md).
 > work: [`ROADMAP.md`](ROADMAP.md).
 >
 > Demo video: [`docs/submission/wrapper-check-demo.mp4`](docs/submission/wrapper-check-demo.mp4)
-> (77.2s, 1280×720, narrated, captioned). Submission packet:
+> (77.2s, 1280×720, narrated, captioned). YouTube (Unlisted):
+> <https://www.youtube.com/watch?v=c4iQbC8Q-Hk>. X post:
+> <https://x.com/wag_mii/status/2130005383288910232>. Submission packet:
 > [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## Run locally

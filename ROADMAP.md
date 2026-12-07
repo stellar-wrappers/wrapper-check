@@ -35,7 +35,7 @@ The repo is 100% ready when ALL of these are true:
 | 7 | Testing and CI | 8 / 8 | Done |
 | 8 | Deployment and resilience | 7 / 7 | Done |
 | 9 | Alerts (P2) | 0 / 3 | Cut |
-| 10 | Docs and hackathon submission | 6 / 9 | In progress (video is recorded and narrated; X post and BUIDL form are user actions) |
+| 10 | Docs and hackathon submission | 9 / 9 | Done (video on YouTube, X post posted, BUIDL submitted; submission links in site footer) |
 | 11 | Post-submission | 0 / 4 | Not started |
 | 12 | Launch review remediation | 3 / 4 | Code fixes, audit fixes and post-audit gaps done; submission assets in progress |
 
@@ -217,15 +217,15 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [x] **R-10.3 (P0)** `docs/API_FEEDBACK.md`: concrete notes (candidate items already known: no underlying-asset price although the RWA track names comparison against the underlying; per-token history needs a second endpoint family; docs example timestamps inconsistent; the Tracks tab recommends `market-pairs` while the docs gate it to Growth+; confirm each against reality before publishing)
 - [x] **R-10.4 (P0)** `docs/evidence/`: timestamped redacted request/response for each endpoint used
 - [~] **R-10.5 (P0)** Screen recording (about 90 seconds): board, asset detail, evidence page, degraded mode
-  - Recorded a captioned 77.2s, 1280×720 silent walkthrough at `docs/submission/wrapper-check-demo.webm`; it covers landing, board, GOLD, venues, history, evidence, method, and the same build with the key removed serving the snapshot. Upload to DoraHacks/YouTube remains a user action.
+  - Recorded a captioned 77.2s, 1280×720 silent walkthrough at `docs/submission/wrapper-check-demo.webm`; it covers landing, board, GOLD, venues, history, evidence, method, and the same build with the key removed serving the snapshot. Uploaded to YouTube (Unlisted): <https://www.youtube.com/watch?v=c4iQbC8Q-Hk>.
   - Narration is generated per shot, not as one read: `docs/submission/voiceover-sections.json` maps eight paragraphs to the shot windows, `pnpm voiceover:sections` writes one clip each to `docs/submission/voiceover/`, and the mux delays each clip to its start time with `adelay` + `amix`. Clip lengths 4.7 / 5.4 / 7.5 / 9.4 / 8.7 / 6.9 / 14.1 / 7.8s sit at 0 / 6 / 12 / 22 / 32 / 42 / 50 / 67s, so every clip ends inside its window and narration covers the full 77s.
   - Clips are level-matched with two-pass `loudnorm` (−16 LUFS, −1.5 dBTP, `linear=true` so timing is unchanged) and each ends with a 40 ms fade-out. Measured spread across clips is 0.6 dB; the tails were already near-silent, so the fade is a safety net at the joins rather than an audible change.
   - Outputs from a static ffmpeg 7.0.2 build (no system install): `wrapper-check-demo.mp4` (H.264 High@4.0, 1280×720, AAC stereo, faststart, 2.6 MiB) is the upload file; `wrapper-check-demo-narrated.webm` (VP9 + Opus, 10.2 MiB) is the archive cut; `wrapper-check-voiceover-timed.mp3` (77.27s) is the audio-only assembly. Verified: 77.240s, 1931 frames, speech at 1 / 7 / 26 / 43 / 52 / 70s, silence in the gaps and tail.
   - Upload to DoraHacks/YouTube remains a user action.
-- [~] **R-10.6 (P0)** X post: DoraHacks link, demo video, `#BuildwithCMC`, positive about CMC API; save post URL
-  - Final and pre-BUIDL copy is in `docs/SUBMISSION.md`; posting needs the user's X account.
-- [~] **R-10.7 (P0)** DoraHacks BUIDL submission: repo URL, demo URL, video, endpoints list, API note, track = Real World Assets, X post URL
-  - Field-by-field copy and the circular-link order are in `docs/SUBMISSION.md`; submission needs the user's DoraHacks session.
+- [x] **R-10.6 (P0)** X post: DoraHacks link, demo video, `#BuildwithCMC`, positive about CMC API; save post URL
+  - Posted: <https://x.com/wag_mii/status/2130005383288910232>. Final and pre-BUIDL copy is in `docs/SUBMISSION.md`.
+- [x] **R-10.7 (P0)** DoraHacks BUIDL submission: repo URL, demo URL, video, endpoints list, API note, track = Real World Assets, X post URL
+  - Submitted: <https://dorahacks.io/build/53624>. X post URL <https://x.com/wag_mii/status/2130005383288910232> and demo video <https://www.youtube.com/watch?v=c4iQbC8Q-Hk> pasted into the form.
 - [x] **R-10.8 (P0)** Final secret scan of full git history; confirm repo is public
   - Full-history scan for the live key returns nothing; no fixture holds a key assignment; CI gitleaks green
 - [x] **R-10.9 (P0)** Final pass on this ROADMAP and ARCHITECTURE.md section 11: every assumption confirmed or broken
@@ -345,6 +345,9 @@ make wrapper dispersion trustworthy and useful.
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-07 | Submitted the DoraHacks BUIDL (<https://dorahacks.io/build/53624>) with the demo video and X post URLs; added Demo video / X post / BUIDL links to the site footer so the live site links to all three. | R-10.7 | 0 |
+| 2026-12-07 | Replaced the `[VIDEO_URL]` and `[X_POST_URL]` placeholders in `docs/SUBMISSION.md` with the live YouTube demo (<https://www.youtube.com/watch?v=c4iQbC8Q-Hk>) and X post (<https://x.com/wag_mii/status/2130005383288910232>); kept `[BUIDL_URL]` until the BUIDL is submitted. Mirrored both links in README and ROADMAP (R-10.5, R-10.6). | R-10.5, R-10.6 | 0 |
+| 2026-12-07 | Fixed `docs/SUBMISSION.md` inconsistencies: upload instruction now names the MP4 (was the narrated WebM), corrected the narrated archive size to 10.2 MiB, and added the required "CoinMarketCap Message" field with ready-to-paste copy. Verified every DoraHacks required field is covered. | R-10.6, R-10.7 | 0 |
 | 2026-12-07 | Replaced the plain black rectangle in the top-left navbar with the horizontal lockup: the 36×36 icon mark beside `WRAPPER/CHECK` inside one bordered box, rendered inline and saved as `public/lockup.svg`. Applied to the live site via the Git integration. | R-10.5 | 0 |
 | 2026-12-07 | Connected the Vercel Git integration in the dashboard after `vercel git connect` was refused for lack of a GitHub app grant. Verified end to end by pushing a commit and confirming Vercel built that commit and `/api/v1/version` reported it. `Deploy` workflow kept as a fallback. | R-12.4 | ~0 |
 | 2026-12-07 | Deployment repaired: production had no Git integration and was four commits behind, so it was deployed at `b63ecbc` and `CACHE_TTL_MULTIPLIER=12` was added to Production. Added `Deploy` workflow (enabled by a `VERCEL_TOKEN` secret, skipped without it), `/api/v1/version`, a semantic canary, `/api/v1/thresholds`, per-asset `asOf`, spread persistence, issuer flagged counts, account credit usage, watchlist notifications, rate-limit headers, stale-fallback warning, OG card and a green Scorecard. | R-12.4 | ~3 |
