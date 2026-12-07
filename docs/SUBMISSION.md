@@ -1,18 +1,19 @@
 # CMC API Hackathon submission packet
 
-Last updated: 2026-12-05
+Last updated: 2026-12-07
 Deadline: **2026-12-09 23:59 UTC** (DoraHacks may display 2026-12-10 00:00)
 DoraHacks: <https://dorahacks.io/hackathon/coinmarketcap-api-202611/detail>
 Track: **Real World Assets**
-Status: code, video and packet ready; the ElevenLabs MP3 and the X/BUIDL account actions are still pending.
+Status: code, narrated video and packet ready; the X post and the BUIDL submission are the remaining account actions.
 
 | Item | State |
 |---|---|
 | DoraHacks registration | Done — you confirmed it on 2026-12-05 |
 | Public repository | <https://github.com/wagmiiii/wrapper-check> (latest `main`) |
 | Live demo | <https://wrapper-check.vercel.app> on live CMC data |
-| Demo recording | `docs/submission/wrapper-check-demo.webm` — 77.2s, 1280×720, 9.2 MiB, silent, captioned |
-| Voiceover | ElevenLabs narration script and `pnpm voiceover` generator ready; MP3 pending `ELEVENLABS_API_KEY` |
+| Demo recording (silent) | `docs/submission/wrapper-check-demo.webm` — 77.2s, 1280×720, 9.2 MiB, silent, captioned |
+| Demo recording (narrated) | `docs/submission/wrapper-check-demo-narrated.webm` — 77.2s, 1280×720, 10.0 MiB, VP9 + Opus. **Upload this one.** |
+| Voiceover | `docs/submission/wrapper-check-voiceover.mp3` — 49.8s, ElevenLabs (voice George) |
 | X post | Copy ready below; **needs your X account** |
 | BUIDL form | Fields ready below; **needs your DoraHacks session** |
 
@@ -46,13 +47,34 @@ DoraHacks asks for an X post, and the X post should link the BUIDL. Use one of t
 
 ## Demo video
 
-File: `docs/submission/wrapper-check-demo.webm` (9.2 MiB, 77.2s, 1280×720, no audio).
-It is captioned, so it works muted. The walkthrough is live production until the final degraded-mode shot, which runs the same build locally with the key removed.
+Upload `docs/submission/wrapper-check-demo-narrated.webm` (10.0 MiB, 77.2s, 1280×720, VP9 + Opus).
+The silent captioned cut `wrapper-check-demo.webm` is kept as the fallback if audio is not wanted.
+The picture is live production until the final degraded-mode shot, which runs the same build locally
+with the key removed.
 
-For the ElevenLabs voiceover, add `ELEVENLABS_API_KEY` to `.env.local` (never commit it) and run
-`pnpm voiceover`. The script reads `docs/submission/voiceover.txt` and writes
-`docs/submission/wrapper-check-voiceover.mp3`. Mux or record that narration over the video before
-uploading; a silent captioned cut is still acceptable if the key is unavailable.
+**Narration timing:** the ElevenLabs read is 49.8s against 77.2s of picture, so the narration ends
+around 0:50 and the method and degraded-mode sections (0:50 to 1:17) play with captions only. That
+is honest but not tight. Two ways to close the gap if you want it tighter: slow the read with
+`rubberband=tempo=0.644` (ffmpeg, pitch-preserving, but a 36% stretch is audible), or re-record the
+walkthrough to the 50s narration. Both need a re-mux; nothing else in the repo changes.
+
+**Requirements for the mux (no sudo, no system install):** a static ffmpeg build.
+
+```bash
+mkdir -p /tmp/ffmpeg-static-dl && cd /tmp/ffmpeg-static-dl
+curl -fsSL -o ffmpeg.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+tar -xf ffmpeg.tar.xz && FF=$(ls -d /tmp/ffmpeg-static-dl/ffmpeg-*-static)
+cd -   # back to docs/submission
+"$FF/ffmpeg" -i wrapper-check-demo.webm -i wrapper-check-voiceover.mp3 \
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a libopus -b:a 96k -ac 1 -ar 48000 \
+  -af "apad=whole_dur=77.24" -t 77.24 wrapper-check-demo-narrated.webm
+```
+
+Do not use `-shortest` with `apad` here: with stream copy it never terminates. The explicit
+`-t 77.24` is what bounds the file.
+
+To regenerate the narration itself, add `ELEVENLABS_API_KEY` to `.env.local` (never commit it) and
+run `pnpm voiceover`; it reads `docs/submission/voiceover.txt` and rewrites the MP3.
 
 | Time | What is on screen |
 |---|---|
