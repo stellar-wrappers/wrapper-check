@@ -63,17 +63,12 @@ npx vercel deploy --prod
 The key is stored as a Vercel secret and never reaches the browser bundle. Without it the app
 still builds and serves the committed snapshot, labelled `Snapshot fallback`.
 
-**Deployment.** `main` is production. Two ways to automate it, in order of preference:
-
-1. **Vercel Git integration (preferred).** Vercel dashboard → Project → Settings → Git → Connect
-   Git Repository, granting the Vercel GitHub app access to `wagmiiii/wrapper-check`.
-   `npx vercel git connect` returns "Failed to connect" until that grant exists; once it does, a
-   push to `main` is the deploy.
-2. **`Deploy` workflow (ready, needs one secret).** `.github/workflows/deploy.yml` builds and ships
-   production on every push to `main` once a classic token from
-   <https://vercel.com/account/tokens> is stored as the repository secret `VERCEL_TOKEN`.
-   `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are already set as repository variables. Until the
-   secret exists the job logs a notice and skips cleanly, so `main` never goes red for it.
+**Deployment.** `main` is production. The Vercel project is connected to this repository, so a
+push to `main` is the deploy; there is no manual step. If the connection is ever removed,
+`.github/workflows/deploy.yml` can take over once a classic token from
+<https://vercel.com/account/tokens> is stored as the repository secret `VERCEL_TOKEN`
+(`VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are already set as repository variables). Until that
+secret exists the workflow logs a notice and skips cleanly, so `main` never goes red for it.
 
 `/api/v1/version` reports the deployed commit. `.github/workflows/canary.yml` probes production
 every six hours and fails when production is behind `main`, the board is empty, a public route
