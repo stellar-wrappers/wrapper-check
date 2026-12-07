@@ -43,11 +43,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <header className="border-b-[4px] border-ink bg-paper">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-4">
-            <Link
-              href="/"
-              className="border-[3px] border-ink bg-ink px-3 py-1.5 font-display text-sm font-black uppercase tracking-[0.08em] text-paper"
-            >
-              Wrapper<span className="text-acid">/</span>Check
+            <Link href="/" className="inline-block leading-none" aria-label="Wrapper Check home">
+              <svg
+                viewBox="0 0 260 44"
+                className="h-9 w-auto"
+                role="img"
+                aria-label="Wrapper Check"
+              >
+                <rect x="4" y="4" width="256" height="40" fill="#000000" />
+                <rect x="0" y="0" width="256" height="40" fill="#000000" />
+                <rect x="2" y="2" width="36" height="36" fill="#E2FF32" />
+                <path d="M15 8H9V28H15V24H13V12H15V8Z" fill="#000000" />
+                <path d="M25 12H31V32H25V28H27V16H25V12Z" fill="#000000" />
+                <rect x="17" y="17" width="6" height="6" fill="#000000" />
+                <text
+                  x="50"
+                  y="26"
+                  fill="#F7F5EE"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+                  fontWeight="800"
+                  fontSize="16"
+                  letterSpacing="1.2"
+                >
+                  WRAPPER<tspan fill="#E2FF32">/</tspan>CHECK
+                </text>
+              </svg>
             </Link>
             <nav aria-label="Main" className="flex flex-wrap gap-2 text-xs font-black uppercase">
               {NAV.map((item) => (
