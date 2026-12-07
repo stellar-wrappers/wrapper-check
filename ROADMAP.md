@@ -3,7 +3,7 @@
 > ## This file MUST be updated on every contribution
 > Any change to code, config, dependencies, tests, or docs must, in the same change: (1) tick or untick the affected task IDs, (2) add newly discovered work as new tasks, (3) record decisions, blockers, and verified or broken assumptions, (4) add a line to the Changelog, (5) bump "Last updated" and the progress table. A change that does not touch this file is incomplete. This rule is repeated in `AGENTS.md`, `CLAUDE.md`, `PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE_ESSENTIALS.md`, and `project_structure.md`.
 
-Last updated: 2026-12-05 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
+Last updated: 2026-12-07 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
 
 Legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked, `[-]` cut. Priority: **P0** must ship, **P1** should ship, **P2** cut first. Every task has an ID (`R-phase.n`) used in commit messages.
 
@@ -37,7 +37,7 @@ The repo is 100% ready when ALL of these are true:
 | 9 | Alerts (P2) | 0 / 3 | Cut |
 | 10 | Docs and hackathon submission | 6 / 9 | In progress (video, X post, BUIDL form are user actions) |
 | 11 | Post-submission | 0 / 4 | Not started |
-| 12 | Launch review remediation | 1 / 2 | Code fixes done; submission assets in progress |
+| 12 | Launch review remediation | 2 / 3 | Code fixes and audit fixes done; submission assets in progress |
 
 Update this table whenever task statuses change.
 
@@ -241,6 +241,12 @@ Goal: turn "Guessing" assumptions into facts, and decide whether the idea surviv
 - [~] **R-12.2 (P0)** Complete the submission packet: demo video/recording and script, X post copy, BUIDL field-by-field copy, and the exact user actions for posting and submitting
   - Packet and captioned video are done; the X post and BUIDL submission remain user actions because they require the user's accounts.
 
+## Phase 12 (continued): pre-launch audit
+
+- [x] **R-12.3 (P0)** Worked through all 18 findings in `docs/reviews/2026-12-07-pre-launch-audit.md` in rank order. F-1 the snapshot flag enum now accepts `LOW_TURNOVER` and `CONCENTRATED_VENUE` (guarded by `satisfies readonly Flag[]` plus a regression test that parses the committed snapshot), F-2 the limiter keys on platform-set addresses and the last proxy hop, F-3 the matcher covers every route that can call `getBoard()`, F-4 the assembled divergence view is cached per slug, F-5 the bucket map drops its window instead of growing, F-6 `/api/v1/metrics` was deleted, F-7 the CSP was hardened (`object-src`, `frame-src`, `worker-src`, `manifest-src`, `upgrade-insecure-requests`) with the nonce deferred because it needs dynamic rendering, F-8 `prepare` installs the hook, F-9 last-good expires after 6h, F-10 unresolvable addresses are not bucketed together, F-11 the canary pins `tsx` on Node 22, F-12 the cut alerts workflow was deleted, F-13 the watchlist is Zod-parsed on read, F-14 one `hasKey()` source of truth, F-15 `/issuers` is ISR at 60s, F-16 the OpenAPI doc documents 404/429, F-17 the snapshot is traced into route bundles, F-18 the trailing `.env*` ignore rule was removed.
+  - Decision: F-7 is a partial fix. A per-request nonce requires dynamic rendering, which would undo the CDN caching that keeps CMC credits down (F-3, F-4, F-15). With no HTML-injection sink in the app, hardening the policy and keeping `'unsafe-inline'` is the lower-risk trade. Revisit if a nonce-compatible Next release allows it on ISR routes.
+  - Decision: F-6 resolved by deletion rather than gating. The counters remain on `/evidence`; a public, uncacheable endpoint that advertises degradation was not worth a token scheme.
+
 ## Follow-up candidates (status updated 2026-12-05)
 
 None of these is part of the current submission. Value is judged against the product's core job:
@@ -261,7 +267,7 @@ make wrapper dispersion trustworthy and useful.
    OG image generation still open.
 7. **Public API contract** (medium, medium): done — `/api/v1/openapi` plus minimal spec.
 8. **Cache and credit observability** (medium, low): done — per-instance counters in
-   `src/lib/cache/metrics.ts`, exposed on `/evidence` and `/api/v1/metrics`.
+   `src/lib/cache/metrics.ts`, exposed on `/evidence` only (the public `/api/v1/metrics` endpoint was later removed as an information leak).
 9. **Issuer/wrapper detail** (medium, medium): partial — CMC exposes no chain/contract fields;
    issuer pages already list tokens and coverage.
 10. **Accessibility and mobile polish** (low-medium, low): partial — reduced-motion and skip link;
@@ -330,6 +336,8 @@ make wrapper dispersion trustworthy and useful.
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-07 | Fixed all 18 pre-launch audit findings in rank order: snapshot flag enum plus a parse regression test, spoof-proof rate-limit key, full route matcher, per-slug divergence caching, bounded bucket map, `/api/v1/metrics` removed, CSP hardened, `prepare` installs the secret hook, last-good expiry, no shared unknown bucket, pinned canary runner, cut alerts workflow deleted, validated watchlist store, single `hasKey()`, `/issuers` ISR, OpenAPI 404/429, snapshot tracing, and the `.gitignore` rule order. F-7 is partial by decision (nonce needs dynamic rendering). | R-12.3 | 0 |
+| 2026-12-07 | Wrote a ranked pre-launch audit at `docs/reviews/2026-12-07-pre-launch-audit.md`: no auth, payments, or server-side user data exist, so the top risks are key custody and abuse of the metered upstream. 18 findings with file:line, impact and one-line fixes, plus the outstanding submission actions and three blocked items. No code changed. | R-12.3 | 0 |
 | 2026-12-05 | Carried out the follow-ups: generated the ElevenLabs voiceover MP3 (fixed quoted env values and an invalid voice id), added liquidity/turnover and venue-concentration flags, a spread-history helper, CSV/JSON board export, a client-side watchlist, an OpenAPI endpoint, per-instance cache metrics, a Basic-tier canary script/workflow, reduced-motion and a skip link. Marked the blocked underlying-benchmark item as blocked. | R-11.3 | 0 |
 | 2026-12-05 | Reviewed the follow-up commit with fresh eyes and simplified: removed dead code (`spreadSeries`, `recordUpstreamCall`, `upstreamCalls` metric), removed the pointless busy state in `ExportBoard`, typed the watchlist API response, moved the `LOW_TURNOVER` and `CONCENTRATED_VENUE` thresholds into config, fixed the canary's non-existent `/assets` route, and pinned the canary workflow actions. Lint, typecheck, 106 tests, build all green. | R-11.3 | 0 |
 | 2026-12-05 | Final submission consistency pass: removed the stale commit hash, corrected the board refresh cost to 2 credits (`info` + `quotes/latest`), fixed both X variants to fit 280 weighted characters with real URLs, verified every packet link (DoraHacks returns 200 with a browser UA), confirmed the video at 77.2s / 1280×720 / 9.2 MiB, added the ElevenLabs narration script plus `pnpm voiceover` generator, and recorded ten ranked, unstarted follow-up candidates. The MP3 is pending a key | R-10.5, R-12.2 | 0 |

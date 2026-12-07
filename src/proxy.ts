@@ -13,12 +13,25 @@ const WINDOW_MS = 60_000;
 const API_LIMIT = 120;
 const PAGE_LIMIT = 240;
 
-function clientKey(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for");
+/**
+ * Resolve the client address, or null when it cannot be established.
+ *
+ * A client-supplied `X-Forwarded-For` is appended to by the platform, so the
+ * leftmost hop is attacker-chosen; keying on it made the limit free to bypass.
+ * Prefer platform values, otherwise the last (proxy-written) hop.
+ */
+function clientKey(request: NextRequest): string | null {
+  const forwardedFor = (header: string) =>
+    request.headers
+      .get(header)
+      ?.split(",")
+      .pop()
+      ?.trim() || null;
+
   return (
-    forwarded?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown"
+    forwardedFor("x-vercel-forwarded-for") ??
+    forwardedFor("x-real-ip") ??
+    forwardedFor("x-forwarded-for")
   );
 }
 
@@ -27,7 +40,12 @@ export function proxy(request: NextRequest) {
   const bucket = isApi ? "api" : "page";
   const limit = isApi ? API_LIMIT : PAGE_LIMIT;
 
-  const result = checkRateLimit(`${bucket}:${clientKey(request)}`, limit, WINDOW_MS);
+  const key = clientKey(request);
+  // No resolvable address means no honest per-client key. Bucketing these under
+  // one shared value would let a single crawler throttle every visitor.
+  if (!key) return NextResponse.next();
+
+  const result = checkRateLimit(`${bucket}:${key}`, limit, WINDOW_MS);
   if (result.allowed) return NextResponse.next();
 
   return new NextResponse(
@@ -43,5 +61,15 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/api/:path*", "/assets/:path*"],
+  // Every route that can trigger a metered CMC call is throttled, not just the
+  // API: `/`, `/board`, `/issuers` and `/evidence` all call `getBoard()`.
+  matcher: [
+    "/",
+    "/board",
+    "/assets/:path*",
+    "/issuers/:path*",
+    "/evidence",
+    "/watchlist",
+    "/api/:path*",
+  ],
 };

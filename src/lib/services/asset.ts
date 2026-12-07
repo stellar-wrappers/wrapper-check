@@ -7,7 +7,12 @@
  * History is on the per-token UTC daily grid, never mixed with RWA aggregates (D5).
  */
 
-import { DIVERGENCE_WINDOW_DAYS, MAX_DIVERGENCE_TOKENS } from "@/lib/config";
+import {
+  DIVERGENCE_CACHE_SECONDS,
+  DIVERGENCE_WINDOW_DAYS,
+  MAX_DIVERGENCE_TOKENS,
+} from "@/lib/config";
+import { getLastGood, lastGoodAgeSeconds, setLastGood } from "@/lib/cache/lastgood";
 import { singleflight } from "@/lib/cache/singleflight";
 import { cryptoHistoryPoints, getCryptoHistorical } from "@/lib/cmc/endpoints";
 import { divergenceSeries, type TokenSeries } from "@/lib/domain/history";
@@ -64,6 +69,10 @@ function isoDay(date: Date): string {
 /**
  * Spread across wrappers over time. Returns null when fewer than two wrappers
  * have history, so the page can hide the chart instead of showing an empty box.
+ *
+ * The assembled view is cached per slug: this is the most expensive request in
+ * the app (one metered call per wrapper), so repeat views of the same asset must
+ * not re-pay it. History is a daily grid, so a six-hour window loses nothing.
  */
 export async function getAssetDivergence(
   slug: string,
@@ -71,7 +80,23 @@ export async function getAssetDivergence(
   const assetResult = await getAssetBySlug(slug);
   if (!assetResult) return null;
 
-  const wrappers = assetResult.data.snapshot.wrappers
+  const cacheKey = `divergence:${slug}`;
+  const age = lastGoodAgeSeconds(cacheKey);
+  if (age !== null && age < DIVERGENCE_CACHE_SECONDS) {
+    const cached = getLastGood<DivergenceView>(cacheKey);
+    if (cached) return { data: cached, freshness: assetResult.freshness };
+  }
+
+  const view = await singleflight(cacheKey, () => loadDivergence(assetResult.data));
+  if (!view) return null;
+
+  setLastGood(cacheKey, view);
+  return { data: view, freshness: assetResult.freshness };
+}
+
+/** One fan-out to per-token history, plus the grid assembly. */
+async function loadDivergence(asset: AssetView): Promise<DivergenceView | null> {
+  const wrappers = asset.snapshot.wrappers
     .filter((wrapper) => wrapper.included)
     .sort((a, b) => (b.token.marketCapUsd ?? 0) - (a.token.marketCapUsd ?? 0))
     .slice(0, MAX_DIVERGENCE_TOKENS);
@@ -114,16 +139,13 @@ export async function getAssetDivergence(
   series.sort((a, b) => a.cryptoId - b.cryptoId);
 
   return {
-    data: {
-      points,
-      tokens: series.map((entry) => ({
-        cryptoId: entry.cryptoId,
-        symbol: entry.symbol ?? String(entry.cryptoId),
-      })),
-      skipped: skipped.sort(),
-      from: timeStart,
-      to: timeEnd,
-    },
-    freshness: assetResult.freshness,
+    points,
+    tokens: series.map((entry) => ({
+      cryptoId: entry.cryptoId,
+      symbol: entry.symbol ?? String(entry.cryptoId),
+    })),
+    skipped: skipped.sort(),
+    from: timeStart,
+    to: timeEnd,
   };
 }

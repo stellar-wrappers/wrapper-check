@@ -15,8 +15,14 @@ import path from "node:path";
 import { z } from "zod";
 
 import { SNAPSHOT_PATH } from "@/lib/config";
+import type { Flag } from "@/lib/domain/types";
 
-const flagSchema = z.enum([
+/**
+ * Every flag the domain can emit. `satisfies` makes the compiler fail when a new
+ * flag is added to `Flag` but not here; otherwise a snapshot rebuild writes a
+ * file this schema rejects, and the last-resort fallback throws on every page.
+ */
+const FLAGS = [
   "OUTSIDE_SESSION",
   "LOW_LIQUIDITY",
   "SUSPECT_PRICE",
@@ -24,7 +30,11 @@ const flagSchema = z.enum([
   "SINGLE_WRAPPER",
   "STALE",
   "UNKNOWN_SESSION",
-]);
+  "LOW_TURNOVER",
+  "CONCENTRATED_VENUE",
+] as const satisfies readonly Flag[];
+
+const flagSchema = z.enum(FLAGS);
 
 const tokenSchema = z.object({
   cryptoId: z.number(),
@@ -86,7 +96,7 @@ const boardRowSchema = z.object({
   venues: z.array(venueSchema).optional(),
 });
 
-const snapshotFileSchema = z.object({
+export const snapshotFileSchema = z.object({
   builtAt: z.string(),
   /** True when this is hand-built sample data rather than a recorded CMC response. */
   sample: z.boolean().optional(),

@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   title: "Issuers · Wrapper Check",
 };
 
-// Data comes from CMC at request time; prerendering would bake in a stale copy.
-export const dynamic = "force-dynamic";
+// Derived from board data, which already revalidates at 60s. ISR keeps judge
+// traffic on the CDN instead of spending an upstream call per view.
+export const revalidate = 60;
 
 export default async function IssuersPage() {
   const { data, freshness } = await getIssuers();

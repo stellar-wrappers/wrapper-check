@@ -8,6 +8,7 @@
 
 import { creditReport } from "@/lib/cmc/credits";
 import { getMetrics } from "@/lib/cache/metrics";
+import { hasKey } from "@/lib/env";
 import type { Freshness } from "@/lib/domain/types";
 import { getBoard } from "@/lib/services/board";
 
@@ -55,7 +56,7 @@ export async function getEvidence(): Promise<EvidenceView> {
   return {
     endpoints: ENDPOINTS_USED,
     credits: creditReport(),
-    keyConfigured: Boolean(process.env.CMC_PRO_API_KEY ?? process.env.CMC_API_KEY),
+    keyConfigured: hasKey(),
     freshness: board.freshness,
     assetsShown: board.data.length,
     wrappersShown: board.data.reduce((sum, row) => sum + row.wrapperCount, 0),

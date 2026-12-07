@@ -130,7 +130,8 @@ export default async function EvidencePage() {
             ) : null}
           </ul>
           <p className="mt-2 text-xs text-neutral-600">
-            Per-instance counters; see <code className="font-mono">/api/v1/metrics</code>.
+            Per-instance counters, reset on cold start. This page is the only place they are
+            exposed.
           </p>
         </div>
       </div>

@@ -23,7 +23,8 @@
     "kill-test": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/kill-test.ts",
     "contract-check": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/contract-check.ts",
     "alert-check": "NODE_OPTIONS=--conditions=react-server tsx --env-file=.env.local scripts/alert-check.ts",
-    "voiceover": "tsx --env-file=.env.local scripts/generate-voiceover.ts"
+    "voiceover": "tsx --env-file=.env.local scripts/generate-voiceover.ts",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "next": "16.5.0",

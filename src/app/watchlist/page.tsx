@@ -4,14 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { WatchToggle } from "@/components/WatchToggle";
+import { readWatchlist, type WatchEntry } from "@/lib/watchlist";
 
 export const dynamic = "force-dynamic";
-
-interface Entry {
-  slug: string;
-  symbol: string;
-  thresholdBps: number;
-}
 
 interface BoardApiRow {
   slug: string;
@@ -19,17 +14,13 @@ interface BoardApiRow {
 }
 
 export default function WatchlistPage() {
-  const [entries, setEntries] = useState<Entry[]>([]);
+  const [entries, setEntries] = useState<WatchEntry[]>([]);
   const [spreads, setSpreads] = useState<Record<string, number | null>>({});
 
   useEffect(() => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem("wrapper-check:watchlist") ?? "[]") as Entry[];
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setEntries(parsed);
-    } catch {
-      setEntries([]);
-    }
+    // Validated on read: localStorage is not a trusted boundary.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEntries(readWatchlist());
   }, []);
 
   useEffect(() => {

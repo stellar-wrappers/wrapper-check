@@ -1,5 +1,5 @@
 const BASE = process.env.CANARY_BASE_URL ?? "https://wrapper-check.vercel.app";
-const ROUTES = ["/", "/board", "/issuers", "/methodology", "/evidence", "/api/v1/board", "/api/v1/metrics"];
+const ROUTES = ["/", "/board", "/issuers", "/methodology", "/evidence", "/api/v1/board", "/api/v1/openapi"];
 
 async function main() {
   let failed = 0;

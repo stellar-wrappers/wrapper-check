@@ -25,6 +25,12 @@ export const LOW_TURNOVER_THRESHOLD = 0.005;
 /** Share of listed underlying venues on one exchange that counts as CONCENTRATED_VENUE. */
 export const VENUE_CONCENTRATION_THRESHOLD = 0.75;
 
+/** How long an in-memory last-good value may be served before falling through. */
+export const LAST_GOOD_MAX_AGE_SECONDS = 6 * 60 * 60;
+
+/** How long an assembled divergence series is reused per asset slug. */
+export const DIVERGENCE_CACHE_SECONDS = 6 * 60 * 60;
+
 /** Exchanges we can reason about for US session hours. Anything else is UNKNOWN_SESSION. */
 export const US_EXCHANGES: readonly string[] = [
   "NASDAQ",

@@ -6,6 +6,7 @@ vi.mock("@/lib/cmc/endpoints", () => ({
   cryptoHistoryPoints: vi.fn(),
 }));
 
+import { resetLastGood } from "@/lib/cache/lastgood";
 import { resetSingleflight } from "@/lib/cache/singleflight";
 import { cryptoHistoryPoints, getCryptoHistorical } from "@/lib/cmc/endpoints";
 import type { BoardRow, WrapperMetrics } from "@/lib/domain/types";
@@ -63,6 +64,8 @@ const twoDays = (base: number) => [
 
 beforeEach(() => {
   vi.resetAllMocks();
+  // The service caches the assembled view per slug, so each case starts cold.
+  resetLastGood();
   resetSingleflight();
   vi.mocked(getBoard).mockResolvedValue({
     data: [boardRow()],

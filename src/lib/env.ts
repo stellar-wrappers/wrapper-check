@@ -63,6 +63,15 @@ export function getEnv(): Env {
   return cached;
 }
 
+/**
+ * Whether a CMC key is configured, using the same alias and empty-string rules
+ * as `getEnv()`. Pages must not read `process.env` directly: two copies of this
+ * rule drift, and `/evidence` then reports the wrong answer.
+ */
+export function hasKey(): boolean {
+  return Boolean(process.env.CMC_PRO_API_KEY || process.env.CMC_API_KEY);
+}
+
 /** For tests: forget the memoised env. */
 export function resetEnvCache(): void {
   cached = null;

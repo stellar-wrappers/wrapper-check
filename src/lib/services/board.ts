@@ -5,8 +5,12 @@
  * the page for an upstream failure; `freshness.source` says what was served.
  */
 
-import { DISPERSION_CONFIG, VENUE_CONCENTRATION_THRESHOLD } from "@/lib/config";
-import { getLastGood, setLastGood } from "@/lib/cache/lastgood";
+import {
+  DISPERSION_CONFIG,
+  LAST_GOOD_MAX_AGE_SECONDS,
+  VENUE_CONCENTRATION_THRESHOLD,
+} from "@/lib/config";
+import { getLastGood, lastGoodAgeSeconds, setLastGood } from "@/lib/cache/lastgood";
 import { recordBoardSource } from "@/lib/cache/metrics";
 import { readSnapshot } from "@/lib/cache/snapshot";
 import { singleflight } from "@/lib/cache/singleflight";
@@ -45,7 +49,10 @@ export async function getBoard(): Promise<ServiceResult<BoardRow[]>> {
   }
 
   const cached = getLastGood<LastGoodBoard>(LAST_GOOD_KEY);
-  if (cached) {
+  const age = lastGoodAgeSeconds(LAST_GOOD_KEY);
+  // Past the window the snapshot is the more honest floor: its `builtAt` is
+  // fixed and shown, instead of a board this instance happened to see hours ago.
+  if (cached && age !== null && age < LAST_GOOD_MAX_AGE_SECONDS) {
     recordBoardSource("cache");
     return {
       data: enrichVenueFlags(cached.rows),
