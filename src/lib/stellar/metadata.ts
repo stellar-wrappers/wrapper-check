@@ -5,6 +5,10 @@ import { z } from "zod";
 import { horizonGet } from "@/lib/stellar/client";
 import { stellarExpertUrl, stellarXUrl, lobstrUrl } from "@/lib/stellar/links";
 
+/** Identity changes rarely; cache the read and keep it off the critical path. */
+const IDENTITY_REVALIDATE_SECONDS = 60 * 60;
+const IDENTITY_TIMEOUT_MS = 2_000;
+
 export interface StellarIdentity {
   code: string;
   issuer: string;
@@ -15,7 +19,6 @@ export interface StellarIdentity {
   authRevocable: boolean;
   authImmutable: boolean;
   clawbackEnabled: boolean;
-  lastModified: string | null;
   links: { expert: string; stellarx: string; lobstr: string };
 }
 
@@ -29,7 +32,6 @@ export interface StellarIdentity {
 const accountSchema = z.object({
   home_domain: z.string().nullish(),
   subentry_count: z.number().int().nonnegative().nullish(),
-  last_modified_time: z.string().nullish(),
   flags: z
     .object({
       auth_required: z.boolean().nullish(),
@@ -64,7 +66,6 @@ export function toStellarIdentity(
     authRevocable: Boolean(flags.auth_revocable),
     authImmutable: Boolean(flags.auth_immutable),
     clawbackEnabled: Boolean(flags.auth_clawback_enabled),
-    lastModified: value.last_modified_time ?? null,
     links: {
       expert: stellarExpertUrl(asset),
       stellarx: stellarXUrl(asset),
@@ -78,7 +79,10 @@ export async function fetchStellarIdentity(
   issuer: string,
 ): Promise<StellarIdentity | null> {
   try {
-    const account = await horizonGet<unknown>(`/accounts/${issuer}`);
+    const account = await horizonGet<unknown>(`/accounts/${issuer}`, {
+      revalidateSeconds: IDENTITY_REVALIDATE_SECONDS,
+      timeoutMs: IDENTITY_TIMEOUT_MS,
+    });
     const identity = toStellarIdentity(code, issuer, account);
     if (!identity) {
       // Public data only: never log headers or keys.

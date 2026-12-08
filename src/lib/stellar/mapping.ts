@@ -11,23 +11,22 @@
  * "unmapped". Verify against Horizon before adding a row:
  *   GET /accounts/{issuer}   (exists, expected home_domain)
  *   GET /assets?asset_code={code}&asset_issuer={issuer}
+ *
+ * The production table is intentionally empty until H1 curation. No entry means
+ * the Stellar panel is not rendered for that asset at all.
  */
 export interface StellarMapping {
   code: string;
   issuer: string; // G... account
 }
 
-export const STELLAR_MAPPING: Readonly<Record<number, StellarMapping>> = {
-  // Sample entry: USDC (CMC 3408) on Stellar, issued by Circle. Verified against
-  // Horizon on 2026-12-07 (home_domain "circle.com", flags include
-  // auth_revocable). Demonstrates the mapped render path end-to-end; RWA wrapper
-  // rows still need H1 curation.
-  3408: {
-    code: "USDC",
-    issuer: "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
-  },
-};
+export type StellarMappingTable = Readonly<Record<number, StellarMapping>>;
 
-export function lookupStellarAsset(cryptoId: number): StellarMapping | null {
-  return STELLAR_MAPPING[cryptoId] ?? null;
+export const STELLAR_MAPPING: StellarMappingTable = {};
+
+export function lookupStellarAsset(
+  cryptoId: number,
+  table: StellarMappingTable = STELLAR_MAPPING,
+): StellarMapping | null {
+  return table[cryptoId] ?? null;
 }

@@ -62,16 +62,28 @@ npx vercel deploy --prod
 The key is stored as a Vercel secret and never reaches the browser bundle. Without it the app
 still builds and serves the committed snapshot, labelled `Snapshot fallback`.
 
-**Deployment.** `main` is production. The Vercel project is connected to this repository, so a
-push to `main` is the deploy; there is no manual step. If the connection is ever removed,
-`.github/workflows/deploy.yml` can take over once a classic token from
-<https://vercel.com/account/tokens> is stored as the repository secret `VERCEL_TOKEN`
-(`VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are already set as repository variables). Until that
-secret exists the workflow logs a notice and skips cleanly, so `main` never goes red for it.
+**Deployment.** `main` is production, but a push here does **not** deploy yet. The Vercel
+project is still connected to the personal mirror (`abercrombie04/wrapper-check`);
+`vercel git connect` for this repository returns 400 because the Vercel GitHub App has no
+access to the `stellar-wrappers` organization. Until that access is granted, use one of:
 
-`/api/v1/version` reports the deployed commit. `.github/workflows/canary.yml` probes production
-every six hours and fails when production is behind `main`, the board is empty, a public route
-404s, or the CSP is missing.
+- grant the Vercel GitHub App access to the org, then run
+  `vercel git connect https://github.com/stellar-wrappers/wrapper-check.git`; or
+- add a classic token from <https://vercel.com/account/tokens> as the repository secret
+  `VERCEL_TOKEN`, with `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository variables, so
+  `.github/workflows/deploy.yml` can deploy.
+
+Without either, `deploy.yml` logs a warning annotation and skips, and production changes only
+when deployed from the CLI:
+
+```bash
+npx vercel deploy --prod -b NEXT_PUBLIC_COMMIT_SHA=$(git rev-parse HEAD)
+```
+
+`/api/v1/version` reports the deployed commit, and `deploy.yml` fails unless production reports
+the SHA it deployed. `.github/workflows/canary.yml` is scheduled every six hours and fails when
+production is behind `main`, the board is empty, a public route 404s, or the CSP is missing;
+confirm it is running with `gh run list --workflow canary.yml`.
 
 Production environment variables:
 

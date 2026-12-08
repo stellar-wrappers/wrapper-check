@@ -46,6 +46,7 @@ export function StellarIdentity({ entries }: { entries: StellarWrapperIdentity[]
                   <p className="font-mono">
                     {entry.identity.authRequired ? "required" : "open"} /{" "}
                     {entry.identity.authRevocable ? "revocable" : "fixed"}
+                    {entry.identity.authImmutable ? " / immutable" : ""}
                   </p>
                 </div>
                 <div>

@@ -18,7 +18,7 @@ describe("toStellarIdentity", () => {
       authRequired: false,
       authRevocable: true,
       authImmutable: false,
-      lastModified: "2026-12-07T14:48:34Z",
+      clawbackEnabled: false,
     });
     expect(identity?.links.expert).toContain(`asset/USDC-${ISSUER}`);
     expect(identity?.links.stellarx).toContain(`markets/USDC:${ISSUER}`);
@@ -32,6 +32,15 @@ describe("toStellarIdentity", () => {
     });
 
     expect(identity?.clawbackEnabled).toBe(true);
+  });
+
+  it("reads the immutable flag", () => {
+    const identity = toStellarIdentity(CODE, ISSUER, {
+      ...capturedAccount,
+      flags: { ...capturedAccount.flags, auth_immutable: true },
+    });
+
+    expect(identity?.authImmutable).toBe(true);
   });
 
   it("ignores the shorter clawback_enabled name Horizon never sends", () => {
@@ -52,7 +61,6 @@ describe("toStellarIdentity", () => {
       authRequired: false,
       authRevocable: false,
       clawbackEnabled: false,
-      lastModified: null,
     });
   });
 

@@ -3,7 +3,7 @@
 > ## This file MUST be updated on every contribution
 > Any change to code, config, dependencies, tests, or docs must, in the same change: (1) tick or untick the affected task IDs, (2) add newly discovered work as new tasks, (3) record decisions, blockers, and verified or broken assumptions, (4) add a line to the Changelog, (5) bump "Last updated" and the progress table. A change that does not touch this file is incomplete. This rule is repeated in `AGENTS.md`, `CLAUDE.md`, `PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE_ESSENTIALS.md`, and `project_structure.md`.
 
-Last updated: 2026-12-07 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
+Last updated: 2026-12-08 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
 
 Legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked, `[-]` cut. Priority: **P0** must ship, **P1** should ship, **P2** cut first. Every task has an ID (`R-phase.n`) used in commit messages.
 
@@ -344,13 +344,14 @@ make wrapper dispersion trustworthy and useful.
 ## 6. Changelog (newest first)
 
 | Date | Change | Tasks | Credits used |
+|---|---|---|---|
+| 2026-12-08 | Closed the remaining pre-Wave review findings: gitleaks OSS scan in CI, health endpoint reports key presence and board source, CSV formula neutralisation, Horizon identity reads cached for an hour and bounded to 2 s behind a Suspense boundary, `authImmutable` rendered, SECURITY.md points at private advisories, deploy workflow warns instead of skipping silently, ROADMAP changelog table repaired, dead Sites config and `.project-prep.json` suppressions removed, and the sample mapping moved into tests so production ships no unverified rows. | R-12.3, M1 | 0 |
 | 2026-12-08 | Dropped the redundant `.env*` ignore rule that `vercel link` appended; it re-ignored `.env.example` and would hide future edits to the placeholder file. | R-12.4 | 0 |
 | 2026-12-08 | Deploy drift closed: production was on `fb1db8f` while `main` was `2857861`, because the org repo had no `VERCEL_TOKEN` and `vercel git connect` returns 400 (the Vercel GitHub App is not installed on the `stellar-wrappers` org). Deployed `2857861` with the CLI and verified `/api/v1/version`; added a post-deploy step to `deploy.yml` that fails unless production reports the deployed SHA. **Blocker for auto-deploy:** grant the Vercel GitHub App access to the org, then `vercel git connect`. | R-12.4 | ~0 |
 | 2026-12-08 | Fixed the Horizon clawback flag (`auth_clawback_enabled`, not `clawback_enabled`), added a captured USDC account fixture and mapper tests, hid the Stellar panel when no wrapper is mapped, and relabelled the subentry count. Hardened the request guard: only platform-written addresses key the limiter, plus an instance-wide ceiling that client-key churn cannot reset. | M1, R-12.3 | 0 |
 | 2026-12-08 | Added a verified sample Stellar mapping (USDC / Circle issuer, checked against Horizon) and `tests/unit/stellar-identity.test.ts` covering mapping lookup, the mapped and unmapped service paths, and the mapped/unmapped render output. Review only otherwise: 24 ranked pre-Wave findings written up, no fixes applied. | M1, H1 | 0 |
 | 2026-12-07 | Wired Stellar identity into the asset page (M1): per-wrapper home domain, trustlines (subentries), auth/clawback flags and explorer deep links via `src/lib/services/stellar.ts` + `src/components/StellarIdentity.tsx`; degrades to "unmapped" when no curated mapping or Horizon lookup fails. | M1, H1 | 0 |
 | 2026-12-07 | Stellar Drips Wave prep: added `src/lib/stellar/client.ts` (read-only Horizon client, server-only, redacted errors, retry) and `src/lib/stellar/links.ts` (explorer deep links) plus unit tests; landed Stellar asset-identity library (Soroban SEP-41/57, retry, batch, links) and venue-context library. | H1, T2 | 0 |
-|---|---|---|---|
 | 2026-12-07 | Submitted the DoraHacks BUIDL (<https://dorahacks.io/build/53624>) with the demo video and X post URLs; added Demo video / X post / BUIDL links to the site footer so the live site links to all three. | R-10.7 | 0 |
 | 2026-12-07 | Replaced the `[VIDEO_URL]` and `[X_POST_URL]` placeholders in `docs/SUBMISSION.md` with the live YouTube demo (<https://www.youtube.com/watch?v=c4iQbC8Q-Hk>) and X post (<https://x.com/wag_mii/status/2130005383288910232>); kept `[BUIDL_URL]` until the BUIDL is submitted. Mirrored both links in README and ROADMAP (R-10.5, R-10.6). | R-10.5, R-10.6 | 0 |
 | 2026-12-07 | Fixed `docs/SUBMISSION.md` inconsistencies: upload instruction now names the MP4 (was the narrated WebM), corrected the narrated archive size to 10.2 MiB, and added the required "CoinMarketCap Message" field with ready-to-paste copy. Verified every DoraHacks required field is covered. | R-10.6, R-10.7 | 0 |

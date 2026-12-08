@@ -33,7 +33,10 @@ function sleep(ms: number): Promise<void> {
 
 export interface HorizonFetchOptions {
   baseUrl?: string;
+  /** Next fetch cache window. Omit for an uncached read. */
   revalidateSeconds?: number;
+  /** Per-call timeout; defaults to the 10 s client timeout. */
+  timeoutMs?: number;
 }
 
 export async function horizonGet<T = unknown>(
@@ -42,6 +45,7 @@ export async function horizonGet<T = unknown>(
 ): Promise<T> {
   const base = (options.baseUrl ?? DEFAULT_HORIZON).replace(/\/$/, "");
   const url = `${base}${path.startsWith("/") ? path : `/${path}`}`;
+  const timeoutMs = options.timeoutMs ?? REQUEST_TIMEOUT_MS;
 
   let lastError: StellarError | null = null;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
@@ -49,8 +53,11 @@ export async function horizonGet<T = unknown>(
     try {
       const response = await fetch(url, {
         headers: { Accept: "application/json" },
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        signal: AbortSignal.timeout(timeoutMs),
         redirect: "error",
+        ...(options.revalidateSeconds !== undefined
+          ? { next: { revalidate: options.revalidateSeconds } }
+          : {}),
       });
       if (!response.ok) {
         const err = new StellarError(`Horizon HTTP ${response.status}`, response.status);
@@ -75,6 +82,9 @@ export async function horizonGet<T = unknown>(
   throw lastError ?? new StellarError("Horizon request failed");
 }
 
-export async function fetchHorizonAccount(accountId: string, options?: HorizonFetchOptions) {
+export async function fetchHorizonAccount(
+  accountId: string,
+  options?: HorizonFetchOptions,
+) {
   return horizonGet<Record<string, unknown>>(`/accounts/${accountId}`, options);
 }

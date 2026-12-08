@@ -2,6 +2,17 @@
 
 import type { BoardRow } from "@/lib/domain/types";
 
+/**
+ * Quote a text cell and neutralise spreadsheet formulas. Names and symbols come
+ * from CMC, so a value starting with = + - @ would execute when the file opens
+ * in Excel or Sheets.
+ */
+function csvText(value: string | null | undefined): string {
+  const text = value ?? "";
+  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
 function toCsv(rows: BoardRow[]): string {
   const header = [
     "symbol",
@@ -16,14 +27,14 @@ function toCsv(rows: BoardRow[]): string {
   const lines = [header.join(",")];
   for (const row of rows) {
     const cells = [
-      row.asset.symbol,
-      `"${row.asset.name.replace(/"/g, '""')}"`,
-      row.asset.assetType,
+      csvText(row.asset.symbol),
+      csvText(row.asset.name),
+      csvText(row.asset.assetType),
       row.wrapperCount,
       row.totalTokenizedMarketCapUsd,
       row.snapshot.spreadBps ?? "",
       row.snapshot.referencePriceUsd ?? "",
-      `"${row.snapshot.assetFlags.join(";")}"`,
+      csvText(row.snapshot.assetFlags.join(";")),
     ];
     lines.push(cells.join(","));
   }

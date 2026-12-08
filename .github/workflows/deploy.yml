@@ -46,10 +46,10 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Explain the skip
+      - name: Report the skipped deploy
         if: steps.token.outputs.present != 'true'
         run: |
-          echo "VERCEL_TOKEN is not set, so nothing was deployed."
+          echo "::warning title=Deploy skipped::VERCEL_TOKEN is not set, so production will not receive $GITHUB_SHA. Add the secret or grant the Vercel GitHub App access to this organization, then connect Git."
           echo "Add a classic token from https://vercel.com/account/tokens as the repository secret VERCEL_TOKEN,"
           echo "or connect Git in the Vercel dashboard (Project -> Settings -> Git)."
 

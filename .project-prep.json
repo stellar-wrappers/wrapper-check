@@ -1,4 +1,0 @@
-{
-  "ignore": ["SEC-003", "SEC-010", "SEC-011", "SC-004", "CODE-002", "TST-002", "TST-004", "CI-004", "DOC-002", "RT-001", "DOC-005", "FRS-001", "RT-003"],
-  "ignore_paths": {}
-}
