@@ -344,6 +344,7 @@ make wrapper dispersion trustworthy and useful.
 ## 6. Changelog (newest first)
 
 | Date | Change | Tasks | Credits used |
+| 2026-12-08 | Added a verified sample Stellar mapping (USDC / Circle issuer, checked against Horizon) and `tests/unit/stellar-identity.test.ts` covering mapping lookup, the mapped and unmapped service paths, and the mapped/unmapped render output. Review only otherwise: 24 ranked pre-Wave findings written up, no fixes applied. | M1, H1 | 0 |
 | 2026-12-07 | Wired Stellar identity into the asset page (M1): per-wrapper home domain, trustlines (subentries), auth/clawback flags and explorer deep links via `src/lib/services/stellar.ts` + `src/components/StellarIdentity.tsx`; degrades to "unmapped" when no curated mapping or Horizon lookup fails. | M1, H1 | 0 |
 | 2026-12-07 | Stellar Drips Wave prep: added `src/lib/stellar/client.ts` (read-only Horizon client, server-only, redacted errors, retry) and `src/lib/stellar/links.ts` (explorer deep links) plus unit tests; landed Stellar asset-identity library (Soroban SEP-41/57, retry, batch, links) and venue-context library. | H1, T2 | 0 |
 |---|---|---|---|
