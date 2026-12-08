@@ -1,17 +1,16 @@
 import type { StellarWrapperIdentity } from "@/lib/services/stellar";
 
 export function StellarIdentity({ entries }: { entries: StellarWrapperIdentity[] }) {
+  // The service only returns mapped wrappers, so an empty list means this asset
+  // has no verified Stellar identity and the panel should not appear at all.
   if (entries.length === 0) return null;
-
-  const anyMapped = entries.some((entry) => entry.mapped);
 
   return (
     <div className="space-y-3">
       <h2 className="text-2xl">Stellar identity</h2>
       <p className="max-w-2xl text-xs text-neutral-700">
-        Issuer account metadata from Horizon for wrappers with a verified Stellar mapping.
-        Context only: never a price comparison (D10). Unmapped wrappers show as such until
-        the H1 mapping table is curated.
+        Issuer account metadata from Horizon for wrappers verified on Stellar. Context only:
+        never a price comparison (D10).
       </p>
       <ul className="space-y-2">
         {entries.map((entry) => (
@@ -21,28 +20,26 @@ export function StellarIdentity({ entries }: { entries: StellarWrapperIdentity[]
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-sm font-bold">{entry.symbol}</span>
-              {entry.mapped && entry.identity ? (
+              {entry.identity ? (
                 <>
                   <span className="border-[2px] border-ink bg-acid px-2 py-0.5 font-mono text-xs font-bold">
                     {entry.identity.code}
                   </span>
-                  <span className="font-mono text-xs text-neutral-600">{entry.identity.issuer}</span>
+                  <span className="break-all font-mono text-xs text-neutral-600">
+                    {entry.identity.issuer}
+                  </span>
                 </>
-              ) : (
-                <span className="border-[2px] border-ink bg-amber px-2 py-0.5 text-xs font-bold">
-                  unmapped
-                </span>
-              )}
+              ) : null}
             </div>
-            {entry.mapped && entry.identity ? (
+            {entry.identity ? (
               <div className="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                 <div>
                   <p className="font-bold">Home domain</p>
                   <p className="font-mono">{entry.identity.homeDomain ?? "—"}</p>
                 </div>
                 <div>
-                  <p className="font-bold">Trustlines (subentries)</p>
-                  <p className="font-mono">{entry.identity.numAccounts}</p>
+                  <p className="font-bold">Subentries</p>
+                  <p className="font-mono">{entry.identity.subentryCount}</p>
                 </div>
                 <div>
                   <p className="font-bold">Auth flags</p>
@@ -56,8 +53,12 @@ export function StellarIdentity({ entries }: { entries: StellarWrapperIdentity[]
                   <p className="font-mono">{entry.identity.clawbackEnabled ? "enabled" : "disabled"}</p>
                 </div>
               </div>
-            ) : null}
-            {entry.mapped && entry.identity ? (
+            ) : (
+              <p className="mt-2 text-xs text-neutral-600">
+                Mapped on Stellar, but the issuer account could not be read just now.
+              </p>
+            )}
+            {entry.identity ? (
               <div className="mt-2 flex flex-wrap gap-2 text-xs">
                 <a
                   href={entry.identity.links.expert}
@@ -85,20 +86,9 @@ export function StellarIdentity({ entries }: { entries: StellarWrapperIdentity[]
                 </a>
               </div>
             ) : null}
-            {entry.mapped && !entry.identity ? (
-              <p className="mt-2 text-xs text-neutral-600">
-                Mapped, but Horizon lookup failed. Showing as unmapped for this view.
-              </p>
-            ) : null}
           </li>
         ))}
       </ul>
-      {!anyMapped ? (
-        <p className="border-[2px] border-ink bg-paper px-2 py-1 text-xs font-bold">
-          No wrappers on this asset have a verified Stellar mapping yet. The H1 mapping table is
-          curated separately; until then all wrappers show as unmapped.
-        </p>
-      ) : null}
     </div>
   );
 }

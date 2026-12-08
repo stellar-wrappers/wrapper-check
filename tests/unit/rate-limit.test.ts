@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { checkRateLimit, resetRateLimits } from "@/lib/security/rate-limit";
+import { checkGlobalRateLimit, checkRateLimit, resetRateLimits } from "@/lib/security/rate-limit";
 
 beforeEach(() => {
   resetRateLimits();
@@ -31,6 +31,18 @@ describe("checkRateLimit", () => {
   it("isolates keys", () => {
     checkRateLimit("api:1", 1, 1_000, 0);
     expect(checkRateLimit("api:2", 1, 1_000, 0)).toMatchObject({ allowed: true });
+  });
+
+  it("keeps a global ceiling that client-key churn cannot reset", () => {
+    let allowed = 0;
+    for (let index = 0; index < 10; index += 1) {
+      checkRateLimit(`api:${index}`, 100, 60_000, 0);
+      if (checkGlobalRateLimit("api:global", 5, 60_000, 0).allowed) allowed += 1;
+    }
+
+    // Rotating the client address buys fresh per-client buckets but not a new
+    // global budget, so upstream spend stays bounded.
+    expect(allowed).toBe(5);
   });
 
   it("stays bounded when live keys exceed the cap", () => {

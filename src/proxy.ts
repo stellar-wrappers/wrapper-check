@@ -1,37 +1,50 @@
 /**
  * Request guard for the paid/public surface (Next 16 proxy convention).
  *
- * The in-memory window is per instance, so it is a floor rather than a hard
- * quota. Keep a Vercel WAF rate-limit rule in front for a system-wide limit.
+ * Two layers: a per-client window and an instance-wide ceiling that does not
+ * depend on the client address. The in-memory window is per instance, so it is
+ * a floor rather than a hard quota. Keep a Vercel WAF rate-limit rule in front
+ * for a system-wide limit.
  */
 
 import { NextResponse, type NextRequest } from "next/server";
 
-import { checkRateLimit } from "@/lib/security/rate-limit";
+import { checkGlobalRateLimit, checkRateLimit } from "@/lib/security/rate-limit";
 
 const WINDOW_MS = 60_000;
 const API_LIMIT = 120;
 const PAGE_LIMIT = 240;
+const GLOBAL_API_LIMIT = 600;
+const GLOBAL_PAGE_LIMIT = 1200;
 
 /**
  * Resolve the client address, or null when it cannot be established.
  *
- * A client-supplied `X-Forwarded-For` is appended to by the platform, so the
- * leftmost hop is attacker-chosen; keying on it made the limit free to bypass.
- * Prefer platform values, otherwise the last (proxy-written) hop.
+ * Only platform-written values are trusted: the leftmost `X-Forwarded-For` hop
+ * is attacker-chosen, and `X-Vercel-Forwarded-For` is not a header Vercel
+ * guarantees to overwrite, so keying on it made the limit free to bypass.
  */
 function clientKey(request: NextRequest): string | null {
-  const forwardedFor = (header: string) =>
+  const lastHop = (header: string) =>
     request.headers
       .get(header)
       ?.split(",")
       .pop()
       ?.trim() || null;
 
-  return (
-    forwardedFor("x-vercel-forwarded-for") ??
-    forwardedFor("x-real-ip") ??
-    forwardedFor("x-forwarded-for")
+  return lastHop("x-real-ip") ?? lastHop("x-forwarded-for");
+}
+
+function tooMany(isApi: boolean, retryAfterSeconds: number): NextResponse {
+  return new NextResponse(
+    isApi ? JSON.stringify({ error: "rate_limited" }) : "Too many requests",
+    {
+      status: 429,
+      headers: {
+        "content-type": isApi ? "application/json" : "text/plain; charset=utf-8",
+        "retry-after": String(retryAfterSeconds),
+      },
+    },
   );
 }
 
@@ -40,9 +53,19 @@ export function proxy(request: NextRequest) {
   const bucket = isApi ? "api" : "page";
   const limit = isApi ? API_LIMIT : PAGE_LIMIT;
 
+  // Checked first: rotating the client address buys a fresh per-client bucket
+  // but not a fresh global one, so the upstream spend stays bounded.
+  const global = checkGlobalRateLimit(
+    `${bucket}:global`,
+    isApi ? GLOBAL_API_LIMIT : GLOBAL_PAGE_LIMIT,
+    WINDOW_MS,
+  );
+  if (!global.allowed) return tooMany(isApi, global.retryAfterSeconds);
+
   const key = clientKey(request);
-  // No resolvable address means no honest per-client key. Bucketing these under
-  // one shared value would let a single crawler throttle every visitor.
+  // No resolvable address means no honest per-client key. The request still
+  // counts against the global ceiling above; bucketing all of them together
+  // would let one crawler throttle every visitor.
   if (!key) return NextResponse.next();
 
   const result = checkRateLimit(`${bucket}:${key}`, limit, WINDOW_MS);
@@ -55,16 +78,7 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  return new NextResponse(
-    isApi ? JSON.stringify({ error: "rate_limited" }) : "Too many requests",
-    {
-      status: 429,
-      headers: {
-        "content-type": isApi ? "application/json" : "text/plain; charset=utf-8",
-        "retry-after": String(result.retryAfterSeconds),
-      },
-    },
-  );
+  return tooMany(isApi, result.retryAfterSeconds);
 }
 
 export const config = {
