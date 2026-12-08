@@ -4,10 +4,16 @@ import { describe, expect, it, vi } from "vitest";
 
 import { StellarIdentity } from "@/components/StellarIdentity";
 import type { WrapperToken } from "@/lib/domain/types";
-import type { StellarMappingTable } from "@/lib/stellar/mapping";
 import type { StellarIdentity as StellarIdentityView } from "@/lib/stellar/metadata";
 import { getStellarIdentityForWrappers } from "@/lib/services/stellar";
 import type { StellarWrapperIdentity } from "@/lib/services/stellar";
+
+const ISSUER = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
+
+vi.mock("@/lib/stellar/mapping", () => ({
+  lookupStellarAsset: (cryptoId: number) =>
+    cryptoId === 3408 ? { code: "USDC", issuer: ISSUER } : null,
+}));
 
 vi.mock("@/lib/stellar/metadata", () => ({
   fetchStellarIdentity: vi.fn(async (code: string, issuer: string) => ({
@@ -26,13 +32,6 @@ vi.mock("@/lib/stellar/metadata", () => ({
     },
   })),
 }));
-
-const ISSUER = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
-
-/** Test-only row: production ships an empty table until H1 curation. */
-const SAMPLE_TABLE: StellarMappingTable = {
-  3408: { code: "USDC", issuer: ISSUER },
-};
 
 function wrapper(cryptoId: number, symbol: string): { token: WrapperToken } {
   return {
@@ -61,10 +60,10 @@ function view(overrides: Partial<StellarIdentityView> = {}): StellarIdentityView
 
 describe("getStellarIdentityForWrappers", () => {
   it("returns only mapped wrappers", async () => {
-    const entries = await getStellarIdentityForWrappers(
-      [wrapper(3408, "USDC"), wrapper(999_999, "NVDAX")],
-      SAMPLE_TABLE,
-    );
+    const entries = await getStellarIdentityForWrappers([
+      wrapper(3408, "USDC"),
+      wrapper(999_999, "NVDAX"),
+    ]);
 
     expect(entries).toHaveLength(1);
     expect(entries[0]).toMatchObject({ cryptoId: 3408, symbol: "USDC" });
@@ -72,12 +71,7 @@ describe("getStellarIdentityForWrappers", () => {
   });
 
   it("returns nothing when no wrapper is mapped", async () => {
-    const entries = await getStellarIdentityForWrappers([wrapper(999_999, "NVDAX")], SAMPLE_TABLE);
-    expect(entries).toEqual([]);
-  });
-
-  it("returns nothing from the production table, which has no curated rows", async () => {
-    const entries = await getStellarIdentityForWrappers([wrapper(3408, "USDC")]);
+    const entries = await getStellarIdentityForWrappers([wrapper(999_999, "NVDAX")]);
     expect(entries).toEqual([]);
   });
 });
@@ -97,7 +91,6 @@ describe("StellarIdentity render", () => {
 
   it("hides the whole panel when there is nothing mapped", () => {
     const html = renderToStaticMarkup(createElement(StellarIdentity, { entries: [] }));
-
     expect(html).toBe("");
   });
 

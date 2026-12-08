@@ -1,10 +1,5 @@
 import type { WrapperToken } from "@/lib/domain/types";
-import {
-  lookupStellarAsset,
-  STELLAR_MAPPING,
-  type StellarMapping,
-  type StellarMappingTable,
-} from "@/lib/stellar/mapping";
+import { lookupStellarAsset } from "@/lib/stellar/mapping";
 import { fetchStellarIdentity, type StellarIdentity } from "@/lib/stellar/metadata";
 
 export interface StellarWrapperIdentity {
@@ -14,30 +9,18 @@ export interface StellarWrapperIdentity {
   identity: StellarIdentity | null;
 }
 
-interface MappedWrapper {
-  cryptoId: number;
-  symbol: string;
-  mapping: StellarMapping;
-}
-
 /**
  * Identity for the wrappers that have a curated mapping. Unmapped wrappers are
  * omitted, not reported: the panel is additive context, and an empty result
  * means "hide the panel" rather than "list everything as unmapped".
- *
- * `table` is injectable so tests can exercise the mapped path while production
- * ships only verified rows.
  */
 export async function getStellarIdentityForWrappers(
   wrappers: { token: WrapperToken }[],
-  table: StellarMappingTable = STELLAR_MAPPING,
 ): Promise<StellarWrapperIdentity[]> {
-  const mapped: MappedWrapper[] = [];
-  for (const wrapper of wrappers) {
-    const mapping = lookupStellarAsset(wrapper.token.cryptoId, table);
-    if (!mapping) continue;
-    mapped.push({ cryptoId: wrapper.token.cryptoId, symbol: wrapper.token.symbol, mapping });
-  }
+  const mapped = wrappers.flatMap(({ token }) => {
+    const mapping = lookupStellarAsset(token.cryptoId);
+    return mapping ? [{ cryptoId: token.cryptoId, symbol: token.symbol, mapping }] : [];
+  });
 
   return Promise.all(
     mapped.map(async (entry) => ({

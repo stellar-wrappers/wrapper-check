@@ -60,9 +60,9 @@ export function checkRateLimit(
     for (const [candidate, entry] of buckets) {
       if (entry.resetAt <= now) buckets.delete(candidate);
     }
-    // Still over the cap means the live keys themselves are unbounded, which a
-    // client-chosen address makes cheap. Dropping the window is a far cheaper
-    // failure than letting the map grow until the instance runs out of memory.
+    // Still over the cap means addresses are rotating faster than entries expire.
+    // Dropping the window is a far cheaper failure than letting the map grow until
+    // the instance runs out of memory; the global ceiling still applies.
     if (buckets.size > MAX_BUCKETS) buckets.clear();
   }
 

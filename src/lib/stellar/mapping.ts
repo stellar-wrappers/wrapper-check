@@ -20,13 +20,8 @@ export interface StellarMapping {
   issuer: string; // G... account
 }
 
-export type StellarMappingTable = Readonly<Record<number, StellarMapping>>;
+export const STELLAR_MAPPING: Readonly<Record<number, StellarMapping>> = {};
 
-export const STELLAR_MAPPING: StellarMappingTable = {};
-
-export function lookupStellarAsset(
-  cryptoId: number,
-  table: StellarMappingTable = STELLAR_MAPPING,
-): StellarMapping | null {
-  return table[cryptoId] ?? null;
+export function lookupStellarAsset(cryptoId: number): StellarMapping | null {
+  return STELLAR_MAPPING[cryptoId] ?? null;
 }

@@ -81,10 +81,3 @@ export async function horizonGet<T = unknown>(
   }
   throw lastError ?? new StellarError("Horizon request failed");
 }
-
-export async function fetchHorizonAccount(
-  accountId: string,
-  options?: HorizonFetchOptions,
-) {
-  return horizonGet<Record<string, unknown>>(`/accounts/${accountId}`, options);
-}

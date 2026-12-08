@@ -42,8 +42,6 @@ const accountSchema = z.object({
     .nullish(),
 });
 
-export type HorizonAccount = z.infer<typeof accountSchema>;
-
 /** Pure mapping from one Horizon account payload to the panel's identity model. */
 export function toStellarIdentity(
   code: string,
