@@ -83,3 +83,22 @@ jobs:
       - name: Deploy
         if: steps.token.outputs.present == 'true'
         run: npx --yes vercel@68.7.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      # A deploy that returns success but serves an older build is the drift this
+      # workflow was added for. Check the commit production actually reports.
+      - name: Verify production is running this commit
+        if: steps.token.outputs.present == 'true'
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          for attempt in $(seq 1 30); do
+            live=$(curl -fsS --max-time 10 https://wrapper-check.vercel.app/api/v1/version | jq -r .commit || true)
+            if [ "$live" = "$SHA" ]; then
+              echo "production is running $SHA"
+              exit 0
+            fi
+            echo "attempt $attempt: production reports $live"
+            sleep 10
+          done
+          echo "production never reported $SHA; deployment did not land"
+          exit 1
