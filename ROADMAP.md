@@ -3,7 +3,7 @@
 > ## This file MUST be updated on every contribution
 > Any change to code, config, dependencies, tests, or docs must, in the same change: (1) tick or untick the affected task IDs, (2) add newly discovered work as new tasks, (3) record decisions, blockers, and verified or broken assumptions, (4) add a line to the Changelog, (5) bump "Last updated" and the progress table. A change that does not touch this file is incomplete. This rule is repeated in `AGENTS.md`, `CLAUDE.md`, `PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE_ESSENTIALS.md`, and `project_structure.md`.
 
-Last updated: 2026-12-08 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
+Last updated: 2026-12-09 | Hackathon submission deadline: **2026-12-09 23:59 UTC** | Judging: 10 to 25 Dec | Results: 30 Dec
 
 Legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked, `[-]` cut. Priority: **P0** must ship, **P1** should ship, **P2** cut first. Every task has an ID (`R-phase.n`) used in commit messages.
 
@@ -345,6 +345,7 @@ make wrapper dispersion trustworthy and useful.
 
 | Date | Change | Tasks | Credits used |
 |---|---|---|---|
+| 2026-12-08 | Added `tests/unit/health.test.ts` covering `GET /api/v1/health` (#13): asserts status 200, the exact top-level keys `status`/`key`/`board`, `key` as a boolean across no-key/`CMC_PRO_API_KEY`/legacy `CMC_API_KEY` states, and the four `board` metric fields fed by `recordBoardSource`/`resetMetrics`. Guards the contract monitors depend on so a rename fails here. Test-only change; `pnpm lint`, `typecheck`, `test` (141 pass) and `build` green. | R-12.4 | 0 |
 | 2026-12-08 | Wave readiness housekeeping: aligned `package.json` with the Apache-2.0 `LICENSE`, added repository topics to all three org repos, stripped hardcoded point values from the 30 Wave issue bodies (the Drips dashboard sets points), and added one `good first issue` (Trivial) per repo: asset-identity#9, venue-context#10, wrapper-check#13. | R-12.4 | 0 |
 | 2026-12-08 | Fresh-eyes simplification of the Stellar path: removed the test-only mapping-table injection seam, the unused `fetchHorizonAccount` helper and the unused `HorizonAccount` type. Tests now mock the mapping module, with a separate test pinning the production table empty. | M1 | 0 |
 | 2026-12-08 | Hardened the deployed surface: Vercel WAF rate limit live at 300 req/min per IP across `/api`, `/board`, `/assets`, `/issuers` and `/evidence` (Hobby allows one rate-limit rule, so the routes share it); secret scanning and push protection enabled; branch protection re-applied with required `verify`, no force pushes, no deletions; canary dispatched and green; issues #1 and #4 closed as delivered. | R-12.3, R-12.4 | 0 |
